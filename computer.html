@@ -102,7 +102,277 @@ const lessons=[
 const courses=document.getElementById('courses'),area=document.getElementById('lessonArea');let activeCat='all';
 function render(){const term=document.getElementById('search').value.trim().toLowerCase();courses.innerHTML='';let shown=0;lessons.forEach((l,i)=>{if((activeCat==='all'||l.cat===activeCat)&&(`${l.title} ${l.desc} ${l.level}`).toLowerCase().includes(term)){shown++;const card=document.createElement('article');card.className='course';card.innerHTML=`<div class="course-icon">${l.icon}</div><div style="flex:1"><h3>${l.title}</h3><p>${l.desc}</p><div class="course-meta">${l.level} · ${l.time}</div></div><button class="open" type="button">خوێندنەوە ←</button>`;card.querySelector('button').addEventListener('click',()=>openLesson(i));courses.appendChild(card)}});const empty=document.createElement('div');empty.className='empty';empty.textContent='هیچ وانەیەک نەدۆزرایەوە.';empty.style.display=shown?'none':'block';courses.appendChild(empty)}
 function openLesson(i){const l=lessons[i];document.getElementById('lessonCategory').textContent=l.level+' · '+l.time;document.getElementById('lessonTitle').textContent=l.title;document.getElementById('lessonContent').innerHTML=l.body;const quiz=document.getElementById('quiz');quiz.innerHTML=`<h3>📝 تاقیکردنەوەی وانە</h3><p>${l.q}</p>`;l.opts.forEach((opt,n)=>{const b=document.createElement('button');b.type='button';b.textContent=String.fromCharCode(65+n)+') '+opt;b.addEventListener('click',()=>{quiz.querySelectorAll('button').forEach(x=>x.disabled=true);const r=document.createElement('div');r.className='result';r.style.color=n===l.ans?'#64e6b0':'#ff79b0';r.textContent=(n===l.ans?'ئافەرین! وەڵامت دروستە. ':'وەڵامەکە دروست نییە. ')+l.why;quiz.appendChild(r)});quiz.appendChild(b)});area.classList.add('show');area.scrollIntoView({behavior:'smooth',block:'start'})}
-document.getElementById('search').addEventListener('input',render);document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button[data-cat]');if(!b)return;activeCat=b.dataset.cat;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render()});document.getElementById('closeLesson').addEventListener('click',()=>area.classList.remove('show'));document.getElementById('lessonCount').textContent=lessons.length;render();
+document.getElementById('search').addEventListener('input',render);document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button[data-cat]');if(!b)return;activeCat=b.dataset.cat;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render()});document.getElementById('closeLesson').addEventListener('click',()=>area.classList.remove('show'));// وانە نوێیەکان
+lessons.push(
+{
+  cat:'hardware',
+  icon:'🧠',
+  title:'BIOS و UEFI چییە؟',
+  desc:'ناسینی سیستەمی دەستپێکردنی کۆمپیوتەر',
+  level:'ناوەندی',
+  time:'8 خولەک',
+  body:`
+    <h3>BIOS و UEFI چییە؟</h3>
+    <p>BIOS و UEFI سیستەمێکن کە لە کاتی کردنەوەی کۆمپیوتەر یارمەتی دەدەن پارچەکان بناسرێن و سیستەمی کارپێکردن دەست پێ بکات.</p>
+    <h3>جیاوازییان چییە؟</h3>
+    <p>UEFI وەشانی نوێترە و تایبەتمەندیی زیاتر و پشتگیری باشتر بۆ کۆمپیوتەرە نوێکان هەیە.</p>
+    <h3>نموونە</h3>
+    <p>کاتێک کۆمپیوتەر دەکەیتەوە، پێش ئەوەی Windows بێتەوە، ئەم سیستەمە سەرەتا پشکنینی پارچەکان دەکات.</p>
+  `,
+  q:'ئەرکی سەرەکی BIOS و UEFI چییە؟',
+  opts:['بەڕێوەبردنی ئینتەرنێت','یارمەتیدانی دەستپێکردنی کۆمپیوتەر','دروستکردنی وێنە','پاراستنی فایلەکان'],
+  ans:1,
+  why:'BIOS و UEFI لە دەستپێکردنی کۆمپیوتەر و ناسینەوەی پارچەکاندا ڕۆڵیان هەیە.'
+},
+{
+  cat:'hardware',
+  icon:'🔌',
+  title:'پۆرت و پەیوەندییەکانی کۆمپیوتەر',
+  desc:'ناسینی USB و HDMI و Ethernet',
+  level:'سەرەتایی',
+  time:'7 خولەک',
+  body:`
+    <h3>پۆرت چییە؟</h3>
+    <p>پۆرت شوێنێکە لەسەر کۆمپیوتەر کە ئامێرە دەرەکییەکان پێوە دەبەسترێن.</p>
+    <h3>چەند نموونەیەک</h3>
+    <p><b>USB:</b> بۆ بەستنەوەی ماوس، کیبۆرد و فلەش.</p>
+    <p><b>HDMI:</b> بۆ گواستنەوەی وێنە و دەنگ بۆ مۆنیتەر یان تەلەفزیۆن.</p>
+    <p><b>Ethernet:</b> بۆ پەیوەندیی تۆڕ بە کێبڵ.</p>
+    <h3>نموونەی کرداری</h3>
+    <p>ئەگەر بتەوێت مۆنیتەرێک بە کۆمپیوتەرەکەتەوە ببەستیت، زۆرجار پۆرتی HDMI بەکاردەهێنیت.</p>
+  `,
+  q:'کام پۆرت بۆ گواستنەوەی وێنە بۆ مۆنیتەر بەکاردێت؟',
+  opts:['USB','HDMI','Ethernet','Audio'],
+  ans:1,
+  why:'HDMI دەتوانێت وێنە و دەنگ بگوازێتەوە.'
+},
+{
+  cat:'software',
+  icon:'🧩',
+  title:'Device Driver چییە؟',
+  desc:'چۆن کۆمپیوتەر ئامێرەکان دەناسێتەوە؟',
+  level:'ناوەندی',
+  time:'8 خولەک',
+  body:`
+    <h3>Driver چییە؟</h3>
+    <p>Driver بەرنامەیەکە کە یارمەتی سیستەمی کارپێکردن دەدات لەگەڵ پارچە و ئامێرەکان کار بکات.</p>
+    <h3>نموونە</h3>
+    <p>کارتە گرافیکییەکە پێویستی بە Graphics Driver هەیە بۆ ئەوەی بە شێوەی دروست کار بکات.</p>
+    <h3>بۆچی گرنگە؟</h3>
+    <p>ئەگەر Driver نەبێت یان کۆن بێت، هەندێک ئامێر ڕەنگە بە دروستی کار نەکەن.</p>
+  `,
+  q:'ئەرکی سەرەکی Driver چییە؟',
+  opts:['پاککردنەوەی شاشە','پەیوەندیکردنی سیستەم بە ئامێرەکان','زیادکردنی قەبارەی RAM','دروستکردنی فایل'],
+  ans:1,
+  why:'Driver یارمەتی سیستەمی کارپێکردن دەدات ئامێرەکان بەڕێوە ببات.'
+},
+{
+  cat:'software',
+  icon:'☁️',
+  title:'Cloud Storage چییە؟',
+  desc:'هەڵگرتنی فایلەکان لەسەر ئینتەرنێت',
+  level:'سەرەتایی',
+  time:'7 خولەک',
+  body:`
+    <h3>Cloud Storage چییە؟</h3>
+    <p>شوێنێکی هەڵگرتنی فایلە لەسەر ئینتەرنێت کە دەتوانیت لە ئامێرە جیاوازەکانەوە دەستی پێ بگەیت.</p>
+    <h3>نموونە</h3>
+    <p>Google Drive و OneDrive نموونەی خزمەتگوزاریی هەڵگرتنی فایل لە کلاودن.</p>
+    <h3>سوودەکانی</h3>
+    <p>دەتوانیت فایلەکانت لە شوێنی جیاواز ببینیت و هاوبەشیان پێ بکەیت.</p>
+    <p>بۆ پاراستنی فایلە تایبەتییەکانت، هەمیشە وشەی نهێنیی بەهێز بەکاربهێنە.</p>
+  `,
+  q:'Cloud Storage بە چی دەوترێت؟',
+  opts:['هەڵگرتنی فایل لەسەر ئینتەرنێت','پارچەیەکی CPU','جۆرێک لە مۆنیتەر','کێبڵی تۆڕ'],
+  ans:0,
+  why:'Cloud Storage ڕێگەت پێدەدات فایلەکانت لەسەر خزمەتگوزارییەکانی ئینتەرنێت هەڵبگریت.'
+},
+{
+  cat:'support',
+  icon:'📊',
+  title:'Task Manager چییە؟',
+  desc:'چاودێریکردنی کارکردنی کۆمپیوتەر',
+  level:'ناوەندی',
+  time:'8 خولەک',
+  body:`
+    <h3>Task Manager چییە؟</h3>
+    <p>ئامرازێکە لە Windows کە زانیاری دەربارەی بەرنامە کراوەکان و بەکارهێنانی سەرچاوەکانی کۆمپیوتەر پیشان دەدات.</p>
+    <h3>چی پیشان دەدات؟</h3>
+    <p>بەکارهێنانی CPU و RAM و Disk و هەروەها بەرنامە کاراکان.</p>
+    <h3>نموونەی کرداری</h3>
+    <p>ئەگەر کۆمپیوتەرەکەت هێواش بوو، دەتوانیت بە Task Manager بزانیت کام بەرنامە سەرچاوەی زیاتر بەکاردەهێنێت.</p>
+  `,
+  q:'Task Manager چی پیشان دەدات؟',
+  opts:['تەنها وێنەکان','بەکارهێنانی CPU و RAM و بەرنامەکان','تەنها وشەی نهێنی','تەنها پەیوەندی Wi-Fi'],
+  ans:1,
+  why:'Task Manager زانیاریی کارکردنی بەرنامەکان و سەرچاوەکانی کۆمپیوتەر پیشان دەدات.'
+},
+{
+  cat:'hardware',
+  icon:'⚡',
+  title:'Cache Memory چییە؟',
+  desc:'بیرگەی خێرای نزیک CPU',
+  level:'پێشکەوتوو',
+  time:'9 خولەک',
+  body:`
+    <h3>Cache Memory چییە؟</h3>
+    <p>Cache بیرگەیەکی زۆر خێرایە کە نزیک CPU ـە و بۆ خێراکردنی دەستگەیشتن بە داتای زۆر بەکارهاتوو بەکاردێت.</p>
+    <h3>جۆرەکانی</h3>
+    <p>L1 و L2 و L3 جۆرە باوەکانی Cache ـن.</p>
+    <h3>بۆچی گرنگە؟</h3>
+    <p>یارمەتی CPU دەدات زانیارییە پێویستەکان بە خێرایی زیاتر بەدەست بهێنێت.</p>
+    <h3>جیاوازی لەگەڵ RAM</h3>
+    <p>Cache زۆر خێراترە، بەڵام قەبارەکەی زۆرجار لە RAM کەمترە.</p>
+  `,
+  q:'Cache Memory بۆ چی بەکاردێت؟',
+  opts:['هەڵگرتنی هەموو فایلەکان','خێراکردنی دەستگەیشتنی CPU بە داتا','پەیوەندی بە ئینتەرنێت','پیشاندانی وێنە'],
+  ans:1,
+  why:'Cache داتای پێویست بۆ CPU بە خێرایی زیاتر ئامادە دەکات.'
+}
+);
+
+// سیستەمی پێشکەوتنی وانەکان
+let completedLessons = new Set();
+
+try {
+  completedLessons = new Set(
+    JSON.parse(localStorage.getItem('computerCompletedLessons') || '[]')
+  );
+} catch (e) {
+  completedLessons = new Set();
+}
+
+// دیزاینی بەشی پێشکەوتن
+const progressStyle = document.createElement('style');
+progressStyle.textContent = `
+.computer-progress {
+  margin: 22px 0;
+  padding: 18px;
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 18px;
+  background: rgba(255,255,255,.04);
+}
+.computer-progress-top {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:center;
+  margin-bottom:12px;
+  flex-wrap:wrap;
+}
+.computer-progress-bar {
+  height:10px;
+  border-radius:20px;
+  overflow:hidden;
+  background:rgba(255,255,255,.10);
+}
+.computer-progress-fill {
+  height:100%;
+  width:0%;
+  border-radius:20px;
+  background:linear-gradient(90deg,#ff477e,#ff8aab);
+  transition:width .3s ease;
+}
+.computer-done-btn {
+  display:block;
+  width:100%;
+  margin-top:20px;
+  padding:13px;
+  border:1px solid #ff477e;
+  border-radius:12px;
+  background:rgba(255,71,126,.12);
+  color:#fff;
+  font:inherit;
+  cursor:pointer;
+}
+.computer-done-btn:hover {
+  background:rgba(255,71,126,.25);
+}
+`;
+document.head.appendChild(progressStyle);
+
+// زیادکردنی بەشی پێشکەوتن
+const progressPanel = document.createElement('div');
+progressPanel.className = 'computer-progress';
+progressPanel.innerHTML = `
+  <div class="computer-progress-top">
+    <strong>📈 پێشکەوتنی فێربوون</strong>
+    <span id="computerProgressText">0 / 24 وانە</span>
+  </div>
+  <div class="computer-progress-bar">
+    <div class="computer-progress-fill" id="computerProgressFill"></div>
+  </div>
+  <p id="computerProgressPercent" style="margin-top:10px;text-align:center">
+    0% تەواو کراوە
+  </p>
+`;
+document.querySelector('.stats').insertAdjacentElement('afterend', progressPanel);
+
+// نوێکردنەوەی پێشکەوتن
+function updateComputerProgress() {
+  const total = lessons.length;
+  const done = completedLessons.size;
+  const percent = total ? Math.round(done / total * 100) : 0;
+
+  document.getElementById('computerProgressText').textContent =
+    `${done} / ${total} وانە`;
+
+  document.getElementById('computerProgressFill').style.width =
+    percent + '%';
+
+  document.getElementById('computerProgressPercent').textContent =
+    `${percent}% تەواو کراوە`;
+
+  try {
+    localStorage.setItem(
+      'computerCompletedLessons',
+      JSON.stringify([...completedLessons])
+    );
+  } catch (e) {}
+}
+
+// زیادکردنی دوگمەی تەواوکردنی وانە
+const oldOpenLesson = openLesson;
+
+openLesson = function(i) {
+  oldOpenLesson(i);
+
+  const lesson = lessons[i];
+  if (!lesson) return;
+
+  const oldButton = area.querySelector('.computer-done-btn');
+  if (oldButton) oldButton.remove();
+
+  const doneButton = document.createElement('button');
+  doneButton.type = 'button';
+  doneButton.className = 'computer-done-btn';
+
+  function updateDoneButton() {
+    doneButton.textContent = completedLessons.has(lesson.title)
+      ? '✓ ئەم وانەیەم تەواو کردووە'
+      : '✓ تەواوکردنی وانە';
+  }
+
+  updateDoneButton();
+
+  doneButton.addEventListener('click', () => {
+    if (completedLessons.has(lesson.title)) {
+      completedLessons.delete(lesson.title);
+    } else {
+      completedLessons.add(lesson.title);
+    }
+
+    updateComputerProgress();
+    updateDoneButton();
+  });
+
+  area.appendChild(doneButton);
+};
+
+// ژمارەی وانەکان و دەستپێکردن
+document.getElementById('lessonCount').textContent = lessons.length;
+updateComputerProgress();
+render();
 </script>
 </body>
 </html>
