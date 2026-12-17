@@ -1,0 +1,741 @@
+
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تاقیکردنەوەکان | زانستی تەکنەلۆژیا</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #100b10;
+      color: #fff;
+      min-height: 100vh;
+      padding-bottom: 40px;
+    }
+
+    header {
+      padding: 22px 6%;
+      background: #1b1019;
+      border-bottom: 1px solid #492033;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    header h2 {
+      color: #ff477e;
+      font-size: 21px;
+    }
+
+    a {
+      color: #ff7198;
+      text-decoration: none;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 55px 15px 35px;
+    }
+
+    .hero h1 {
+      font-size: clamp(27px, 5vw, 42px);
+      margin-bottom: 13px;
+    }
+
+    .hero h1 span {
+      color: #ff477e;
+    }
+
+    .hero p {
+      color: #bcaeb8;
+      line-height: 1.9;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1050px;
+      margin: auto;
+    }
+
+    .section-title {
+      margin: 30px 0 18px;
+      font-size: 22px;
+    }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .category {
+      background: linear-gradient(145deg, #291522, #1b1019);
+      border: 1px solid #51253a;
+      border-radius: 17px;
+      padding: 24px 15px;
+      cursor: pointer;
+      transition: .2s;
+      color: white;
+      text-align: right;
+    }
+
+    .category:hover {
+      border-color: #ff477e;
+      transform: translateY(-3px);
+    }
+
+    .category .emoji {
+      font-size: 34px;
+      display: block;
+      margin-bottom: 13px;
+    }
+
+    .category h3 {
+      margin-bottom: 8px;
+      font-size: 18px;
+    }
+
+    .category p {
+      color: #bcaeb8;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .levels {
+      display: none;
+      margin-top: 28px;
+    }
+
+    .level-buttons {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .level-btn, .main-btn {
+      border: 1px solid #693047;
+      background: #291522;
+      color: white;
+      padding: 15px 8px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .level-btn:hover, .main-btn:hover {
+      background: #a52c57;
+    }
+
+    .quiz {
+      display: none;
+      margin-top: 30px;
+      background: #1b1019;
+      border: 1px solid #51253a;
+      border-radius: 18px;
+      padding: 23px;
+    }
+
+    .quiz-info {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      color: #ff7198;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    .progress {
+      height: 7px;
+      background: #39212e;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 25px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: #ff477e;
+      transition: .3s;
+    }
+
+    .question {
+      font-size: 20px;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .answers {
+      display: grid;
+      gap: 12px;
+    }
+
+    .answer {
+      width: 100%;
+      text-align: right;
+      padding: 15px;
+      border-radius: 11px;
+      border: 1px solid #503044;
+      background: #261722;
+      color: white;
+      cursor: pointer;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .answer:disabled {
+      cursor: default;
+      opacity: 1;
+    }
+
+    .answer.selected {
+      border-color: #ff477e;
+      background: #482036;
+    }
+
+    .answer.correct {
+      background: #123e2b;
+      border-color: #28c878;
+      color: #70f0ad;
+    }
+
+    .answer.wrong {
+      background: #481d29;
+      border-color: #ff536b;
+      color: #ff9aaa;
+    }
+
+    .feedback {
+      display: none;
+      padding: 15px;
+      margin-top: 18px;
+      border-radius: 12px;
+      line-height: 1.9;
+      background: #29202a;
+      color: #ddd;
+    }
+
+    .feedback.good {
+      border: 1px solid #28c878;
+    }
+
+    .feedback.bad {
+      border: 1px solid #ff536b;
+    }
+
+    .main-btn {
+      margin-top: 20px;
+      width: 100%;
+      background: #a52c57;
+      border: none;
+      font-weight: bold;
+    }
+
+    .main-btn:disabled {
+      opacity: .4;
+      cursor: not-allowed;
+    }
+
+    .result {
+      display: none;
+      text-align: center;
+      padding: 30px 15px;
+      background: #1b1019;
+      border: 1px solid #51253a;
+      border-radius: 18px;
+      margin-top: 30px;
+    }
+
+    .result h2 {
+      color: #ff7198;
+      margin-bottom: 15px;
+    }
+
+    .result .score {
+      font-size: 40px;
+      margin: 15px;
+      color: #70f0ad;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 25px;
+      background: #a52c57;
+      border-radius: 10px;
+      color: white;
+    }
+
+    @media(max-width: 520px) {
+      .categories {
+        grid-template-columns: 1fr;
+      }
+
+      .level-buttons {
+        grid-template-columns: 1fr;
+      }
+
+      .quiz {
+        padding: 17px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h2>⚡ زانستی تەکنەلۆژیا</h2>
+  <a href="index.html">← گەڕانەوە بۆ سەرەتا</a>
+</header>
+
+<section class="hero">
+  <h1>ناوەندی <span>تاقیکردنەوەکان</span></h1>
+  <p>
+    زانیارییەکانت تاقی بکەرەوە، ئاستەکەت بەرز بکەرەوە
+    و ببە بە شارەزای تەکنەلۆژیا.
+  </p>
+</section>
+
+<main class="container">
+
+  <h2 class="section-title">📚 بابەتی تاقیکردنەوە هەڵبژێرە</h2>
+
+  <div class="categories" id="categories">
+    <button class="category" onclick="chooseCategory('programming')">
+      <span class="emoji">💻</span>
+      <h3>پرۆگرامسازی</h3>
+      <p>HTML، CSS، JavaScript و بنەماکانی کۆدنووسین</p>
+    </button>
+
+    <button class="category" onclick="chooseCategory('computer')">
+      <span class="emoji">🖥️</span>
+      <h3>کۆمپیوتەر</h3>
+      <p>پارچەکانی کۆمپیوتەر و شێوازی کارکردنیان</p>
+    </button>
+
+    <button class="category" onclick="chooseCategory('ai')">
+      <span class="emoji">🤖</span>
+      <h3>زیرەکی دەستکرد</h3>
+      <p>AI، فێربوونی ئامێر و تەکنەلۆژیای نوێ</p>
+    </button>
+
+    <button class="category" onclick="chooseCategory('network')">
+      <span class="emoji">🌐</span>
+      <h3>تۆڕ و ئینتەرنێت</h3>
+      <p>Network، Wi-Fi و پەیوەندییەکان</p>
+    </button>
+  </div>
+
+  <section class="levels" id="levels">
+    <h2 class="section-title" id="categoryTitle">ئاستی تاقیکردنەوە</h2>
+    <div class="level-buttons">
+      <button class="level-btn" onclick="startQuiz('easy')">🟢 ئاسان</button>
+      <button class="level-btn" onclick="startQuiz('medium')">🟡 مامناوەند</button>
+      <button class="level-btn" onclick="startQuiz('advanced')">🔴 پێشکەوتوو</button>
+    </div>
+  </section>
+
+  <section class="quiz" id="quiz">
+    <div class="quiz-info">
+      <span id="quizTitle"></span>
+      <span id="questionNumber"></span>
+      <span id="scoreText">خاڵ: 0</span>
+    </div>
+
+    <div class="progress">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <h3 class="question" id="questionText"></h3>
+
+    <div class="answers" id="answers"></div>
+
+    <div class="feedback" id="feedback"></div>
+
+    <button class="main-btn" id="checkBtn" onclick="checkAnswer()" disabled>
+      پشکنینی وەڵام
+    </button>
+
+    <button class="main-btn" id="nextBtn" onclick="nextQuestion()" style="display:none">
+      پرسیاری دواتر ←
+    </button>
+  </section>
+
+  <section class="result" id="result">
+    <h2>🎉 تاقیکردنەوە تەواو بوو!</h2>
+    <p>ئەنجامی تاقیکردنەوەکەت:</p>
+    <div class="score" id="finalScore"></div>
+    <p id="resultMessage"></p>
+    <button class="main-btn" onclick="backToLevels()">دووبارە تاقیکردنەوە</button>
+    <button class="main-btn" onclick="backToCategories()">گەڕانەوە بۆ بابەتەکان</button>
+  </section>
+
+</main>
+
+<script>
+const quizData = {
+  programming: {
+    title: "پرۆگرامسازی",
+    easy: [
+      {
+        q: "HTML بۆ چی بەکاردێت؟",
+        a: ["دروستکردنی پێکهاتەی وێبسایت", "دروستکردنی سیستەمی کارپێکردن", "پاراستنی کۆمپیوتەر", "بەڕێوەبردنی تۆڕ"],
+        c: 0,
+        e: "HTML بۆ دیاریکردنی پێکهاتە و ناوەڕۆکی پەڕەی وێب بەکاردێت."
+      },
+      {
+        q: "کامەیان زمانی پرۆگرامسازییە؟",
+        a: ["HTML", "JavaScript", "HTTP", "Wi-Fi"],
+        c: 1,
+        e: "JavaScript زمانێکی پرۆگرامسازییە کە کارلێک لە وێبسایت دروست دەکات."
+      }
+    ],
+    medium: [
+      {
+        q: "کام فەرمان لە JavaScript بۆ چاپکردنی زانیاری لە Console بەکاردێت؟",
+        a: ["print()", "console.log()", "show()", "writeConsole()"],
+        c: 1,
+        e: "console.log() بۆ پیشاندانی زانیاری لە Console بەکاردێت."
+      },
+      {
+        q: "لە CSS، کام تایبەتمەندی ڕەنگی نووسین دەگۆڕێت؟",
+        a: ["background", "font-size", "color", "margin"],
+        c: 2,
+        e: "color ڕەنگی دەقی ناو پەڕە دەگۆڕێت."
+      }
+    ],
+    advanced: [
+      {
+        q: "لە JavaScript، کامەیان جۆری داتای Boolean دەگەڕێنێتەوە؟",
+        a: ['typeof "Hello"', "typeof 25", "typeof true", "typeof {}"],
+        c: 2,
+        e: "typeof true ئەنجامی string یان دەبێت، بەڵام جۆری داتای true بریتییە لە Boolean."
+      },
+      {
+        q: "کام فەرمان بۆ پشکنینی یەکسانی نرخ و جۆری داتا بەکاردێت؟",
+        a: ["=", "==", "===", "!="],
+        c: 2,
+        e: "=== بەراوردی نرخ و جۆری داتا پێکەوە ئەنجام دەدات."
+      }
+    ]
+  },
+
+  computer: {
+    title: "کۆمپیوتەر",
+    easy: [
+      {
+        q: "CPU چییە؟",
+        a: ["بیرگەی کۆمپیوتەر", "پرۆسێسەر", "کارت گرافیک", "هارد"],
+        c: 1,
+        e: "CPU ناوەندی پرۆسێسکردنی زانیاری و جێبەجێکردنی فەرمانەکانە."
+      },
+      {
+        q: "کامەیان بۆ هەڵگرتنی فایل بەکاردێت؟",
+        a: ["SSD", "Mouse", "Keyboard", "Monitor"],
+        c: 0,
+        e: "SSD جۆرێکە لە بیرگەی هەمیشەیی بۆ هەڵگرتنی فایل."
+      }
+    ],
+    medium: [
+      {
+        q: "RAM چی دەکات؟",
+        a: ["زانیاریی کاتی هەڵدەگرێت", "وێنە چاپ دەکات", "ئینتەرنێت دابین دەکات", "وزە دروست دەکات"],
+        c: 0,
+        e: "RAM داتای پێویستی بەرنامە چالاکەکان بە شێوەی کاتی هەڵدەگرێت."
+      },
+      {
+        q: "کام بەش بەرپرسیارە لە پیشاندانی وێنە و گرافیک؟",
+        a: ["GPU", "RAM", "SSD", "Power Supply"],
+        c: 0,
+        e: "GPU پرۆسێسکردنی گرافیک و وێنە ئەنجام دەدات."
+      }
+    ],
+    advanced: [
+      {
+        q: "مەبەست لە Motherboard چییە؟",
+        a: ["پارچەیەکی بێ گرنگی", "بۆردی سەرەکی بۆ پەیوەندی پارچەکان", "بیرگەی کاتی", "تەنها بۆ دەنگ"],
+        c: 1,
+        e: "Motherboard پارچە سەرەکییەکە کە بەشە جیاوازەکانی کۆمپیوتەر پێکەوە دەبەستێتەوە."
+      },
+      {
+        q: "کامەیان بیرگەی خێراترە بۆ کاری کاتی CPU؟",
+        a: ["HDD", "DVD", "Cache", "USB"],
+        c: 2,
+        e: "Cache بیرگەیەکی زۆر خێرایە کە CPU بۆ دەستگەیشتنی خێرا بە داتا بەکاری دەهێنێت."
+      }
+    ]
+  },
+
+  ai: {
+    title: "زیرەکی دەستکرد",
+    easy: [
+      {
+        q: "AI واتای چییە؟",
+        a: ["زیرەکی دەستکرد", "ئینتەرنێتی خێرا", "جۆرێک لە کۆمپیوتەر", "سیستەمی چاپ"],
+        c: 0,
+        e: "AI کورتکراوەی Artificial Intelligence ـە، واتە زیرەکی دەستکرد."
+      },
+      {
+        q: "AI دەتوانێت لە چی یارمەتیمان بدات؟",
+        a: ["تەنها گۆڕینی ڕەنگ", "شیکردنەوەی زانیاری و فێربوون", "تەنها چالاککردنی مۆبایل", "هیچ شتێک"],
+        c: 1,
+        e: "AI دەتوانێت داتا شیکاتەوە و لە زۆر کاردا یارمەتی مرۆڤ بدات."
+      }
+    ],
+    medium: [
+      {
+        q: "Machine Learning چییە؟",
+        a: ["جۆرێک لە هارد", "فێربوونی ئامێر لە داتا", "زمانێکی نووسین", "سیستەمی چاپ"],
+        c: 1,
+        e: "Machine Learning لقێکە لە AI کە سیستەم لە داتا فێر دەبێت."
+      },
+      {
+        q: "داتا لە فێربوونی AI دا چ ڕۆڵێکی هەیە؟",
+        a: ["هیچ ڕۆڵێکی نییە", "تەنها بۆ دیزاینە", "بنەمای فێربوونی مۆدێلەکانە", "تەنها بۆ دەنگە"],
+        c: 2,
+        e: "داتا بۆ فێرکردن و تاقیکردنەوەی زۆرێک لە مۆدێلەکانی AI پێویستە."
+      }
+    ],
+    advanced: [
+      {
+        q: "Neural Network لە AI دا چییە؟",
+        a: ["تۆڕی ئینتەرنێت", "مۆدێلێک کە لە شێوازی کارکردنی نیورۆنەکان وەردەگرێت", "جۆرێک لە هارد", "بەرنامەی چاپ"],
+        c: 1,
+        e: "Neural Network مۆدێلێکی کۆمپیوتەرییە کە بە شێوەیەکی سادە لە تۆڕی نیورۆنەکان وەردەگرێت."
+      },
+      {
+        q: "Training Data لە AI دا بۆ چی بەکاردێت؟",
+        a: ["بۆ خاوکردنی کۆمپیوتەر", "بۆ فێرکردنی مۆدێل", "بۆ گۆڕینی شاشە", "بۆ دروستکردنی ئینتەرنێت"],
+        c: 1,
+        e: "Training Data ئەو داتایانەن کە مۆدێل بەهۆیانەوە فێر دەکرێت."
+      }
+    ]
+  },
+
+  network: {
+    title: "تۆڕ و ئینتەرنێت",
+    easy: [
+      {
+        q: "Internet چییە؟",
+        a: ["تۆڕێکی جیهانی", "جۆرێک لە کیبۆرد", "بەرنامەی وێنە", "پارچەیەکی کۆمپیوتەر"],
+        c: 0,
+        e: "ئینتەرنێت تۆڕێکی جیهانییە کە کۆمپیوتەر و ئامێرەکان پێکەوە دەبەستێتەوە."
+      },
+      {
+        q: "Wi-Fi بۆ چی بەکاردێت؟",
+        a: ["چاپکردن", "پەیوەندی تۆڕی بێ‌تەل", "پاراستنی شاشە", "زیادکردنی بیرگە"],
+        c: 1,
+        e: "Wi-Fi ڕێگایەکە بۆ پەیوەندی بێ‌تەل بە تۆڕ."
+      }
+    ],
+    medium: [
+      {
+        q: "Router چی دەکات؟",
+        a: ["ڕێڕەوی داتا لەنێوان تۆڕەکاندا دیاری دەکات", "وێنە چاپ دەکات", "فایلەکان دەسڕێتەوە", "دەنگ تۆمار دەکات"],
+        c: 0,
+        e: "Router پاکێتە داتاکان لەنێوان تۆڕەکاندا ڕێنمایی دەکات."
+      },
+      {
+        q: "IP Address بۆ چی بەکاردێت؟",
+        a: ["ناسینەوەی ئامێر لە تۆڕ", "گۆڕینی ڕەنگ", "پێوانەکردنی پلەی گەرمی", "خێراکردنی کیبۆرد"],
+        c: 0,
+        e: "IP Address ناونیشانێکی ژمارەییە بۆ ناسینەوەی ئامێر لە تۆڕ."
+      }
+    ],
+    advanced: [
+      {
+        q: "DNS چی دەکات؟",
+        a: ["ناوی دۆمەین دەگۆڕێت بۆ IP Address", "کۆمپیوتەر پاک دەکاتەوە", "پارێزگاری لە شاشە دەکات", "فایل کۆپی دەکات"],
+        c: 0,
+        e: "DNS ناوی دۆمەین وەک example.com دەدۆزێتەوە و بە IP Address ـەوە پەیوەندی دەدات."
+      },
+      {
+        q: "HTTPS بە گشتی چ سوودێکی هەیە؟",
+        a: ["زیادکردنی ڕووناکی", "پاراستنی پەیوەندی نێوان وێبگەڕ و ماڵپەڕ", "خێراکردنی CPU", "زیادکردنی بیرگە"],
+        c: 1,
+        e: "HTTPS پەیوەندی نێوان وێبگەڕ و ماڵپەڕ بە شێوەیەکی پارێزراو کۆد دەکات."
+      }
+    ]
+  }
+};
+
+let currentCategory = "";
+let currentLevel = "";
+let questions = [];
+let questionIndex = 0;
+let score = 0;
+let selectedAnswer = null;
+let answered = false;
+
+function chooseCategory(category) {
+  currentCategory = category;
+
+  document.getElementById("categoryTitle").textContent =
+    "ئاستی تاقیکردنەوەی " + quizData[category].title;
+
+  document.getElementById("levels").style.display = "block";
+  document.getElementById("quiz").style.display = "none";
+  document.getElementById("result").style.display = "none";
+
+  document.getElementById("levels").scrollIntoView({behavior:"smooth"});
+}
+
+function startQuiz(level) {
+  currentLevel = level;
+  questions = quizData[currentCategory][level];
+  questionIndex = 0;
+  score = 0;
+
+  document.getElementById("levels").style.display = "none";
+  document.getElementById("result").style.display = "none";
+  document.getElementById("quiz").style.display = "block";
+
+  showQuestion();
+  document.getElementById("quiz").scrollIntoView({behavior:"smooth"});
+}
+
+function showQuestion() {
+  selectedAnswer = null;
+  answered = false;
+
+  const q = questions[questionIndex];
+
+  document.getElementById("quizTitle").textContent =
+    quizData[currentCategory].title;
+
+  document.getElementById("questionNumber").textContent =
+    "پرسیار " + (questionIndex + 1) + " / " + questions.length;
+
+  document.getElementById("scoreText").textContent = "خاڵ: " + score;
+
+  document.getElementById("questionText").textContent = q.q;
+
+  document.getElementById("progressBar").style.width =
+    (questionIndex / questions.length * 100) + "%";
+
+  document.getElementById("feedback").style.display = "none";
+  document.getElementById("checkBtn").style.display = "block";
+  document.getElementById("checkBtn").disabled = true;
+  document.getElementById("nextBtn").style.display = "none";
+
+  const answers = document.getElementById("answers");
+  answers.innerHTML = "";
+
+  q.a.forEach((answer, index) => {
+    const button = document.createElement("button");
+    button.className = "answer";
+    button.textContent = ["A","B","C","D"][index] + " - " + answer;
+
+    button.onclick = () => selectAnswer(index, button);
+
+    answers.appendChild(button);
+  });
+}
+
+function selectAnswer(index, button) {
+  if (answered) return;
+
+  selectedAnswer = index;
+
+  document.querySelectorAll(".answer").forEach(btn => {
+    btn.classList.remove("selected");
+  });
+
+  button.classList.add("selected");
+  document.getElementById("checkBtn").disabled = false;
+}
+
+function checkAnswer() {
+  if (selectedAnswer === null || answered) return;
+
+  answered = true;
+
+  const q = questions[questionIndex];
+  const buttons = document.querySelectorAll(".answer");
+  const feedback = document.getElementById("feedback");
+
+  buttons.forEach(btn => btn.disabled = true);
+
+  buttons[q.c].classList.add("correct");
+
+  if (selectedAnswer === q.c) {
+    score++;
+    feedback.className = "feedback good";
+    feedback.innerHTML = "✓ ئافەرین! وەڵامەکەت ڕاستە.<br>" + q.e;
+  } else {
+    buttons[selectedAnswer].classList.add("wrong");
+    feedback.className = "feedback bad";
+    feedback.innerHTML =
+      "✗ وەڵامەکەت هەڵەیە.<br>وەڵامی ڕاست: " +
+      ["A","B","C","D"][q.c] + "<br>" + q.e;
+  }
+
+  feedback.style.display = "block";
+  document.getElementById("scoreText").textContent = "خاڵ: " + score;
+  document.getElementById("checkBtn").style.display = "none";
+
+  const nextBtn = document.getElementById("nextBtn");
+  nextBtn.style.display = "block";
+
+  nextBtn.textContent =
+    questionIndex === questions.length - 1
+      ? "بینینی ئەنجام"
+      : "پرسیاری دواتر ←";
+}
+
+function nextQuestion() {
+  questionIndex++;
+
+  if (questionIndex < questions.length) {
+    showQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  document.getElementById("quiz").style.display = "none";
+  document.getElementById("result").style.display = "block";
+
+  document.getElementById("finalScore").textContent =
+    score + " / " + questions.length;
+
+  const percentage = score / questions.length * 100;
+
+  let message = "هەوڵێکی باش بوو! بەردەوام بە.";
+
+  if (percentage === 100) {
+    message = "ناوازە! هەموو وەڵامەکانت ڕاست بوون.";
+  } else if (percentage >= 50) {
+    message = "باشە! زانیارییەکانت پەرەیان پێبدە.";
+  }
+
+  document.getElementById("resultMessage").textContent = message;
+
+  document.getElementById("progressBar").style.width = "100%";
+}
+
+function backToLevels() {
+  document.getElementById("result").style.display = "none";
+  document.getElementById("levels").style.display = "block";
+}
+
+function backToCategories() {
+  document.getElementById("result").style.display = "none";
+  document.getElementById("levels").style.display = "none";
+  document.getElementById("categories").scrollIntoView({behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>
