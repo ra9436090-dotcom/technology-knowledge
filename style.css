@@ -140,12 +140,18 @@ a {
 /* HERO ART */
 
 .hero-art {
-  min-height: 330px;
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  isolation: isolate;
+  
+.hero-art {
+  width: 100%;
+  min-height: 380px;
+  background-image: url("hero-tech.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
 }
 
 .tech-glow {
