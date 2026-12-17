@@ -4,116 +4,115 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#16070d">
+  <meta name="theme-color" content="#100006">
   <meta name="description" content="زانستی تەکنەلۆژیا - فێربوون لە سفرەوە تا لوتکە">
   <title>زانستی تەکنەلۆژیا</title>
-
   <link rel="stylesheet" href="style.css">
   <link rel="manifest" href="manifest.json">
 </head>
 
 <body>
 
-<header>
-  <div class="container header-content">
-    <div class="logo">🎓 زانستی تەکنەلۆژیا</div>
-    <nav>
-      <a href="#">سەرەکی</a>
-      <a href="#courses">وانەکان</a>
-      <a href="#progress">پێشکەوتن</a>
-    </nav>
-  </div>
+<header class="header">
+  <div class="logo">🎓 زانستی <span>تەکنەلۆژیا</span></div>
+  <nav>
+    <a href="#home">سەرەکی</a>
+    <a href="#courses">وانەکان</a>
+    <a href="#progress">من</a>
+    <a href="#settings">⚙️</a>
+  </nav>
 </header>
 
-<main class="container">
+<main>
 
-  <section class="hero">
-    <h1>👋 بەخێربێیت</h1>
-    <h1>جیهانی <span>تەکنەلۆژیا</span> چاوەڕێتە!</h1>
-    <p>
-      فێربە، گەشە بکە، سەرکەوتوو بە.<br>
-      لە سفرەوە دەست پێ بکە و ببە بە شارەزای کۆمپیوتەر.
-    </p>
-    <a href="#courses" class="main-button">دەست پێ بکە 🚀</a>
-  </section>
+<section class="hero" id="home">
+  <div class="hero-text">
+    <h2>👋 بەخێربێیت</h2>
+    <h1>جیهانی <span>تەکنەلۆژیا</span><br>چاوەڕێتە!</h1>
+    <p>فێربە، گەشە بکە، سەرکەوتوو بە.<br>
+    لە سفرەوە دەست پێ بکە و ببە بە شارەزای کۆمپیوتەر.</p>
+    <a href="#courses" class="main-button">🚀 دەست پێ بکە</a>
+  </div>
 
-  <section id="courses">
-    <h2 class="section-title">⭐ بوارەکانی فێربوون</h2>
+  <div class="hero-art">
+    <div class="tech-glow">💻</div>
+    <div class="tech-code">&lt; / &gt;</div>
+    <span class="tech-chip">CPU</span>
+    <span class="tech-brain">🧠</span>
+    <span class="tech-world">🌐</span>
+  </div>
+</section>
 
-    <div class="cards">
+<section class="section container" id="courses">
+  <h2 class="section-title">⭐ بوارەکانی فێربوون</h2>
 
-      <a href="#programming" class="card">
-        <div class="icon">💻</div>
-        <h3>پرۆگرامسازی</h3>
-        <p>فێربوونی کۆدنوسین لە سفرەوە.</p>
-      </a>
+  <div class="courses">
+    <a href="#programming" class="course-card">
+      <div class="course-icon orange">⌨️</div>
+      <h3>پرۆگرامسازی</h3>
+      <p>فێربوونی کۆدنوسین</p>
+    </a>
 
-      <a href="#computer" class="card">
-        <div class="icon">🖥️</div>
-        <h3>کۆمپیوتەر</h3>
-        <p>فێربوونی پارچە و پێکهاتەکانی کۆمپیوتەر.</p>
-      </a>
+    <a href="#computer" class="course-card">
+      <div class="course-icon blue">🖥️</div>
+      <h3>کۆمپیوتەر</h3>
+      <p>پارچە و پێکهاتەکان</p>
+    </a>
 
-      <a href="#ai" class="card">
-        <div class="icon">🧠</div>
-        <h3>زیرەکی دەستکرد</h3>
-        <p>فێربوونی بنەماکانی AI.</p>
-      </a>
+    <a href="#ai" class="course-card">
+      <div class="course-icon purple">🧠</div>
+      <h3>زیرەکی دەستکرد</h3>
+      <p>فێربوونی AI</p>
+    </a>
 
-      <a href="#network" class="card">
-        <div class="icon">🌐</div>
-        <h3>تۆڕ و ئینتەرنێت</h3>
-        <p>فێربوونی تۆڕ و پەیوەندییەکان.</p>
-      </a>
+    <a href="#network" class="course-card">
+      <div class="course-icon cyan">🌐</div>
+      <h3>تۆڕ و ئینتەرنێت</h3>
+      <p>بنەماکانی تۆڕ</p>
+    </a>
+  </div>
+</section>
 
-    </div>
-  </section>
-
-  <section class="progress-box" id="progress">
-    <h3>🏆 پێشکەوتنی تۆ</h3>
+<section class="progress-card container" id="progress">
+  <div>
+    <h2>🏆 پێشکەوتنی تۆ</h2>
     <p>ئاست: دەستپێک</p>
-    <div class="progress-bar">
+  </div>
+  <div class="progress-content">
+    <div class="progress-track">
       <div class="progress-fill"></div>
     </div>
-    <p style="margin-top:10px">0% — بەردەوام بە! 💪</p>
-  </section>
+    <p>0% — بەردەوام بە! 💪</p>
+  </div>
+  <div class="trophy">🏆</div>
+</section>
 
-  <section class="cards">
-    <div class="card">
-      <div class="icon">📊</div>
-      <h3>ئامارەکان</h3>
-      <p>پێشکەوتنەکانت ببینە.</p>
-    </div>
+<section class="section container">
+  <h2 class="section-title">⭐ بەخێرایی بەستەرەکان</h2>
 
-    <div class="card">
-      <div class="icon">📝</div>
-      <h3>تاقیکردنەوە</h3>
-      <p>زانستەکانت تاقی بکەرەوە.</p>
-    </div>
-
-    <div class="card">
-      <div class="icon">🎁</div>
-      <h3>خەڵاتەکان</h3>
-      <p>بە خەڵات پێش بکەوە.</p>
-    </div>
-
-    <div class="card">
-      <div class="icon">⚙️</div>
-      <h3>ڕێکخستن</h3>
-      <p>ڕێکخستنەکان.</p>
-    </div>
-  </section>
+  <div class="shortcuts">
+    <a href="#statistics" class="shortcut">📊 <span>ئامارەکان</span></a>
+    <a href="#quiz" class="shortcut">📝 <span>تاقیکردنەوە</span></a>
+    <a href="#rewards" class="shortcut">🎁 <span>خەڵاتەکان</span></a>
+    <a href="#settings" class="shortcut">⚙️ <span>ڕێکخستن</span></a>
+  </div>
+</section>
 
 </main>
 
 <footer>
   ❤️ لەگەڵ زانستی تەکنەلۆژیا، بۆ داهاتوویەکی باشتر.
-  <br><br>
-  © 2026 Technology Knowledge
+  <p>© 2026 Technology Knowledge</p>
 </footer>
 
-<script src="script.js"></script>
+<nav class="bottom-nav">
+  <a class="active" href="#home">🏠<span>سەرەکی</span></a>
+  <a href="#courses">📚<span>وانەکان</span></a>
+  <a href="#progress">🏆<span>دەستکەوتەکان</span></a>
+  <a href="#settings">👤<span>من</span></a>
+</nav>
 
+<script src="script.js"></script>
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
