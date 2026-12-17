@@ -55,6 +55,13 @@
       background: #19000d;
       color: white;
       text-decoration: none;
+      transition: .25s;
+    }
+
+    .lesson-card:hover {
+      border-color: #ff477a;
+      transform: translateY(-3px);
+      background: #260013;
     }
 
     .lesson-number {
@@ -90,6 +97,62 @@
       color: #ff8eae;
       line-height: 1.8;
       margin: 20px 0;
+      white-space: pre-wrap;
+    }
+
+    .lesson-section {
+      scroll-margin-top: 25px;
+    }
+
+    .lesson-section h3 {
+      color: #ff6b94;
+      margin: 22px 0 10px;
+    }
+
+    .lesson-section p {
+      line-height: 2;
+      color: #d8c3cc;
+      margin: 10px 0;
+    }
+
+    .lesson-task,
+    .lesson-quiz {
+      background: #19000d;
+      border: 1px solid #66203a;
+      border-radius: 15px;
+      padding: 18px;
+      margin-top: 20px;
+    }
+
+    .lesson-quiz button {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 9px 0;
+      border: 1px solid #702039;
+      border-radius: 10px;
+      background: #260013;
+      color: white;
+      text-align: right;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .lesson-quiz button:hover {
+      background: #570b2a;
+    }
+
+    .quiz-result {
+      color: #ff8eae;
+      font-weight: bold;
+      margin-top: 12px;
+    }
+
+    .lesson-group {
+      color: #ff477a;
+      margin: 38px 0 17px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #48202f;
     }
 
     .back-button {
@@ -109,6 +172,11 @@
 
       .lesson-card {
         padding: 15px;
+      }
+
+      .code-box {
+        padding: 14px;
+        font-size: 13px;
       }
     }
   </style>
@@ -133,237 +201,18 @@
       بەخێربێیت بۆ جیهانی کۆدنوسین!
       لێرەوە لە سفرەوە دەست پێ دەکەین
       و هەنگاو بە هەنگاو فێری دروستکردنی وێبسایت دەبین.
+      ئەم کۆرسە ٥٣ وانەی هەیە و لە بنەڕەتەوە دەگاتە ئاستی پێشکەوتوو.
     </p>
     <a href="#lessons" class="back-button">🚀 دەست پێ بکە</a>
   </section>
 
   <h2 class="lesson-title">📚 وانەکانی فێربوون</h2>
 
-  <section id="lessons">
+  <section id="lessons"></section>
 
-    <a href="#lesson1" class="lesson-card">
-      <div class="lesson-number">01</div>
-      <div>
-        <h3>پرۆگرامسازی چییە؟</h3>
-        <p>ئاشنابوون بە جیهانی کۆدنوسین</p>
-      </div>
-      <span>←</span>
-    </a>
+  <div id="lesson-content"></div>
 
-    <a href="#lesson2" class="lesson-card">
-      <div class="lesson-number">02</div>
-      <div>
-        <h3>HTML چییە؟</h3>
-        <p>دروستکردنی پێکهاتەی وێبسایت</p>
-      </div>
-      <span>←</span>
-    </a>
-
-    <a href="#lesson3" class="lesson-card">
-      <div class="lesson-number">03</div>
-      <div>
-        <h3>CSS چییە؟</h3>
-        <p>جوانکردنی دیزاینی وێبسایت</p>
-      </div>
-      <span>←</span>
-    </a>
-
-    <a href="#lesson4" class="lesson-card">
-      <div class="lesson-number">04</div>
-      <div>
-        <h3>JavaScript چییە؟</h3>
-        <p>زیادکردنی کارلێک لە وێبسایت</p>
-      </div>
-      <span>←</span>
-    </a>
-
-  </section>
-
-  <h2 class="lesson-title" id="lesson1">🎯 وانەی یەکەم: پرۆگرامسازی چییە؟</h2>
-
-  <section class="program-hero">
-    <p>
-      پرۆگرامسازی واتە نووسینی فەرمان بۆ کۆمپیوتەر،
-      بۆ ئەوەی کارێکی دیاریکراو ئەنجام بدات.
-      <br><br>
-      بۆ نموونە: دەتوانین فەرمانێک بنووسین
-      کە کۆمپیوتەر وشەی Hello پیشان بدات.
-    </p>
-
-    <h3>نموونەیەکی سادە بە JavaScript:</h3>
-
-    <div class="code-box">
-      console.log("Hello World!");
-    </div>
-
-    <p>
-      ئەم کۆدە فەرمان دەدات وشەی Hello World!
-      لە شوێنی دەرئەنجامی پرۆگرامەکەدا پیشان بدرێت.
-    </p>
-  </section>
-
-  <h2 class="lesson-title" id="lesson2">🌐 وانەی دووەم: HTML</h2>
-
-  <section class="program-hero">
-    <p>
-      HTML زمانێکە کە بۆ دروستکردنی پێکهاتەی وێبسایت بەکاردێت.
-      وەک سەردێڕ، دەق، وێنە و بەستەر.
-    </p>
-
-    <div class="code-box">
-      &lt;h1&gt;سڵاو جیهان&lt;/h1&gt;
-      <br>
-      &lt;p&gt;بەخێربێیت بۆ وێبسایتی من&lt;/p&gt;
-    </div>
-  </section>
-
-  <h2 class="lesson-title" id="lesson3">🎨 وانەی سێیەم: CSS</h2>
-
-  <section class="program-hero">
-    <p>
-      CSS بۆ جوانکردنی وێبسایت بەکاردێت؛
-      وەک ڕەنگ، قەبارە و شوێنی بەشەکان.
-    </p>
-
-    <div class="code-box">
-      h1 {
-      <br>
-      &nbsp;&nbsp;color: red;
-      <br>
-      &nbsp;&nbsp;font-size: 30px;
-      <br>
-      }
-    </div>
-  </section>
-
-  <h2 class="lesson-title" id="lesson4">⚡ وانەی چوارەم: JavaScript</h2>
-
-  <section class="program-hero">
-    <p>
-      JavaScript وا دەکات وێبسایتەکە کارلێک بکات؛
-      بۆ نموونە کرتەکردن لە دوگمە و پیشاندانی پەیام.
-    </p>
-
-    <div class="code-box">
-      alert("بەخێربێیت!");
-    </div>
-  </section>
-<h2 class="lesson-title" id="lesson5">
-  📦 وانەی پێنجەم: گۆڕاوەکان (Variables)
-</h2>
-
-<section class="program-hero">
-  <h2>گۆڕاوەکان چییە؟</h2>
-
-  <p>
-    گۆڕاوە شوێنێکە لە بیرگەی کۆمپیوتەر
-    کە دەتوانین زانیاری تێدا هەڵبگرین.
-    وەک ناو، تەمەن و ژمارە.
-  </p>
-
-  <h3>نموونەی کۆد:</h3>
-
-  <div class="code-box">
-    <pre><code>let name = "Ali";
-let age = 15;
-
-console.log(name);
-console.log(age);</code></pre>
-  </div>
-
-  <h3>ڕوونکردنەوە:</h3>
-  <p>• let: گۆڕاوێک دروست دەکات.</p>
-  <p>• name: ناوی گۆڕاوەکەیە.</p>
-  <p>• "Ali": ئەو بەهایەیە کە هەڵگیراوە.</p>
-  <p>• console.log: زانیاری پیشان دەدات.</p>
-
-  <h3>ئەرکی تۆ:</h3>
-  <p>
-    گۆڕاوێک دروست بکە بە ناوی city
-    و ناوی شارێک تێیدا هەڵبگرە.
-  </p>
-
-  <h3>📝 تاقیکردنەوە</h3>
-  <p>کامەیان بۆ دروستکردنی گۆڕاو بەکاردێت؟</p>
-  <p>A) let</p>
-  <p>B) color</p>
-  <p>C) font-size</p>
-  <p>وەڵامی ڕاست: A</p>
-</section>
-<h2 class="lesson-title" id="lesson6">
-  🧩 وانەی شەشەم: جۆرەکانی داتا (Data Types)
-</h2>
-
-<section class="program-hero">
-  <h2>جۆرەکانی داتا چییە؟</h2>
-
-  <p>
-    لە JavaScript دا زانیاری جۆری جیاوازی هەیە.
-    بۆ نموونە ژمارە، دەق و بەهای ڕاست یان هەڵە.
-    ئەمانە پێیان دەوترێت Data Types.
-  </p>
-
-  <h3>١. ژمارەکان (Number)</h3>
-  <p>بۆ هەڵگرتنی ژمارە بەکاردێن.</p>
-
-  <div class="code-box">
-    <pre><code>let age = 15;
-let price = 25.5;
-
-console.log(age);
-console.log(price);</code></pre>
-  </div>
-
-  <h3>٢. دەقەکان (String)</h3>
-  <p>بۆ هەڵگرتنی ناو و وشە و دەق بەکاردێن.</p>
-
-  <div class="code-box">
-    <pre><code>let name = "Ali";
-let city = "Sulaimani";
-
-console.log(name);
-console.log(city);</code></pre>
-  </div>
-
-  <h3>٣. ڕاست و هەڵە (Boolean)</h3>
-  <p>تەنها دوو بەهای هەیە: true و false.</p>
-
-  <div class="code-box">
-    <pre><code>let isStudent = true;
-let isAdmin = false;
-
-console.log(isStudent);
-console.log(isAdmin);</code></pre>
-  </div>
-
-  <h3>٤. چۆن جۆری داتا بزانین؟</h3>
-  <p>بە فەرمانی typeof دەتوانین جۆری داتا بزانین.</p>
-
-  <div class="code-box">
-    <pre><code>let age = 15;
-let name = "Ali";
-let active = true;
-
-console.log(typeof age);
-console.log(typeof name);
-console.log(typeof active);</code></pre>
-  </div>
-
-  <h3>📝 تاقیکردنەوە</h3>
-  <p>کام جۆری داتا بۆ هەڵگرتنی دەق بەکاردێت؟</p>
-  <p>A) Number</p>
-  <p>B) String</p>
-  <p>C) Boolean</p>
-
-  <p>✅ وەڵامی ڕاست: B) String</p>
-
-  <h3>🎯 ئەرکی تۆ</h3>
-  <p>
-    سێ گۆڕاو دروست بکە:
-    یەکێک بۆ تەمەن، یەکێک بۆ ناو،
-    و یەکێک بۆ بەهای true.
-  </p>
-</section>  <a href="index.html" class="back-button">← گەڕانەوە بۆ سەرەکی</a>
+  <a href="index.html" class="back-button">← گەڕانەوە بۆ سەرەکی</a>
 
 </main>
 
@@ -371,6 +220,988 @@ console.log(typeof active);</code></pre>
   ❤️ لەگەڵ زانستی تەکنەلۆژیا، بۆ داهاتوویەکی باشتر.
   <p>© 2026 Technology Knowledge</p>
 </footer>
+
+<script>
+const lessons = [
+
+{
+group:"بەشی یەکەم: بنەماکانی پرۆگرامسازی",
+title:"پرۆگرامسازی چییە؟",
+desc:"ئاشنابوون بە جیهانی کۆدنوسین",
+text:"پرۆگرامسازی واتە نووسینی فەرمان بۆ کۆمپیوتەر، بۆ ئەوەی کارێکی دیاریکراو ئەنجام بدات. بۆ نموونە دروستکردنی وێبسایت، یاری، ئەپ و سیستەمی ژمێریاری.",
+code:'console.log("Hello World!");',
+explain:"console.log فەرمانێکە کە دەرئەنجام لە کۆنسۆڵ پیشان دەدات. بەرنامەنووس فەرمانەکان بە ڕیز دەنووسێت و کۆمپیوتەر جێبەجێیان دەکات.",
+task:"کۆدێک بنووسە کە ناوی خۆت لە کۆنسۆڵ پیشان بدات.",
+q:"پرۆگرامسازی چییە؟",
+opts:["نووسینی فەرمان بۆ کۆمپیوتەر","تەنها دروستکردنی وێنە","چاپکردنی بەڵگەنامە"],
+ans:0
+},
+
+{
+title:"زمانەکانی پرۆگرامسازی",
+desc:"جیاوازی نێوان زمانەکانی کۆدنوسین",
+text:"زمانی پرۆگرامسازی ڕێگای پەیوەندیکردن بە کۆمپیوتەرە. زمانە جیاوازەکان بۆ ئامانجی جیاواز بەکاردێن؛ وەک JavaScript بۆ وێب، Python بۆ ئامراز و داتا، و C++ بۆ بەرنامەی خێرا.",
+code:'// JavaScript\nconsole.log("Hello");\n\n// Python\nprint("Hello")',
+explain:"هەر زمانێک ڕێسای تایبەتی خۆی هەیە. گرنگە سەرەتا بنەماکان فێربیت، پاشان دەتوانیت زمانەکانی تر فێربیت.",
+task:"ناوی دوو زمانی پرۆگرامسازی بنووسە و بڵێ بۆچی بەکاردێن.",
+q:"کام زمان زۆر لە وێبسایتدا بەکاردێت؟",
+opts:["JavaScript","HTML تەنها","CSS"],
+ans:0
+},
+
+{
+title:"ئامرازەکانی پەرەپێدان",
+desc:"ناسینی وێبگەڕ و کۆدنوس",
+text:"بۆ دەستپێکردنی پرۆگرامسازی پێویستت بە کۆمپیوتەر یان مۆبایل، وێبگەڕ و دەستکاریکەری کۆد هەیە. دەستکاریکەری کۆد شوێنێکە کە کۆدەکانت تێدا دەنووسیت.",
+code:'// نموونەی کۆدێکی سادە\nconsole.log("من فێری کۆدنوسین دەبم");',
+explain:"وێبگەڕ وەک Chrome یان Safari دەتوانێت ئەنجامی HTML و CSS و JavaScript پیشان بدات. VS Code نموونەیەکە لە دەستکاریکەری کۆد.",
+task:"ناوی وێبگەڕێک و دەستکاریکەرێکی کۆد بنووسە.",
+q:"ئەرکی وێبگەڕ چییە؟",
+opts:["پیشاندانی پەڕەی وێب","نووسینی ئۆتۆماتیکی هەموو کۆدەکان","گۆڕینی کیبۆرد"],
+ans:0
+},
+
+{
+title:"فایل و فۆڵدەر",
+desc:"ڕێکخستنی فایلەکانی پڕۆژە",
+text:"فایل شوێنی هەڵگرتنی زانیارییە و فۆڵدەر بۆ ڕێکخستنی چەند فایل بەکاردێت. لە پڕۆژەی وێبدا زۆرجار فایلەکانی HTML و CSS و JavaScript بەجیا هەڵدەگیرێن.",
+code:'my-website/\n  index.html\n  style.css\n  script.js',
+explain:"index.html پێکهاتەی پەڕەیەکە، style.css دیزاینەکەی ڕێکدەخات و script.js کارلێک زیاد دەکات.",
+task:"فۆڵدەرێک بە ناوی my-website دابنێ و سێ فایل بۆی دروست بکە.",
+q:"کام فایل زۆرجار بۆ دیزاین بەکاردێت؟",
+opts:["style.css","index.html","photo.png"],
+ans:0
+},
+
+{
+title:"گۆڕاوەکان (Variables)",
+desc:"هەڵگرتنی زانیاری لە گۆڕاوەکاندا",
+text:"گۆڕاو شوێنێکە بۆ هەڵگرتنی بەها. دەتوانین ناو، تەمەن، نرخ و زانیارییەکانی تر تێیدا هەڵبگرین.",
+code:'let name = "Ali";\nlet age = 15;\n\nconsole.log(name);\nconsole.log(age);',
+explain:"let گۆڕاو دروست دەکات. name ناوی گۆڕاوەکەیە و Ali بەهایەکەیە. console.log دەرئەنجام پیشان دەدات.",
+task:"گۆڕاوێک بە ناوی city دروست بکە و ناوی شارێک تێیدا دابنێ.",
+q:"کام وشە بۆ دروستکردنی گۆڕاو بەکاردێت؟",
+opts:["let","color","font-size"],
+ans:0
+},
+
+{
+title:"جۆرەکانی داتا (Data Types)",
+desc:"ژمارە، دەق و بەهای ڕاست و هەڵە",
+text:"داتا جۆری جیاوازی هەیە. Number بۆ ژمارە، String بۆ دەق و Boolean بۆ true یان false بەکاردێت.",
+code:'let age = 15;\nlet name = "Ali";\nlet isStudent = true;\n\nconsole.log(typeof age);\nconsole.log(typeof name);\nconsole.log(typeof isStudent);',
+explain:"typeof جۆری داتاکە دەستنیشان دەکات. ژمارە بەبێ نیشانەی وتە، دەق لەناو ' ' یان \" \" و Boolean بە true یان false دەنووسرێت.",
+task:"سێ گۆڕاو دروست بکە: یەک بۆ ژمارە، یەک بۆ دەق و یەک بۆ Boolean.",
+q:"کام جۆری داتا بۆ دەقە؟",
+opts:["Number","String","Boolean"],
+ans:1
+},
+
+{
+title:"کۆمێنت لە کۆددا",
+desc:"نووسینی تێبینی لەناو کۆد",
+text:"کۆمێنت تێبینییەکە بۆ ئەوەی خۆت یان بەرنامەنووسێکی تر کۆدەکە باشتر تێبگات. کۆمێنت جێبەجێ ناکرێت.",
+code:'// ئەمە کۆمێنتێکی تاک هێڵە\n\n/* ئەمە\nکۆمێنتێکی\nچەند هێڵە */',
+explain:"// بۆ کۆمێنتی تاک هێڵ و /* ... */ بۆ کۆمێنتی چەند هێڵ بەکاردێت.",
+task:"لە سەر کۆدێک کۆمێنت بنووسە کە ئەرکی کۆدەکە ڕوون بکاتەوە.",
+q:"کام نیشانە بۆ کۆمێنتی تاک هێڵە؟",
+opts:["//","##","**"],
+ans:0
+},
+
+{
+title:"ئۆپەراتەرە ژمێریارییەکان",
+desc:"ئەنجامدانی کۆکردنەوە و لێکدانەوە",
+text:"ئۆپەراتەرە ژمێریارییەکان بۆ ئەنجامدانی کردارەکانی بیرکاری بەکاردێن. + کۆکردنەوە، - لێکدانەوە، * لێکدان و / دابەشکردنە.",
+code:'let a = 10;\nlet b = 5;\n\nconsole.log(a + b);\nconsole.log(a - b);\nconsole.log(a * b);\nconsole.log(a / b);',
+explain:"هەر ئۆپەراتەرێک کردارێکی دیاریکراو ئەنجام دەدات. دەتوانیت دەرئەنجامەکان لە کۆنسۆڵ ببینیت.",
+task:"دوو گۆڕاو دروست بکە و کۆکردنەوە و لێکدانەوەیان ئەنجام بدە.",
+q:"کام نیشانە بۆ لێکدانە؟",
+opts:["+","*","/"],
+ans:1
+},
+
+{
+group:"بەشی دووەم: HTML",
+title:"HTML چییە؟",
+desc:"دروستکردنی پێکهاتەی وێبسایت",
+text:"HTML زمانی نیشانەسازییە کە پێکهاتەی پەڕەی وێب دروست دەکات؛ وەک سەردێڕ، دەق، وێنە، لیست و بەستەر.",
+code:'<h1>سڵاو جیهان</h1>\n<p>بەخێربێیت بۆ وێبسایتی من</p>',
+explain:"h1 سەردێڕی سەرەکییە و p بۆ پاراگراف بەکاردێت. HTML بە تاغەکان پێکهاتەی پەڕە دروست دەکات.",
+task:"پەڕەیەک دروست بکە کە سەردێڕ و پاراگرافێکی تێدا بێت.",
+q:"HTML بۆ چی بەکاردێت؟",
+opts:["پێکهاتەی وێبسایت","تەنها ڕەنگ","تەنها ژمێریاری"],
+ans:0
+},
+
+{
+title:"پێکهاتەی سەرەتایی HTML",
+desc:"ناسینی تاغە سەرەکییەکان",
+text:"هەر پەڕەیەکی HTML پێکهاتەیەکی بنەڕەتی هەیە. DOCTYPE جۆری بەڵگەنامە دیاری دەکات، html هەموو پەڕەکە دەگرێتەوە، head زانیارییەکانی پەڕە و body ناوەڕۆکەکەیە.",
+code:'<!DOCTYPE html>\n<html lang="ku">\n<head>\n  <meta charset="UTF-8">\n  <title>پەڕەی من</title>\n</head>\n<body>\n  <h1>سڵاو</h1>\n</body>\n</html>',
+explain:"زانیارییەکانی head زۆرجار لە پەڕەکەدا ڕاستەوخۆ نابینرێن. ناوەڕۆکی بینراو لە body دادەنرێت.",
+task:"فایلێکی HTML بە پێکهاتەی تەواو دروست بکە.",
+q:"ناوەڕۆکی بینراوی پەڕە لە کوێ دادەنرێت؟",
+opts:["head","body","title"],
+ans:1
+},
+
+{
+title:"سەردێڕ و پاراگراف",
+desc:"نووسینی دەق لە پەڕەی وێب",
+text:"لە HTML دا h1 تا h6 بۆ سەردێڕ بەکاردێن. h1 گەورەترین پلەی سەردێڕە و h6 بچووکترینە. p بۆ پاراگرافە.",
+code:'<h1>سەردێڕی سەرەکی</h1>\n<h2>سەردێڕی لاوەکی</h2>\n<p>ئەمە پاراگرافێکە.</p>',
+explain:"سەردێڕەکان پێکهاتەی دەق ڕێکدەخەن و خوێندنەوەی پەڕە ئاسانتر دەکەن.",
+task:"سەردێڕێکی h1 و دوو پاراگراف دروست بکە.",
+q:"کام تاغ بۆ پاراگرافە؟",
+opts:["p","h1","img"],
+ans:0
+},
+
+{
+title:"بەستەرەکان (Links)",
+desc:"بەستنەوەی پەڕەکان بە یەکتر",
+text:"تاغی a بۆ دروستکردنی بەستەر بەکاردێت. href شوێنی ئەو پەڕە یان ماڵپەڕە دیاری دەکات کە بەستەرەکە بۆی دەچێت.",
+code:'<a href="https://example.com">\n  سەردانی ماڵپەڕ\n</a>',
+explain:"دەقی نێوان تاغەکانی a ئەوەیە کە بەکارهێنەر کرتەی لەسەر دەکات. href بەستەرەکە دیاری دەکات.",
+task:"بەستەرێک بۆ ماڵپەڕێکی فێرکاری دروست بکە.",
+q:"href بۆ چی بەکاردێت؟",
+opts:["دیاریکردنی بەستەر","دانانی وێنە","گۆڕینی ڕەنگ"],
+ans:0
+},
+
+{
+title:"وێنەکان لە HTML",
+desc:"زیادکردنی وێنە بۆ پەڕە",
+text:"تاغی img بۆ پیشاندانی وێنە بەکاردێت. src شوێنی وێنە و alt دەقێکی جێگرەوەیە کە وێنەکە ڕوون دەکاتەوە.",
+code:'<img src="photo.jpg" alt="وێنەی نموونە">',
+explain:"تاغی img تاغێکی داخراو نییە و پێویستی بە تاغی کۆتایی نییە. alt بۆ دەستڕاگەیشتن و کاتێک وێنەکە بارنابێت گرنگە.",
+task:"وێنەیەک بە img زیاد بکە و alt ـێکی گونجاوی بۆ بنووسە.",
+q:"کام attribute شوێنی وێنە دیاری دەکات؟",
+opts:["src","href","class"],
+ans:0
+},
+
+{
+title:"لیستەکان لە HTML",
+desc:"دروستکردنی لیستی ڕێکخراو و نەڕێکخراو",
+text:"ul لیستی خاڵدار دروست دەکات و ol لیستی ژمارەدار. هەر دانەیەکی لیست بە تاغی li دەنووسرێت.",
+code:'<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n  <li>JavaScript</li>\n</ul>\n\n<ol>\n  <li>یەکەم</li>\n  <li>دووەم</li>\n</ol>',
+explain:"ul بۆ لیستێکە کە ڕیزبەندی ژمارەیی گرنگ نییە. ol بۆ ئەو کاتەیە کە ڕیزبەندی گرنگە.",
+task:"لیستێکی خاڵدار بە سێ بابەتی دڵخواز دروست بکە.",
+q:"کام تاغ بۆ دانەی لیستە؟",
+opts:["li","p","h2"],
+ans:0
+},
+
+{
+title:"فۆڕمەکان لە HTML",
+desc:"وەرگرتنی زانیاری لە بەکارهێنەر",
+text:"فۆڕم بۆ وەرگرتنی زانیاری لە بەکارهێنەر بەکاردێت. input خانەی نووسین دروست دەکات و label ناوی خانەکە ڕوون دەکاتەوە.",
+code:'<form>\n  <label for="name">ناو:</label>\n  <input id="name" type="text">\n  <button type="submit">ناردن</button>\n</form>',
+explain:"type جۆری خانە دیاری دەکات. بۆ نموونە text بۆ دەق و email بۆ ناونیشانی ئیمەیڵ.",
+task:"فۆڕمێک دروست بکە کە خانەی ناو و دوگمەی ناردنی تێدا بێت.",
+q:"input بۆ چی بەکاردێت؟",
+opts:["وەرگرتنی زانیاری","دروستکردنی سەردێڕ","دانانی ڕەنگ"],
+ans:0
+},
+
+{
+title:"خشتەکان (Tables)",
+desc:"ڕێکخستنی زانیاری بە ڕیز و ستوون",
+text:"خشتە بۆ پیشاندانی زانیاریی ڕێکخراو بەکاردێت. table خشتە، tr ڕیز، th خانەی سەردێڕ و td خانەی داتا دروست دەکات.",
+code:'<table>\n  <tr>\n    <th>ناو</th>\n    <th>تەمەن</th>\n  </tr>\n  <tr>\n    <td>Ali</td>\n    <td>15</td>\n  </tr>\n</table>',
+explain:"هەر tr ڕیزێکە. لەناویدا th یان td دادەنرێت.",
+task:"خشتەیەک بە دوو ستوونی ناو و تەمەن دروست بکە.",
+q:"کام تاغ بۆ ڕیزی خشتەیە؟",
+opts:["tr","td","img"],
+ans:0
+},
+
+{
+title:"تاغەکانی semantic",
+desc:"ڕێکخستنی ماناداری پەڕە",
+text:"تاغەکانی semantic وەک header و nav و main و section و article و footer مانای بەشەکانی پەڕە ڕوون دەکەنەوە.",
+code:'<header>سەرپەڕە</header>\n<nav>لیستی بەستەرەکان</nav>\n<main>\n  <section>ناوەڕۆک</section>\n</main>\n<footer>ژێرپەڕە</footer>',
+explain:"بەکارهێنانی تاغی مانادار کۆدەکە ڕێکخراوتر دەکات و بۆ خوێنەری شاشەش سوودبەخشە.",
+task:"پەڕەیەک بە header و main و footer دروست بکە.",
+q:"footer زۆرجار لە کوێی پەڕەیە؟",
+opts:["بەشی کۆتایی","سەرپەڕە","ناوەڕاستی هەموو وشەکان"],
+ans:0
+},
+
+{
+group:"بەشی سێیەم: CSS",
+title:"CSS چییە؟",
+desc:"جوانکردنی دیزاینی وێبسایت",
+text:"CSS بۆ دیزاینکردنی پەڕەی وێب بەکاردێت؛ وەک ڕەنگ، قەبارە، فۆنت، بۆشایی و شوێنی بەشەکان.",
+code:'h1 {\n  color: red;\n  font-size: 30px;\n}',
+explain:"h1 selector ـە، color و font-size تایبەتمەندییەکانن و red و 30px بەهاکانن.",
+task:"ڕەنگی سەردێڕێک بگۆڕە بۆ شین و قەبارەکەی 30px بکە.",
+q:"CSS بۆ چی بەکاردێت؟",
+opts:["دیزاینی وێبسایت","هەڵگرتنی داتا","دروستکردنی داتابەیس"],
+ans:0
+},
+
+{
+title:"ڕێگاکانی زیادکردنی CSS",
+desc:"Inline و Internal و External CSS",
+text:"سێ ڕێگا هەیە بۆ زیادکردنی CSS: Inline لەناو تاغ، Internal لەناو style، و External لە فایلێکی جیاواز. زۆرجار فایلێکی جیاوازی CSS باشترە بۆ پڕۆژەی ڕێکخراو.",
+code:'<!-- External CSS -->\n<link rel="stylesheet" href="style.css">\n\n<!-- Internal CSS -->\n<style>\n  p { color: white; }\n</style>',
+explain:"External CSS یارمەتیت دەدات دیزاینی چەند پەڕەیەک بە فایلێکی هاوبەش بەڕێوە ببەیت.",
+task:"فایلێک بە ناوی style.css دروست بکە و بە link پەیوەندی پێوە بکە.",
+q:"کام ڕێگا بۆ فایلێکی جیاوازە؟",
+opts:["External","Inline","Internal"],
+ans:0
+},
+
+{
+title:"Selector ـەکان",
+desc:"هەڵبژاردنی ئەو بەشانەی دەمانەوێت دیزاینیان بکەین",
+text:"Selector دیاری دەکات CSS کاریگەری لەسەر کام تاغ یان بەش دەبێت. دەتوانین بە ناوی تاغ، class یان id هەڵیبژێرین.",
+code:'p { color: white; }\n\n.card { padding: 20px; }\n\n#main-title { color: pink; }',
+explain:"class بە خاڵ . دەست پێ دەکات و id بە #. ناوی تاغیش ڕاستەوخۆ دەنووسرێت.",
+task:"کلاسێک بە ناوی box دروست بکە و پاشان بە CSS پێی ڕەنگ بدە.",
+q:"کام نیشانە بۆ class بەکاردێت؟",
+opts:[".","#","@"],
+ans:0
+},
+
+{
+title:"ڕەنگەکان لە CSS",
+desc:"بەکارهێنانی ناوی ڕەنگ و HEX",
+text:"ڕەنگ لە CSS دەتوانرێت بە ناوی ڕەنگ، کۆدی HEX یان RGB دیاری بکرێت.",
+code:'h1 { color: red; }\n\np { color: #ff356d; }\n\nbody { background: rgb(10, 0, 5); }',
+explain:"HEX زۆرجار بە # دەست پێ دەکات. RGB بە سێ ژمارەی سوور، سەوز و شین ڕەنگ دروست دەکات.",
+task:"ڕەنگی پاشبنەمای پەڕە و ڕەنگی دەق بگۆڕە.",
+q:"کۆدی HEX بە کام نیشانە دەست پێ دەکات؟",
+opts:["#","&","@"],
+ans:0
+},
+
+{
+title:"فۆنت و قەبارەی دەق",
+desc:"ڕێکخستنی شێواز و قەبارەی نووسین",
+text:"font-size قەبارەی دەق، font-family جۆری فۆنت و font-weight قەڵەوی دەق دیاری دەکات.",
+code:'h1 {\n  font-size: 32px;\n  font-family: Arial, sans-serif;\n  font-weight: bold;\n}',
+explain:"px یەکەیەکە بۆ قەبارە. دەتوانیت rem و em ـیش بەکاربهێنیت بۆ قەبارەی گونجاوتر.",
+task:"قەبارەی پاراگرافێک بکە 18px و فۆنتەکەی بگۆڕە.",
+q:"کام تایبەتمەندی قەبارەی دەق دیاری دەکات؟",
+opts:["font-size","background","border"],
+ans:0
+},
+
+{
+title:"Margin و Padding",
+desc:"کۆنترۆڵکردنی بۆشایی دەوروبەری بەشەکان",
+text:"margin بۆشایی دەرەوەی بەش دروست دەکات، padding بۆشایی ناوەوەی بەش لەنێوان ناوەڕۆک و سنوورەکەی دروست دەکات.",
+code:'.card {\n  margin: 20px;\n  padding: 15px;\n}',
+explain:"ئەگەر کارتەکەت لە کارتێکی تر دوور بکەوێتەوە margin زیاد بکە. ئەگەر ناوەڕۆکەکەی لە سنوور دوور بکەوێتەوە padding زیاد بکە.",
+task:"کارتێک دروست بکە و margin و padding ـی بۆ دابنێ.",
+q:"کامەیان بۆشایی ناوەوەی بەشە؟",
+opts:["padding","margin","border"],
+ans:0
+},
+
+{
+title:"Border و Border Radius",
+desc:"دروستکردنی سنوور و گۆشەی خڕ",
+text:"border سنووری دەوروبەری بەش دروست دەکات و border-radius گۆشەکان خڕ دەکات.",
+code:'.card {\n  border: 1px solid #ff356d;\n  border-radius: 15px;\n}',
+explain:"دەتوانیت جۆری سنوور، پانی و ڕەنگی دیاری بکەیت. border-radius بەشەکان نەرمتر دەردەخات.",
+task:"کارتێک دروست بکە بە سنووری مۆر و گۆشەی 15px.",
+q:"border-radius بۆ چییە؟",
+opts:["خڕکردنی گۆشەکان","گۆڕینی فۆنت","دروستکردنی لیست"],
+ans:0
+},
+
+{
+title:"Box Model",
+desc:"تێگەیشتن لە پێکهاتەی قەبارەی بەش",
+text:"لە CSS دا هەر بەشێک box ـێکە. Box Model پێکهاتووە لە content، padding، border و margin.",
+code:'.box {\n  width: 200px;\n  padding: 20px;\n  border: 2px solid white;\n  margin: 10px;\n  box-sizing: border-box;\n}',
+explain:"box-sizing: border-box وای دەکات padding و border لە قەبارەی دیاریکراوی width حساب بکرێن.",
+task:"کارتێک بە width و padding و border دروست بکە.",
+q:"کامەیان ناوەڕۆکی ناو box ـە؟",
+opts:["content","margin","border"],
+ans:0
+},
+
+{
+title:"Flexbox",
+desc:"ڕێکخستنی بەشەکان بە شێوەی ئاسان",
+text:"Flexbox سیستەمێکی CSS ـە بۆ ڕێکخستنی بەشەکان لە ڕیز یان ستووندا. display:flex بۆ دەستپێکردنی بەکاردێت.",
+code:'.container {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  gap: 15px;\n}',
+explain:"justify-content ڕێکخستن لە ئاراستەی سەرەکی و align-items ڕێکخستن لە ئاراستەی دووەم ئەنجام دەدەن.",
+task:"سێ کارت لەناو container بە Flexbox ڕێک بخە.",
+q:"کام تایبەتمەندی Flexbox چالاک دەکات؟",
+opts:["display: flex","font-size","border"],
+ans:0
+},
+
+{
+title:"CSS Grid",
+desc:"دروستکردنی تۆڕی ڕیز و ستوون",
+text:"CSS Grid بۆ ڕێکخستنی پێکهاتەی دوو ڕەهەندی بەکاردێت؛ واتە هەردوو ڕیز و ستوون بەڕێوە دەبات.",
+code:'.container {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 15px;\n}',
+explain:"repeat(3, 1fr) سێ ستوونی یەکسان دروست دەکات. gap بۆشایی نێوان خانەکان دیاری دەکات.",
+task:"تۆڕێک بە دوو ستوون دروست بکە.",
+q:"Grid بۆ چی باشە؟",
+opts:["ڕێکخستنی ڕیز و ستوون","تەنها نووسینی دەق","هەڵگرتنی گۆڕاو"],
+ans:0
+},
+
+{
+title:"Responsive Design",
+desc:"گونجاندنی وێبسایت لەگەڵ مۆبایل و لاپتۆپ",
+text:"Responsive Design واتە دیزاینەکە لە شاشەی جیاوازدا بە شێوەی گونجاو پیشان بدرێت. Media Query یارمەتیدەرە بۆ گۆڕینی دیزاین بەپێی پانی شاشە.",
+code:'@media (max-width: 600px) {\n  .container {\n    grid-template-columns: 1fr;\n  }\n}',
+explain:"لە نموونەکەدا کاتێک پانی شاشە 600px یان کەمتر بێت، تۆڕەکە دەبێتە یەک ستوون.",
+task:"Media Query زیاد بکە کە لە مۆبایلدا قەبارەی سەردێڕ بچووک بکاتەوە.",
+q:"Media Query بۆ چی بەکاردێت؟",
+opts:["گونجاندنی دیزاین بەپێی شاشە","دروستکردنی گۆڕاو","ناردنی ئیمەیڵ"],
+ans:0
+},
+
+{
+title:"Hover و Transition",
+desc:"زیادکردنی جووڵەی نەرم بۆ بەشەکان",
+text:"hover کاتێک نیشاندەر لەسەر بەشێک دەبێت شێوازی دەگۆڕێت. transition گۆڕانکارییەکە بە شێوەیەکی نەرم پیشان دەدات.",
+code:'.button {\n  background: #a50c40;\n  transition: .3s;\n}\n\n.button:hover {\n  background: #ff356d;\n}',
+explain:"transition .3s واتە گۆڕانکارییەکە بە ماوەی 0.3 چرکە ئەنجام دەدرێت.",
+task:"بۆ دوگمەیەک hover و transition زیاد بکە.",
+q:"hover کەی کار دەکات؟",
+opts:["کاتێک نیشاندەر لەسەر بەشەکەیە","کاتێک پەڕە دەکرێتەوە","کاتێک فایل دەسڕدرێتەوە"],
+ans:0
+},
+
+{
+title:"Position لە CSS",
+desc:"کۆنترۆڵکردنی شوێنی بەشەکان",
+text:"position جۆری دانانی بەش دیاری دەکات. static بنەڕەتییە، relative بە شوێنی خۆی پەیوەستە، absolute بە نزیکترین دایکە position ـدارەوە پەیوەستە و fixed بە شاشەوە دەبەسترێت.",
+code:'.box {\n  position: relative;\n  top: 10px;\n  right: 15px;\n}',
+explain:"top و right شوێنی بەشەکە دەگۆڕن. لە position: fixed دا بەشەکە لە شوێنێکی دیاریکراوی شاشە دەمێنێتەوە.",
+task:"دوگمەیەک بە position: fixed لە خوارەوەی شاشە دابنێ.",
+q:"کام position بەش لە شوێنی شاشەدا جێگیر دەکات؟",
+opts:["fixed","static","relative"],
+ans:0
+},
+
+{
+title:"CSS Variables",
+desc:"بەکارهێنانی گۆڕاو بۆ ڕەنگ و بەها",
+text:"CSS Variables ڕێگەت پێدەدات بەهاکان جارێک دیاری بکەیت و لە شوێنە جیاوازەکان بەکاریان بهێنیت.",
+code:':root {\n  --main-color: #ff356d;\n}\n\nh1 {\n  color: var(--main-color);\n}',
+explain:"گۆڕاوەکانی CSS بە -- دەست پێ دەکەن و بە var() بانگ دەکرێن.",
+task:"گۆڕاوێک بۆ ڕەنگی سەرەکی دروست بکە و لە دوو شوێن بەکاری بهێنە.",
+q:"کام فەرمان گۆڕاوی CSS بەکاردەهێنێت؟",
+opts:["var()","let()","print()"],
+ans:0
+},
+
+{
+group:"بەشی چوارەم: JavaScript",
+title:"JavaScript چییە؟",
+desc:"زیادکردنی کارلێک بۆ وێبسایت",
+text:"JavaScript زمانێکی پرۆگرامسازییە کە وێبسایت کارلێکدار دەکات. دەتوانێت دوگمەکان کارا بکات، پەیام پیشان بدات و ناوەڕۆکی پەڕە بگۆڕێت.",
+code:'alert("بەخێربێیت!");',
+explain:"alert پەنجەرەیەکی بچووک پیشان دەدات کە پەیامێکی تێدایە.",
+task:"کۆدێک بنووسە کە پەیامی سڵاو پیشان بدات.",
+q:"JavaScript بۆ چی بەکاردێت؟",
+opts:["زیادکردنی کارلێک","تەنها دروستکردنی پێکهاتە","تەنها ڕەنگکردن"],
+ans:0
+},
+
+{
+title:"Let و Const",
+desc:"دوو ڕێگا بۆ دروستکردنی گۆڕاو",
+text:"let بۆ گۆڕاوێکە کە دەتوانرێت بەهای بگۆڕدرێت. const بۆ بەهایەکە کە نابێت دووبارە بەهایەکی نوێی پێ بدرێت.",
+code:'let score = 10;\nscore = 20;\n\nconst country = "Iraq";\n\nconsole.log(score);\nconsole.log(country);',
+explain:"لە const دا نابێت گۆڕاوەکە دووبارە بەهای نوێ وەربگرێت. بەڵام لە let دا گۆڕینی بەها ڕێگەپێدراوە.",
+task:"گۆڕاوێکی let بۆ نمرە و const بۆ ناوی وڵات دروست بکە.",
+q:"کامەیان نابێت دووبارە بەهای نوێی پێ بدرێت؟",
+opts:["const","let","هەردووکیان"],
+ans:0
+},
+
+{
+title:"String و Template Literals",
+desc:"کارکردن لەگەڵ دەق",
+text:"String زانیاریی دەقییە. Template Literal بە backtick دەنووسرێت و ڕێگە دەدات گۆڕاو لەناو دەق بەکاربهێنیت.",
+code:'let name = "Ali";\nlet age = 15;\n\nlet message = `ناوم ${name} ـە و تەمەنم ${age} ـە`;\nconsole.log(message);',
+explain:"نیشانەی ${} بۆ دانانی بەهای گۆڕاو لەناو Template Literal بەکاردێت.",
+task:"دەقێک دروست بکە کە ناو و تەمەنی گۆڕاوێک تێدا پیشان بدات.",
+q:"Template Literal بە کام نیشانە دەنووسرێت؟",
+opts:["` `","' '","< >"],
+ans:0
+},
+
+{
+title:"ئۆپەراتەرە بەراوردکارییەکان",
+desc:"بەراوردکردنی دوو بەها",
+text:"ئۆپەراتەرە بەراوردکارییەکان بۆ بەراوردکردنی بەهاکانن. === یەکسانی بەها و جۆر دەپشکنێت، > گەورەترە و < بچووکترە.",
+code:'let age = 18;\n\nconsole.log(age === 18);\nconsole.log(age > 15);\nconsole.log(age < 10);',
+explain:"ئەنجامی بەراوردکردن Boolean ـە؛ واتە true یان false دەگەڕێنێتەوە.",
+task:"دوو ژمارە بەراورد بکە و بزانە کامەیان گەورەترە.",
+q:"=== چی دەپشکنێت؟",
+opts:["یەکسانی بەها و جۆر","کۆکردنەوە","لێکدان"],
+ans:0
+},
+
+{
+title:"If و Else",
+desc:"بڕیاردان لەناو پرۆگرام",
+text:"if بۆ پشکنینی مەرج بەکاردێت. ئەگەر مەرجەکە ڕاست بێت کۆدی ناو if جێبەجێ دەبێت، ئەگەر نا else جێبەجێ دەبێت.",
+code:'let age = 17;\n\nif (age >= 18) {\n  console.log("گەورە");\n} else {\n  console.log("هێشتا تەمەنی یاسایی نییە");\n}',
+explain:"کۆدی ناو if تەنها کاتێک جێبەجێ دەبێت کە مەرجەکە true بێت.",
+task:"بەرنامەیەک بنووسە کە بپرسێت نمرەکە لە 50 زیاترە یان نا.",
+q:"else کەی جێبەجێ دەبێت؟",
+opts:["کاتێک مەرجی if ڕاست نییە","هەمیشە","تەنها لە CSS"],
+ans:0
+},
+
+{
+title:"Else If",
+desc:"پشکنینی چەند مەرج",
+text:"else if بۆ پشکنینی زیاتر لە یەک مەرج بەکاردێت. پرۆگرامەکە لە سەرەوە بۆ خوارەوە مەرجەکان دەپشکنێت.",
+code:'let score = 85;\n\nif (score >= 90) {\n  console.log("A");\n} else if (score >= 80) {\n  console.log("B");\n} else {\n  console.log("C");\n}',
+explain:"ئەگەر مەرجی یەکەم ڕاست نەبوو، مەرجی دواتر دەپشکنرێت.",
+task:"بەپێی نمرە، ئەنجامی باش، مامناوەند یان لاواز پیشان بدە.",
+q:"else if بۆ چییە؟",
+opts:["پشکنینی مەرجی زیاتر","دروستکردنی وێنە","گۆڕینی فۆنت"],
+ans:0
+},
+
+{
+title:"Switch",
+desc:"هەڵبژاردن لەنێوان چەند دۆخ",
+text:"switch بۆ هەڵبژاردنی دۆخێک لە نێوان چەند بەهای دیاریکراو بەکاردێت. case هەر دۆخێک دیاری دەکات و break کۆتایی بە پشکنینەکە دەهێنێت.",
+code:'let day = 2;\n\nswitch (day) {\n  case 1:\n    console.log("یەکشەممە");\n    break;\n  case 2:\n    console.log("دووشەممە");\n    break;\n  default:\n    console.log("نەناسراو");\n}',
+explain:"default کاتێک جێبەجێ دەبێت کە هیچ case ـێک نەگونجێت.",
+task:"switch دروست بکە بۆ هەڵبژاردنی ژمارەی مانگ.",
+q:"default چی دەکات؟",
+opts:["دۆخی بنەڕەتی جێبەجێ دەکات","گۆڕاو دروست دەکات","پەڕە دەسڕێتەوە"],
+ans:0
+},
+
+{
+title:"Loop ـی For",
+desc:"دووبارەکردنەوەی فەرمان",
+text:"for loop بۆ دووبارەکردنەوەی کۆد بە ژمارەیەکی دیاریکراو بەکاردێت. زۆرجار بە سێ بەش پێکدێت: دەستپێک، مەرج و گۆڕینی هەنگاو.",
+code:'for (let i = 1; i <= 5; i++) {\n  console.log(i);\n}',
+explain:"i = 1 دەستپێکە، i <= 5 مەرجە و i++ لە هەر جارێکدا ژمارە زیاد دەکات.",
+task:"for loop بنووسە کە ژمارەکانی 1 تا 10 پیشان بدات.",
+q:"i++ چی دەکات؟",
+opts:["یەک زیاد دەکات","یەک کەم دەکات","دەیسڕێتەوە"],
+ans:0
+},
+
+{
+title:"Loop ـی While",
+desc:"دووبارەکردنەوە تا ڕاستبوونی مەرج",
+text:"while کۆدەکە دووبارە دەکاتەوە تا کاتێک مەرجەکە true بێت. دەبێت ئاگاداری گۆڕینی مەرج بیت بۆ ئەوەی loop بێ کۆتایی نەبێت.",
+code:'let i = 1;\n\nwhile (i <= 5) {\n  console.log(i);\n  i++;\n}',
+explain:"لە هەر جارێکدا i زیاد دەبێت. کاتێک i لە 5 گەورەتر بوو، loop وەستێت.",
+task:"while loop دروست بکە کە ژمارەکانی 1 تا 3 پیشان بدات.",
+q:"while کەی وەستێت؟",
+opts:["کاتێک مەرجەکە false بێت","هەرگیز","کاتێک پەڕە ڕەنگی بگۆڕێت"],
+ans:0
+},
+
+{
+title:"Function ـەکان",
+desc:"دروستکردنی فەرمانی دووبارە بەکارهاتوو",
+text:"Function کۆمەڵە فەرمانێکە کە دەتوانیت جارێک دروستی بکەیت و چەند جار بانگی بکەیت.",
+code:'function sayHello() {\n  console.log("سڵاو!");\n}\n\nsayHello();',
+explain:"function بۆ دروستکردنی فەرمانەکەیە و sayHello() بۆ بانگکردنی بەکاردێت.",
+task:"فانکشنێک دروست بکە کە ناوی خۆت پیشان بدات.",
+q:"Function بۆ چی بەکاردێت؟",
+opts:["دووبارە بەکارهێنانی کۆد","گۆڕینی ڕەنگی شاشە","دروستکردنی فایل"],
+ans:0
+},
+
+{
+title:"Parameters و Arguments",
+desc:"ناردنی زانیاری بۆ Function",
+text:"Parameter ناوی ئەو خانەیەیە کە لە کاتی دروستکردنی function دیاری دەکرێت. Argument بەهایەکەیە کە لە کاتی بانگکردنی function نێردراوە.",
+code:'function greet(name) {\n  console.log("سڵاو " + name);\n}\n\ngreet("Ali");',
+explain:"name پارامیتەرە و Ali ئارگومێنتە. دەتوانیت بەهای جیاواز بنێریت.",
+task:"فانکشنێک دروست بکە کە دوو ژمارە وەربگرێت و کۆیان پیشان بدات.",
+q:"لە greet(\"Ali\") دا Ali چییە؟",
+opts:["Argument","Function","Selector"],
+ans:0
+},
+
+{
+title:"Return",
+desc:"گەڕاندنەوەی ئەنجام لە Function",
+text:"return ئەنجامی function دەگەڕێنێتەوە بۆ ئەو شوێنەی بانگی کراوە. دەتوانیت ئەنجامەکە لە گۆڕاوێکدا هەڵبگریت.",
+code:'function add(a, b) {\n  return a + b;\n}\n\nlet result = add(5, 3);\nconsole.log(result);',
+explain:"return ئەنجامی 8 دەگەڕێنێتەوە و لە result هەڵدەگیرێت.",
+task:"فانکشنێک بنووسە کە ژمارەیەک دوو هێندە بکات و return بکات.",
+q:"return چی دەکات؟",
+opts:["ئەنجام دەگەڕێنێتەوە","پەڕە دەکاتەوە","ڕەنگ دەگۆڕێت"],
+ans:0
+},
+
+{
+title:"Array ـەکان",
+desc:"هەڵگرتنی چەند بەها لە یەک شوێن",
+text:"Array کۆمەڵەیەک بەهایە کە لەناو یەک گۆڕاودا هەڵدەگیرێن. بە index دەتوانیت بەهایەک دیاری بکەیت. ژمارەکردنی index لە سفرەوە دەست پێ دەکات.",
+code:'let colors = ["red", "blue", "green"];\n\nconsole.log(colors[0]);\nconsole.log(colors[1]);',
+explain:"colors[0] بەهای یەکەم دەگەڕێنێتەوە، چونکە index ـی یەکەم 0 ـە.",
+task:"Array ـێک بە سێ خواردن دروست بکە و دانەی دووەم پیشان بدە.",
+q:"index ـی یەکەم لە Array چەندە؟",
+opts:["0","1","2"],
+ans:0
+},
+
+{
+title:"Array Methods",
+desc:"زیادکردن و لابردنی دانەکان",
+text:"Array خاوەنی فەرمانی ئامادەیە. push دانە زیاد دەکات، pop دوا دانە لادەبات، و includes دەپشکنێت بەهایەک لە Array هەیە یان نا.",
+code:'let fruits = ["Apple", "Banana"];\n\nfruits.push("Orange");\nfruits.pop();\n\nconsole.log(fruits);',
+explain:"push دانەیەک زیاد دەکات و pop دوا دانە دەسڕێتەوە.",
+task:"Array ـێک دروست بکە و بە push دوو دانەی نوێی بۆ زیاد بکە.",
+q:"push چی دەکات؟",
+opts:["دانە زیاد دەکات","دوا دانە دەسڕێتەوە","Array دەشکێنێت"],
+ans:0
+},
+
+{
+title:"Object ـەکان",
+desc:"ڕێکخستنی زانیاری بە شێوەی key و value",
+text:"Object بۆ هەڵگرتنی چەند زانیاریی پەیوەندیدار بەکاردێت. هەر زانیارییەک بە شێوەی key و value نووسراوە.",
+code:'let student = {\n  name: "Ali",\n  age: 15,\n  city: "Sulaimani"\n};\n\nconsole.log(student.name);',
+explain:"student ناوی Object ـەکەیە. name کلیلی زانیارییەکەیە و Ali بەهایەکەیە.",
+task:"Object ـێک بۆ خۆت دروست بکە کە ناو و تەمەن و شار تێدا بێت.",
+q:"Object زانیاری بە چ شێوەیەک ڕێکدەخات؟",
+opts:["key و value","تەنها ژمارە","ڕەنگ و فۆنت"],
+ans:0
+},
+
+{
+title:"DOM چییە؟",
+desc:"گۆڕینی ناوەڕۆکی HTML بە JavaScript",
+text:"DOM وێنەیەکی پێکهاتەییە لە پەڕەی HTML کە JavaScript دەتوانێت لە ڕێگەیەوە تاغەکان بدۆزێتەوە و ناوەڕۆک یان تایبەتمەندییەکانیان بگۆڕێت.",
+code:'document.querySelector("h1").textContent = "سڵاو!";',
+explain:"querySelector یەکەم ئەو بەشە دەدۆزێتەوە کە لەگەڵ selector ـەکە دەگونجێت. textContent دەقی ناوەوەی دەگۆڕێت.",
+task:"سەردێڕێکی HTML بە JavaScript بگۆڕە.",
+q:"DOM بۆ چی بەکاردێت؟",
+opts:["کارکردن لەگەڵ پێکهاتەی پەڕە","دروستکردنی کیبۆرد","گۆڕینی سیستەمی کارپێکردن"],
+ans:0
+},
+
+{
+title:"getElementById",
+desc:"دۆزینەوەی بەشێک بە ID",
+text:"getElementById بە ID ـی دیاریکراو بەشێک لە پەڕە دەدۆزێتەوە. ID دەبێت لە هەر پەڕەیەکدا بۆ بەشێکی تاک بەکاربهێنرێت.",
+code:'<h1 id="title">سەردێڕی کۆن</h1>\n\n<script>\n  const heading = document.getElementById("title");\n  heading.textContent = "سەردێڕی نوێ";\n</script>',
+explain:"لە HTML دا id=\"title\" دانراوە و JavaScript بە هەمان ناو دەیدۆزێتەوە.",
+task:"پاراگرافێک بە ID دروست بکە و دەقەکەی بە JavaScript بگۆڕە.",
+q:"getElementById چی وەردەگرێت؟",
+opts:["ناوی ID","ناوی فایل","ڕەنگ"],
+ans:0
+},
+
+{
+title:"Event ـەکان",
+desc:"وەڵامدانەوە بە کردارەکانی بەکارهێنەر",
+text:"Event ڕووداوێکە وەک کرتەکردن، نووسین یان باربوونی پەڕە. addEventListener ڕێگە دەدات بەرنامە وەڵامی ئەو ڕووداوانە بداتەوە.",
+code:'<button id="myButton">کرتە بکە</button>\n\n<script>\n  document.getElementById("myButton")\n    .addEventListener("click", function() {\n      alert("سڵاو!");\n    });\n</script>',
+explain:"کاتێک بەکارهێنەر کرتە لە دوگمەکە دەکات، فانکشنەکە جێبەجێ دەبێت.",
+task:"دوگمەیەک دروست بکە کە کاتێک کرتەی لەسەر دەکرێت پەیامێک پیشان بدات.",
+q:"click چییە؟",
+opts:["ڕووداوی کرتەکردن","جۆری ڕەنگ","فۆنت"],
+ans:0
+},
+
+{
+title:"گۆڕینی CSS بە JavaScript",
+desc:"گۆڕینی شێوازی بەشەکان لە کاتی کارکردن",
+text:"JavaScript دەتوانێت style ـی بەشێک بگۆڕێت. ئەمە بۆ گۆڕینی ڕەنگ، قەبارە یان شێوازی بەش بەکاردێت.",
+code:'const title = document.querySelector("h1");\ntitle.style.color = "pink";\ntitle.style.fontSize = "32px";',
+explain:"style ڕێگە دەدات تایبەتمەندییەکانی CSS بە JavaScript بگۆڕیت. ناوی تایبەتمەندییەکان زۆرجار بە شێوازی camelCase دەنووسرێن.",
+task:"کاتێک دوگمەیەک کرتەی لەسەر دەکرێت ڕەنگی پاراگرافێک بگۆڕە.",
+q:"style لە DOM دا بۆ چییە؟",
+opts:["گۆڕینی دیزاین","هەڵگرتنی فایل","دروستکردنی URL"],
+ans:0
+},
+
+{
+title:"Form Validation",
+desc:"پشکنینی زانیارییەکانی فۆڕم",
+text:"Form Validation واتە پشکنینی ئەو زانیارییانەی بەکارهێنەر لە فۆڕمدا دەینووسێت. بۆ نموونە نابێت خانەی پێویست بەتاڵ بێت.",
+code:'const nameInput = document.querySelector("#name");\n\nif (nameInput.value.trim() === "") {\n  alert("تکایە ناوت بنووسە");\n} else {\n  alert("سوپاس!");\n}',
+explain:"value ناوەڕۆکی خانە دەخوێنێتەوە. trim بۆشاییەکانی سەرەتا و کۆتایی لادەبات.",
+task:"فۆڕمێک دروست بکە کە ئەگەر خانەی ناو بەتاڵ بوو ئاگاداری بداتەوە.",
+q:"trim() چی دەکات؟",
+opts:["لابردنی بۆشاییە زیادەکان","گۆڕینی ڕەنگ","زیادکردنی ژمارە"],
+ans:0
+},
+
+{
+title:"Local Storage",
+desc:"هەڵگرتنی زانیاری لە وێبگەڕدا",
+text:"Local Storage ڕێگە دەدات زانیاری بە شێوەی key و value لە وێبگەڕدا هەڵبگیرێت و دوای داخستنی پەڕەش بمێنێتەوە.",
+code:'localStorage.setItem("username", "Ali");\n\nlet user = localStorage.getItem("username");\nconsole.log(user);',
+explain:"setItem زانیاری هەڵدەگرێت و getItem زانیاری دەخوێنێتەوە. زانیارییەکان لە هەمان وێبگەڕدا دەمێننەوە.",
+task:"ناوی بەکارهێنەرێک لە Local Storage هەڵبگرە و دووبارە بیخوێنەوە.",
+q:"کام فەرمان زانیاری لە Local Storage هەڵدەگرێت؟",
+opts:["setItem","getItem","querySelector"],
+ans:0
+},
+
+{
+title:"JSON",
+desc:"گۆڕینی زانیاری بۆ شێوازی JSON",
+text:"JSON شێوازێکی باوە بۆ ڕێکخستن و گواستنەوەی داتا. لە JavaScript دا JSON.stringify بۆ گۆڕینی Object بۆ دەق و JSON.parse بۆ گەڕاندنەوەی دەق بۆ Object بەکاردێت.",
+code:'const student = { name: "Ali", age: 15 };\n\nconst text = JSON.stringify(student);\nconst data = JSON.parse(text);\n\nconsole.log(data.name);',
+explain:"JSON.stringify شتەکە دەکاتە دەق. JSON.parse دەقی JSON دەکاتە داتای JavaScript.",
+task:"Object ـێک دروست بکە و بە stringify بیگۆڕە بۆ دەق.",
+q:"JSON.parse چی دەکات؟",
+opts:["دەقی JSON دەکاتە داتا","وێنە دروست دەکات","CSS دەگۆڕێت"],
+ans:0
+},
+
+{
+title:"Arrow Functions",
+desc:"شێوازێکی کورت بۆ نووسینی Function",
+text:"Arrow Function شێوازێکی کورتترە بۆ نووسینی function لە JavaScript.",
+code:'const add = (a, b) => {\n  return a + b;\n};\n\nconsole.log(add(4, 6));',
+explain:"=> نیشانەی Arrow Function ـە. بۆ فانکشنی یەک هێڵی دەتوانیت کۆدەکە کورتتر بنووسیت.",
+task:"Arrow Function ـێک دروست بکە کە دوو ژمارە کۆ بکاتەوە.",
+q:"کام نیشانە لە Arrow Function بەکاردێت؟",
+opts:["=>","==","::"],
+ans:0
+},
+
+{
+title:"Array map و filter",
+desc:"گۆڕین و پاڵاوتنی دانەکانی Array",
+text:"map بۆ دروستکردنی Array ـێکی نوێ لەسەر بنەمای دانەکانی کۆن بەکاردێت. filter تەنها ئەو دانانە دەگەڕێنێتەوە کە مەرجێک تێپەڕێنن.",
+code:'const numbers = [1, 2, 3, 4];\n\nconst doubled = numbers.map(n => n * 2);\nconst big = numbers.filter(n => n > 2);\n\nconsole.log(doubled);\nconsole.log(big);',
+explain:"map هەر ژمارەیەک دوو هێندە دەکات. filter تەنها ژمارە گەورەترەکان لە 2 هەڵدەبژێرێت.",
+task:"Array ـێکی ژمارە دروست بکە و تەنها ژمارە گەورەترەکان لە 10 بە filter دەربهێنە.",
+q:"filter بۆ چییە؟",
+opts:["پاڵاوتنی داناکان","گۆڕینی فۆنت","دروستکردنی پەڕە"],
+ans:0
+},
+
+{
+title:"Error Handling",
+desc:"بەڕێوەبردنی هەڵەکان لە کۆد",
+text:"try و catch بۆ مامەڵەکردن لەگەڵ هەڵە بەکاردێن. ئەگەر کۆدی try هەڵەیەکی دروست کرد، کۆدی catch جێبەجێ دەبێت.",
+code:'try {\n  let result = JSON.parse("دەقی نادروست");\n  console.log(result);\n} catch (error) {\n  console.log("هەڵەیەک ڕوویدا");\n}',
+explain:"catch هەڵەکە وەردەگرێت و دەتوانیت پەیامێکی گونجاو پیشان بدەیت.",
+task:"try و catch بەکاربهێنە بۆ پاراستنی کۆدێک کە دەتوانێت هەڵە دروست بکات.",
+q:"catch کەی جێبەجێ دەبێت؟",
+opts:["کاتێک لە try هەڵە ڕوو بدات","هەمیشە","کاتێک CSS بار دەبێت"],
+ans:0
+},
+
+{
+title:"Async و Await",
+desc:"کارکردن لەگەڵ کاری کاتی پێویست",
+text:"هەندێک کار وەک داواکردنی داتا لە سێرڤەر کاتی زیاتر دەخایەنێت. async و await یارمەتیدەرن کۆدی ئەم جۆرە کارانە بە شێوەیەکی ڕێکخراو بنووسیت.",
+code:'async function showMessage() {\n  const message = await Promise.resolve("تەواو بوو");\n  console.log(message);\n}\n\nshowMessage();',
+explain:"async فانکشنێک دروست دەکات کە Promise دەگەڕێنێتەوە. await چاوەڕێی ئەنجامی Promise دەکات لەناو async function.",
+task:"async function ـێک دروست بکە کە پەیامێک بە console پیشان بدات.",
+q:"await لە کوێ بەکاردێت؟",
+opts:["زۆرجار لە async function","لەناو CSS","لەناو HTML title"],
+ans:0
+},
+
+{
+title:"Fetch API",
+desc:"وەرگرتنی داتا لە سێرڤەر",
+text:"Fetch API بۆ ناردنی داواکاری و وەرگرتنی داتا لە URL ـێک بەکاردێت. زۆرجار لەگەڵ async و await بەکاردێت.",
+code:'async function loadData() {\n  const response = await fetch("https://jsonplaceholder.typicode.com/posts/1");\n  const data = await response.json();\n  console.log(data);\n}\n\nloadData();',
+explain:"fetch داواکاری دەنێرێت. response.json داتای JSON دەخوێنێتەوە. لە پڕۆژەی ڕاستەقینەدا پێویستە هەڵەکانیش بپشکنیت.",
+task:"بە Fetch API داتایەکی نموونە وەربگرە و لە کۆنسۆڵ پیشانی بدە.",
+q:"fetch بۆ چی بەکاردێت؟",
+opts:["داواکردنی داتا لە URL","دروستکردنی ڕەنگ","گۆڕینی فۆنت"],
+ans:0
+},
+
+{
+title:"Modules",
+desc:"دابەشکردنی کۆد بۆ فایلە جیاوازەکان",
+text:"Module ڕێگە دەدات کۆد بە فایلە جیاوازەکان دابەش بکەیت. export شتێک لە فایلێک دەردەهێنێت و import لە فایلێکی تر بەکاری دەهێنێت.",
+code:'// math.js\nexport function add(a, b) {\n  return a + b;\n}\n\n// script.js\nimport { add } from "./math.js";\nconsole.log(add(2, 3));',
+explain:"ئەم شێوازە کۆدەکە ڕێکخراوتر دەکات و یارمەتیت دەدات کارەکان لە فایلە جیاوازەکاندا دابەش بکەیت.",
+task:"فانکشنێک لە فایلێک export بکە و لە فایلێکی تر import بکە.",
+q:"import بۆ چییە؟",
+opts:["هێنانی شت لە مۆدیولێکی تر","سڕینەوەی فایل","گۆڕینی پاشبنەما"],
+ans:0
+},
+
+{
+title:"Class و Object",
+desc:"بنەمای Object-Oriented Programming",
+text:"Class وەک نەخشەیەکە بۆ دروستکردنی Object. لەناو Class دەتوانیت تایبەتمەندی و فەرمان دیاری بکەیت.",
+code:'class Student {\n  constructor(name) {\n    this.name = name;\n  }\n\n  greet() {\n    return "سڵاو " + this.name;\n  }\n}\n\nconst user = new Student("Ali");\nconsole.log(user.greet());',
+explain:"constructor کاتی دروستکردنی Object بانگ دەکرێت. this ئاماژەیە بۆ Object ـەکەی خۆی.",
+task:"Class ـێک بە ناوی Car دروست بکە کە تایبەتمەندییەکی brand هەبێت.",
+q:"Class چییە؟",
+opts:["نەخشەی دروستکردنی Object","جۆری ڕەنگ","فایلێکی وێنە"],
+ans:0
+},
+
+{
+title:"ئاسایش و پاکوخاوێنی کۆد",
+desc:"پاراستنی زانیاری و نووسینی کۆدی باش",
+text:"کۆدی باش دەبێت ڕوون و ڕێکخراو بێت. ناوی گۆڕاوەکان بە مانا هەڵبژێرە، زانیاریی نهێنی لە کۆدی گشتی دانەنێ و هەر داتایەکی وەرگیراو لە بەکارهێنەر بەبێ پشکنین بەکارمەهێنە.",
+code:'// ناوی ڕوون بۆ گۆڕاو\nconst studentName = "Ali";\n\n// پشکنینی بەهای بەکارهاتوو\nif (studentName.trim() !== "") {\n  console.log("ناو هەیە");\n}',
+explain:"کۆدی ڕێکخراو ئاسانتر دەخوێندرێتەوە و چاککردنەوەی هەڵەکانی ئاسانتر دەبێت. وشەی نهێنی و زانیاری تایبەتی نابێت لە کۆدی گشتی دابنرێت.",
+task:"ناوی گۆڕاوەکانی کۆدەکانت ڕوون بکە و بۆ هەر بەشێک کۆمێنتێکی کورت بنووسە.",
+q:"کامەیان نموونەیەکی کۆدی باشە؟",
+opts:["ناوی ڕوون و کۆدی ڕێکخراو","هەموو کۆد لە یەک هێڵ","دانانی وشەی نهێنی لە کۆدی گشتی"],
+ans:0
+},
+
+{
+group:"بەشی پێنجەم: پڕۆژە و بابەتی پێشکەوتوو",
+title:"دروستکردنی پڕۆژەی یەکەم",
+desc:"دروستکردنی پەڕەیەکی سادە بە HTML",
+text:"ئێستا کاتی ئەوەیە ئەوەی فێربوویت بەکاربهێنیت. پڕۆژەی یەکەم پەڕەیەکی ناساندنی خۆتە کە سەردێڕ، دەق و بەستەری تێدایە.",
+code:'<!DOCTYPE html>\n<html lang="ku" dir="rtl">\n<head>\n  <meta charset="UTF-8">\n  <title>پەڕەی من</title>\n</head>\n<body>\n  <h1>بەخێربێن بۆ پەڕەی من</h1>\n  <p>من فێری پرۆگرامسازی دەبم.</p>\n  <a href="https://example.com">زیاتر بخوێنەوە</a>\n</body>\n</html>',
+explain:"ئەم پڕۆژەیە پێکهاتەی سەرەتایی HTML بەکاردەهێنێت. دەتوانیت دەق و بەستەرەکان بەپێی دڵی خۆت بگۆڕیت.",
+task:"پەڕەیەکی ناساندنی خۆت دروست بکە و ناو و حەزەکانت تێدا بنووسە.",
+q:"کام تاغ بۆ سەردێڕی سەرەکییە؟",
+opts:["h1","p","footer"],
+ans:0
+},
+
+{
+title:"پڕۆژەی کارت بە CSS",
+desc:"دروستکردنی کارتێکی جوان",
+text:"لە ئەم پڕۆژەیەدا کارتێک دروست دەکەین کە ناونیشان و دەق و دوگمەی تێدایە. CSS بۆ ڕەنگ و بۆشایی و گۆشەی خڕ بەکاردەهێنین.",
+code:'<div class="card">\n  <h2>کۆرسی پرۆگرامسازی</h2>\n  <p>فێربوون لە سفرەوە</p>\n  <button>زیاتر</button>\n</div>\n\n<style>\n.card {\n  background: #300015;\n  padding: 20px;\n  border-radius: 15px;\n  color: white;\n}\n</style>',
+explain:"کلاسەکەی card دیزاینی کارتەکە کۆنترۆڵ دەکات. دەتوانیت ڕەنگ و قەبارە و دوگمەکە بگۆڕیت.",
+task:"کارتی ناساندنی خۆت دروست بکە و بە CSS جوانی بکە.",
+q:"border-radius بۆ چییە؟",
+opts:["خڕکردنی گۆشەکان","زیادکردنی دەق","دروستکردنی لینک"],
+ans:0
+},
+
+{
+title:"پڕۆژەی دوگمەی کارلێکدار",
+desc:"بەکارهێنانی HTML و CSS و JavaScript",
+text:"لە پڕۆژەیەکی بچووکدا دوگمەیەک دروست دەکەین کە بە کرتەکردن پەیامێک پیشان دەدات. ئەمە نموونەیەکی سادەی هاوکاری نێوان سێ تەکنەلۆژییەکەیە.",
+code:'<button id="hello">کرتە بکە</button>\n\n<script>\ndocument.getElementById("hello")\n  .addEventListener("click", () => {\n    alert("سڵاو! بەخێربێیت");\n  });\n</script>',
+explain:"HTML دوگمەکە دروست دەکات و JavaScript ڕووداوی click دەگرێت و پەیامەکە پیشان دەدات.",
+task:"دەقی دوگمەکە و پەیامی alert بەپێی دڵی خۆت بگۆڕە.",
+q:"کام Event بۆ کرتەکردنە؟",
+opts:["click","hover","scroll"],
+ans:0
+},
+
+{
+title:"پڕۆژەی ژمێرەر",
+desc:"دروستکردنی ژمێرەرێکی سادە",
+text:"ژمێرەر پڕۆژەیەکی باشە بۆ ڕاهێنان لە گۆڕاو، function و ئۆپەراتەرە ژمێریارییەکان.",
+code:'function add(a, b) {\n  return a + b;\n}\n\nfunction subtract(a, b) {\n  return a - b;\n}\n\nconsole.log(add(10, 5));\nconsole.log(subtract(10, 5));',
+explain:"دوو فانکشنمان دروست کردووە: یەکێک کۆکردنەوە و ئەوی تر لێکدانەوە ئەنجام دەدات.",
+task:"فانکشنی لێکدان و دابەشکردن زیاد بکە.",
+q:"کام ئۆپەراتەر بۆ دابەشکردنە؟",
+opts:["/","+","*"],
+ans:0
+},
+
+{
+title:"پڕۆژەی لیستی ئەرکەکان",
+desc:"To-Do List بە JavaScript",
+text:"To-Do List ئەپێکە بۆ زیادکردن و پیشاندانی ئەرکەکان. ئەم پڕۆژەیە ڕاهێنانە لە DOM و Event و Array.",
+code:'let tasks = [];\n\nfunction addTask(task) {\n  tasks.push(task);\n  console.log(tasks);\n}\n\naddTask("فێربوونی HTML");\naddTask("فێربوونی CSS");',
+explain:"tasks لیستێکە بۆ هەڵگرتنی ئەرکەکان. addTask ئەرکی نوێ زیاد دەکات.",
+task:"دوگمە و خانەی نووسین زیاد بکە تا بەکارهێنەر بتوانێت ئەرکی نوێ زیاد بکات.",
+q:"push بۆ چی بەکاردێت؟",
+opts:["زیادکردنی دانە بۆ Array","سڕینەوەی پەڕە","گۆڕینی فۆنت"],
+ans:0
+},
+
+{
+title:"پڕۆژەی پەڕەی پرۆفایل",
+desc:"دروستکردنی پەڕەی ناساندنی کەس",
+text:"پەڕەی پرۆفایل زانیارییەکانی کەسێک پیشان دەدات؛ وەک ناو، وێنە، تواناکان و بەستەرەکانی پەیوەندی.",
+code:'<section class="profile">\n  <h1>ناوی من</h1>\n  <p>فێرخواز و حەزکار بە تەکنەلۆژیا</p>\n  <h3>تواناکانم</h3>\n  <ul>\n    <li>HTML</li>\n    <li>CSS</li>\n  </ul>\n</section>',
+explain:"ئەم پەڕەیە دەتوانێت بە CSS وێنە، کارت و ڕەنگی تایبەتی وەربگرێت.",
+task:"پەڕەی پرۆفایلی خۆت دروست بکە و تواناکانت تێدا بنووسە.",
+q:"ul بۆ چی بەکاردێت؟",
+opts:["لیستی خاڵدار","سەردێڕ","وێنە"],
+ans:0
+},
+
+{
+title:"پڕۆژەی وێبسایتی بچووک",
+desc:"بەستنەوەی چەند پەڕە بە یەکتر",
+text:"وێبسایتێکی بچووک دەتوانێت پەڕەی سەرەکی، دەربارە و پەیوەندی هەبێت. بە لینک دەتوانیت پەڕەکان بە یەکتر ببەستیت.",
+code:'<nav>\n  <a href="index.html">سەرەکی</a>\n  <a href="about.html">دەربارە</a>\n  <a href="contact.html">پەیوەندی</a>\n</nav>',
+explain:"هەر فایلێک پەڕەیەکی HTML ـە. بە href ناوی فایلەکە دەنووسیت بۆ چوون بۆ پەڕەی تر.",
+task:"سێ پەڕەی HTML دروست بکە و بە لینک بە یەکتر بیانبەستە.",
+q:"href بۆ چی بەکاردێت؟",
+opts:["بەستنەوەی پەڕە","دروستکردنی ڕەنگ","هەڵگرتنی داتا"],
+ans:0
+},
+
+{
+title:"تاقیکردنەوە و دۆزینەوەی هەڵە",
+desc:"Debugging و چاککردنەوەی کۆد",
+text:"Debugging پرۆسەی دۆزینەوە و چاککردنەوەی هەڵەی کۆدە. پەیامەکانی Console و هێڵی کۆد یارمەتیت دەدەن سەرچاوەی هەڵە بدۆزیتەوە.",
+code:'let age = 15;\n\nconsole.log("Age:", age);\n\n// ئەگەر هەڵە هەبوو، کۆدەکە بە هێواشی بپشکنە',
+explain:"هەڵە دەتوانێت لە نووسین، لۆژیک یان کاتی جێبەجێکردندا بێت. کۆدەکە بە بەش بەش پشکنە.",
+task:"کۆدێکی هەڵەدار بدۆزەوە و چاکی بکە؛ پاشان دەرئەنجامەکە لە Console ببینە.",
+q:"Debugging چییە؟",
+opts:["دۆزینەوە و چاککردنەوەی هەڵە","دیزاینکردنی لۆگۆ","دروستکردنی فۆڵدەر"],
+ans:0
+},
+
+{
+title:"ئامادەکردنی وێبسایت بۆ بڵاوکردنەوە",
+desc:"پشکنینی پڕۆژە پێش بڵاوکردنەوە",
+text:"پێش بڵاوکردنەوەی وێبسایت، پەڕەکان لە مۆبایل و کۆمپیوتەر تاقی بکەرەوە، بەستەرەکان بپشکنە، ناوی فایلەکان ڕاست بکە و دڵنیابە وێنەکان بار دەبن.",
+code:'<!-- نموونەی meta بۆ مۆبایل -->\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n\n<!-- پەیوەندی CSS -->\n<link rel="stylesheet" href="style.css">',
+explain:"پشکنینی پڕۆژە پێش بڵاوکردنەوە گرنگە. هەڵەی ناوی فایل یان بەستەر دەتوانێت بەشێک لە وێبسایت کار نەکات.",
+task:"پڕۆژەکەت لە مۆبایل و کۆمپیوتەر بکەرەوە و هەموو لینک و وێنەکان بپشکنە.",
+q:"پێش بڵاوکردنەوە چی دەبێت بکەیت؟",
+opts:["پشکنینی پڕۆژە","سڕینەوەی هەموو فایلەکان","لابردنی هەموو لینکەکان"],
+ans:0
+},
+
+{
+title:"Git و GitHub",
+desc:"پاراستن و بەڕێوەبردنی وەشانەکانی کۆد",
+text:"Git ئامرازێکە بۆ بەڕێوەبردنی گۆڕانکارییەکانی کۆد. GitHub پلاتفۆرمێکە بۆ هەڵگرتن و هاوبەشکردنی پڕۆژەکان بە بەکارهێنانی Git.",
+code:'git init\ngit add .\ngit commit -m "First version"\ngit push',
+explain:"git init پرۆژەکە دەکاتە Git repository. git add گۆڕانکارییەکان ئامادە دەکات، git commit وەشانێک تۆمار دەکات و git push دەینێرێت بۆ سێرڤەر.",
+task:"هەژمارێکی GitHub بەکاربهێنە و repository ـێک بۆ پڕۆژەی فێرکاری دروست بکە.",
+q:"GitHub بۆ چی بەکاردێت؟",
+opts:["هەڵگرتن و هاوبەشکردنی پڕۆژە","دروستکردنی فۆنت","گۆڕینی سیستەمی کارپێکردن"],
+ans:0
+},
+
+{
+title:"بڵاوکردنەوەی وێبسایت بە GitHub Pages",
+desc:"کردنی وێبسایتەکەت بە بەستەری گشتی",
+text:"GitHub Pages خزمەتگوزارییەکە بۆ بڵاوکردنەوەی وێبسایتە ستاتیکەکان. دەتوانیت فایلەکانی HTML و CSS و JavaScript لە repository ـەکەت بڵاو بکەیتەوە.",
+code:'<!-- نموونەی فایلە سەرەکییەکە -->\nindex.html\nstyle.css\nscript.js',
+explain:"لە ڕێکخستنەکانی repository بەشی Pages بدۆزەوە و شوێنی سەرچاوەی بڵاوکردنەوە دیاری بکە. پاشان بەستەری وێبسایتەکەت دروست دەبێت.",
+task:"پڕۆژەیەکی سادە لە GitHub Pages بڵاو بکەرەوە و بەستەرەکەی تاقی بکەرەوە.",
+q:"GitHub Pages بۆ چی بەکاردێت؟",
+opts:["بڵاوکردنەوەی وێبسایتی ستاتیک","دروستکردنی داتابەیس بە تەنها","نووسینی کۆد لە مۆبایل"],
+ans:0
+},
+
+{
+title:"پلانی فێربوونی داهاتوو",
+desc:"چۆن بەردەوام ببیت و ببیتە پەرەپێدەری وێب",
+text:"دوای تەواوکردنی ئەم ٥٣ وانەیە، باشترین ڕێگا ئەوەیە پڕۆژەی ڕاستەقینە دروست بکەیت، کۆدەکانت بخوێنیتەوە و هەڵەکانت چاک بکەیتەوە. دواتر دەتوانیت بابەتەکانی وەک React، Node.js، داتابەیس و API فێربیت.",
+code:'// هەنگاوەکانی پێشکەوتن\n// 1. HTML و CSS بەهێز بکە\n// 2. JavaScript بە کردار فێربە\n// 3. پڕۆژەی خۆت دروست بکە\n// 4. Git و GitHub بەکاربهێنە\n// 5. بەردەوام ڕاهێنان بکە',
+explain:"فێربوونی پرۆگرامسازی بە تەواوکردنی وانەکان کۆتایی نایەت. پڕۆژە دروستکردن و چارەسەرکردنی کێشەکان گرنگترین بەشەکانی پێشکەوتنن.",
+task:"پڕۆژەیەکی کەسی هەڵبژێرە و بە هەنگاو هەنگاو دەستی پێ بکە.",
+q:"دوای فێربوونی بنەماکان چی گرنگە؟",
+opts:["دروستکردنی پڕۆژە و ڕاهێنان","وازهێنان لە فێربوون","تەنها خوێندنەوەی ناوی زمانەکان"],
+ans:0
+}
+
+];
+
+// دروستکردنی لیستی وانەکان
+const lessonsContainer = document.getElementById("lessons");
+const contentContainer = document.getElementById("lesson-content");
+
+let currentGroup = "";
+
+lessons.forEach((lesson, index) => {
+  const number = index + 1;
+
+  if (lesson.group) {
+    currentGroup = lesson.group;
+    lessonsContainer.insertAdjacentHTML(
+      "beforeend",
+      `<h2 class="lesson-group">${currentGroup}</h2>`
+    );
+  }
+
+  lessonsContainer.insertAdjacentHTML("beforeend", `
+    <a href="#lesson${number}" class="lesson-card">
+      <div class="lesson-number">${String(number).padStart(2, "0")}</div>
+      <div>
+        <h3>${lesson.title}</h3>
+        <p>${lesson.desc}</p>
+      </div>
+      <span>←</span>
+    </a>
+  `);
+
+  contentContainer.insertAdjacentHTML("beforeend", `
+    <section class="lesson-section" id="lesson${number}">
+      <h2 class="lesson-title">
+        🎯 وانەی ${number}: ${lesson.title}
+      </h2>
+
+      <div class="program-hero">
+        <h3>📖 ڕوونکردنەوەی وانە</h3>
+        <p>${lesson.text}</p>
+
+        <h3>💻 نموونەی کۆد</h3>
+        <div class="code-box"><pre><code>${escapeHTML(lesson.code)}</code></pre></div>
+
+        <h3>🔍 شیکردنەوە</h3>
+        <p>${lesson.explain}</p>
+
+        <div class="lesson-task">
+          <h3>🎯 ئەرکی تۆ</h3>
+          <p>${lesson.task}</p>
+        </div>
+
+        <div class="lesson-quiz">
+          <h3>📝 تاقیکردنەوەی وانە</h3>
+          <p>${lesson.q}</p>
+          ${lesson.opts.map((option, i) => `
+            <button type="button"
+              onclick="checkAnswer(${number - 1}, ${i}, this)">
+              ${String.fromCharCode(65 + i)}) ${option}
+            </button>
+          `).join("")}
+          <div class="quiz-result" id="result${number}"></div>
+        </div>
+
+        <a href="#lessons" class="back-button">↑ گەڕانەوە بۆ لیستی وانەکان</a>
+      </div>
+    </section>
+  `);
+});
+
+function escapeHTML(value) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function checkAnswer(lessonIndex, selected, button) {
+  const lesson = lessons[lessonIndex];
+  const result = document.getElementById("result" + (lessonIndex + 1));
+  const buttons = button.parentElement.querySelectorAll("button");
+
+  buttons.forEach(btn => {
+    btn.disabled = true;
+    btn.style.opacity = "0.65";
+  });
+
+  if (selected === lesson.ans) {
+    result.textContent = "✅ ئافەرین! وەڵامەکەت ڕاستە.";
+    result.style.color = "#55df9a";
+    button.style.borderColor = "#55df9a";
+  } else {
+    result.textContent = "❌ وەڵامەکەت هەڵەیە. جارێکی تر وانەکە بخوێنەوە.";
+    result.style.color = "#ff6b94";
+    button.style.borderColor = "#ff6b94";
+  }
+}
+</script>
 
 </body>
 </html>
