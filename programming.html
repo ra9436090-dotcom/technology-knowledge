@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100006">
+  <title>فێربوونی پرۆگرامسازی | زانستی تەکنەلۆژیا</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      background: #0b0006;
+      color: #fff;
+    }
+
+    .program-page {
+      max-width: 1100px;
+      margin: auto;
+      padding: 30px 18px 80px;
+    }
+
+    .program-hero {
+      padding: 35px;
+      border: 1px solid #702039;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #300015, #100006);
+      margin: 25px 0;
+    }
+
+    .program-hero h1 {
+      font-size: clamp(27px, 5vw, 42px);
+      color: #ff356d;
+      margin: 15px 0;
+    }
+
+    .program-hero p {
+      color: #d8c3cc;
+      line-height: 2;
+    }
+
+    .lesson-title {
+      margin: 35px 0 18px;
+      font-size: 23px;
+    }
+
+    .lesson-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px;
+      margin-bottom: 14px;
+      border-radius: 17px;
+      border: 1px solid #48202f;
+      background: #19000d;
+      color: white;
+      text-decoration: none;
+    }
+
+    .lesson-number {
+      min-width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      background: #570b2a;
+      color: #ff6b94;
+      border-radius: 14px;
+      font-weight: bold;
+    }
+
+    .lesson-card p {
+      color: #bdaab2;
+      margin-top: 7px;
+      font-size: 14px;
+    }
+
+    .lesson-card span:last-child {
+      margin-right: auto;
+      color: #ff477a;
+    }
+
+    .code-box {
+      direction: ltr;
+      text-align: left;
+      background: #080509;
+      border: 1px solid #66203a;
+      border-radius: 15px;
+      padding: 20px;
+      overflow-x: auto;
+      color: #ff8eae;
+      line-height: 1.8;
+      margin: 20px 0;
+    }
+
+    .back-button {
+      display: inline-block;
+      color: white;
+      background: #a50c40;
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 12px;
+      margin-top: 15px;
+    }
+
+    @media(max-width: 600px) {
+      .program-hero {
+        padding: 24px 18px;
+      }
+
+      .lesson-card {
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="header">
+  <div class="logo">🎓 زانستی <span>تەکنەلۆژیا</span></div>
+  <nav>
+    <a href="index.html">سەرەکی</a>
+    <a href="#lessons">وانەکان</a>
+  </nav>
+</header>
+
+<main class="program-page">
+
+  <section class="program-hero">
+    <div style="font-size:55px">💻</div>
+    <h1>فێربوونی پرۆگرامسازی</h1>
+    <p>
+      بەخێربێیت بۆ جیهانی کۆدنوسین!
+      لێرەوە لە سفرەوە دەست پێ دەکەین
+      و هەنگاو بە هەنگاو فێری دروستکردنی وێبسایت دەبین.
+    </p>
+    <a href="#lessons" class="back-button">🚀 دەست پێ بکە</a>
+  </section>
+
+  <h2 class="lesson-title">📚 وانەکانی فێربوون</h2>
+
+  <section id="lessons">
+
+    <a href="#lesson1" class="lesson-card">
+      <div class="lesson-number">01</div>
+      <div>
+        <h3>پرۆگرامسازی چییە؟</h3>
+        <p>ئاشنابوون بە جیهانی کۆدنوسین</p>
+      </div>
+      <span>←</span>
+    </a>
+
+    <a href="#lesson2" class="lesson-card">
+      <div class="lesson-number">02</div>
+      <div>
+        <h3>HTML چییە؟</h3>
+        <p>دروستکردنی پێکهاتەی وێبسایت</p>
+      </div>
+      <span>←</span>
+    </a>
+
+    <a href="#lesson3" class="lesson-card">
+      <div class="lesson-number">03</div>
+      <div>
+        <h3>CSS چییە؟</h3>
+        <p>جوانکردنی دیزاینی وێبسایت</p>
+      </div>
+      <span>←</span>
+    </a>
+
+    <a href="#lesson4" class="lesson-card">
+      <div class="lesson-number">04</div>
+      <div>
+        <h3>JavaScript چییە؟</h3>
+        <p>زیادکردنی کارلێک لە وێبسایت</p>
+      </div>
+      <span>←</span>
+    </a>
+
+  </section>
+
+  <h2 class="lesson-title" id="lesson1">🎯 وانەی یەکەم: پرۆگرامسازی چییە؟</h2>
+
+  <section class="program-hero">
+    <p>
+      پرۆگرامسازی واتە نووسینی فەرمان بۆ کۆمپیوتەر،
+      بۆ ئەوەی کارێکی دیاریکراو ئەنجام بدات.
+      <br><br>
+      بۆ نموونە: دەتوانین فەرمانێک بنووسین
+      کە کۆمپیوتەر وشەی Hello پیشان بدات.
+    </p>
+
+    <h3>نموونەیەکی سادە بە JavaScript:</h3>
+
+    <div class="code-box">
+      console.log("Hello World!");
+    </div>
+
+    <p>
+      ئەم کۆدە فەرمان دەدات وشەی Hello World!
+      لە شوێنی دەرئەنجامی پرۆگرامەکەدا پیشان بدرێت.
+    </p>
+  </section>
+
+  <h2 class="lesson-title" id="lesson2">🌐 وانەی دووەم: HTML</h2>
+
+  <section class="program-hero">
+    <p>
+      HTML زمانێکە کە بۆ دروستکردنی پێکهاتەی وێبسایت بەکاردێت.
+      وەک سەردێڕ، دەق، وێنە و بەستەر.
+    </p>
+
+    <div class="code-box">
+      &lt;h1&gt;سڵاو جیهان&lt;/h1&gt;
+      <br>
+      &lt;p&gt;بەخێربێیت بۆ وێبسایتی من&lt;/p&gt;
+    </div>
+  </section>
+
+  <h2 class="lesson-title" id="lesson3">🎨 وانەی سێیەم: CSS</h2>
+
+  <section class="program-hero">
+    <p>
+      CSS بۆ جوانکردنی وێبسایت بەکاردێت؛
+      وەک ڕەنگ، قەبارە و شوێنی بەشەکان.
+    </p>
+
+    <div class="code-box">
+      h1 {
+      <br>
+      &nbsp;&nbsp;color: red;
+      <br>
+      &nbsp;&nbsp;font-size: 30px;
+      <br>
+      }
+    </div>
+  </section>
+
+  <h2 class="lesson-title" id="lesson4">⚡ وانەی چوارەم: JavaScript</h2>
+
+  <section class="program-hero">
+    <p>
+      JavaScript وا دەکات وێبسایتەکە کارلێک بکات؛
+      بۆ نموونە کرتەکردن لە دوگمە و پیشاندانی پەیام.
+    </p>
+
+    <div class="code-box">
+      alert("بەخێربێیت!");
+    </div>
+  </section>
+
+  <a href="index.html" class="back-button">← گەڕانەوە بۆ سەرەکی</a>
+
+</main>
+
+<footer>
+  ❤️ لەگەڵ زانستی تەکنەلۆژیا، بۆ داهاتوویەکی باشتر.
+  <p>© 2026 Technology Knowledge</p>
+</footer>
+
+</body>
+</html>
