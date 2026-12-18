@@ -1094,6 +1094,435 @@ body:`
 practice:`پڕۆژەی ماڵپەڕی ناساندنی خۆت دروست بکە. پێویستە header و nav و main و section و footer و وێنە و لینک و فۆڕمی تێدا بێت. هەموو شتێک لە وێبگەڕدا تاقی بکەرەوە.`
 }
 
+{
+  title: "٢١. پێکهاتەی پێشکەوتووی HTML5",
+  level: "پێشکەوتوو",
+  duration: "٢٥ خولەک",
+  body: `
+    <h2>HTML5 چییە؟</h2>
+    <p>HTML5 وەشانی مۆدێرنی HTML ـە کە پێکهاتە و توانای نوێی بۆ دروستکردنی پەڕەی وێب زیاد کردووە.</p>
+
+    <h3>پێکهاتە سەرەکییەکان</h3>
+    <ul>
+      <li>header: سەری پەڕە</li>
+      <li>nav: بەشی گەشتکردن</li>
+      <li>main: ناوەڕۆکی سەرەکی</li>
+      <li>section: بەشی بابەتێک</li>
+      <li>article: بابەتێکی سەربەخۆ</li>
+      <li>footer: کۆتایی پەڕە</li>
+    </ul>
+
+    <h3>نموونە</h3>
+    <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ku" dir="rtl"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;پەڕەی من&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;بەخێربێن&lt;/header&gt;
+  &lt;main&gt;
+    &lt;h1&gt;ناونیشانی سەرەکی&lt;/h1&gt;
+    &lt;p&gt;ناوەڕۆکی پەڕە&lt;/p&gt;
+  &lt;/main&gt;
+  &lt;footer&gt;مافی پارێزراوە&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+    <h3>ڕوونکردنەوە</h3>
+    <p>DOCTYPE پێناسەی HTML5 دەکات. بەشی head زانیاری پەڕەیە و body ئەو شتانەیە کە بەکارهێنەر دەیبینێت.</p>
+  `,
+  code: `<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>پەڕەی من</title>
+</head>
+<body>
+  <header>بەخێربێن</header>
+  <main>
+    <h1>ناونیشانی سەرەکی</h1>
+    <p>ناوەڕۆکی پەڕە</p>
+  </main>
+  <footer>مافی پارێزراوە</footer>
+</body>
+</html>`,
+  practice: "پەڕەیەک دروست بکە کە header و main و footer ـی تێدا بێت."
+},
+{
+  title: "٢٢. Semantic HTML بە وردی",
+  level: "پێشکەوتوو",
+  duration: "٣٠ خولەک",
+  body: `
+    <h2>Semantic HTML چییە؟</h2>
+    <p>Semantic واتە هەر تاگێک مانایەکی دیاریکراوی هەبێت. ئەمە یارمەتی گەڕان، خوێنەرە شاشەییەکان و پەرەپێدەرەکان دەدات.</p>
+
+    <h3>جیاوازی div و section</h3>
+    <p>div بەشێکی گشتییە و مانای تایبەتی نییە؛ بەڵام section بۆ بەشێکی بابەتدار بەکاردێت.</p>
+
+    <h3>نموونە</h3>
+    <pre><code>&lt;article&gt;
+  &lt;h2&gt;فێربوونی HTML&lt;/h2&gt;
+  &lt;p&gt;ئەمە بابەتێکی سەربەخۆیە.&lt;/p&gt;
+&lt;/article&gt;
+
+&lt;aside&gt;
+  <span>زانیاریی زیادە</span>
+&lt;/aside&gt;</code></pre>
+
+    <h3>کەی بەکاریان بهێنین؟</h3>
+    <ul>
+      <li>article بۆ بابەت یان پۆست.</li>
+      <li>aside بۆ زانیاریی پەراوێز.</li>
+      <li>nav بۆ لینکەکانی گەشتکردن.</li>
+      <li>section بۆ گرووپی بابەتێک.</li>
+    </ul>
+  `,
+  code: `<article>
+  <h2>فێربوونی HTML</h2>
+  <p>ئەمە بابەتێکی سەربەخۆیە.</p>
+</article>
+
+<aside>
+  زانیاریی زیادە
+</aside>`,
+  practice: "بابەتێک بە article و زانیارییەکی زیادە بە aside دروست بکە."
+},
+{
+  title: "٢٣. فۆڕمە پێشکەوتووەکان",
+  level: "پێشکەوتوو",
+  duration: "٣٠ خولەک",
+  body: `
+    <h2>فۆڕمی پێشکەوتوو</h2>
+    <p>فۆڕم ڕێگایەکە بۆ وەرگرتنی زانیاری لە بەکارهێنەر.</p>
+
+    <h3>تایبەتمەندییە گرنگەکان</h3>
+    <ul>
+      <li>action: شوێنی ناردنی زانیاری.</li>
+      <li>method: شێوازی ناردنی زانیاری.</li>
+      <li>label: ناوی خانە.</li>
+      <li>required: پێویستی بە پڕکردنەوە.</li>
+    </ul>
+
+    <h3>نموونە</h3>
+    <pre><code>&lt;form action="/register" method="post"&gt;
+  &lt;label for="name"&gt;ناو&lt;/label&gt;
+  &lt;input id="name" name="name" required&gt;
+
+  &lt;button type="submit"&gt;ناردن&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+
+    <p>تێبینی: HTML فۆڕمەکە دروست دەکات، بەڵام بۆ پاشەکەوتکردنی زانیاری پێویستت بە backend یان خزمەتگوزارییەکی وێب هەیە.</p>
+  `,
+  code: `<form action="/register" method="post">
+  <label for="name">ناو</label>
+  <input id="name" name="name" required>
+  <button type="submit">ناردن</button>
+</form>`,
+  practice: "فۆڕمێک دروست بکە کە خانەی ناو و ئیمەیڵ و دوگمەی ناردنی هەبێت."
+},
+{
+  title: "٢٤. Form Validation",
+  level: "پێشکەوتوو",
+  duration: "٢٥ خولەک",
+  body: `
+    <h2>Validation چییە؟</h2>
+    <p>Validation واتە پشکنینی دروستی زانیارییەکانی فۆڕم پێش ناردنیان.</p>
+
+    <h3>تایبەتمەندییەکان</h3>
+    <ul>
+      <li>required: خانەکە نابێت بەتاڵ بێت.</li>
+      <li>minlength: کەمترین درێژی دەق.</li>
+      <li>maxlength: زۆرترین درێژی دەق.</li>
+      <li>min و max: سنووری ژمارە.</li>
+      <li>type="email": پشکنینی شێوەی ئیمەیڵ.</li>
+    </ul>
+
+    <h3>نموونە</h3>
+    <pre><code>&lt;form&gt;
+  &lt;input
+    type="email"
+    required
+    placeholder="ئیمەیڵ"
+  &gt;
+
+  &lt;input
+    type="number"
+    min="1"
+    max="100"
+  &gt;
+
+  &lt;button&gt;ناردن&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+
+    <p>ئەم پشکنینانە لە لایەن وێبگەڕەوە ئەنجام دەدرێن؛ بۆ پاراستنی زانیاری، backend ـیش دەبێت پشکنینی خۆی بکات.</p>
+  `,
+  code: `<form>
+  <input type="email" required placeholder="ئیمەیڵ">
+  <input type="number" min="1" max="100">
+  <button>ناردن</button>
+</form>`,
+  practice: "فۆڕمێک دروست بکە کە ئیمەیڵی دروست و ژمارەیەک لە نێوان ١ تا ١٠٠ وەربگرێت."
+},
+{
+  title: "٢٥. جۆرە پێشکەوتووەکانی Input",
+  level: "پێشکەوتوو",
+  duration: "٣٠ خولەک",
+  body: `
+    <h2>Input ـی پێشکەوتوو</h2>
+    <p>Input جۆری جیاوازی هەیە بەپێی ئەو زانیارییەی دەمانەوێت وەریبگرین.</p>
+
+    <h3>جۆرە گرنگەکان</h3>
+    <ul>
+      <li>date: هەڵبژاردنی بەروار.</li>
+      <li>time: هەڵبژاردنی کات.</li>
+      <li>color: هەڵبژاردنی ڕەنگ.</li>
+      <li>range: هەڵبژاردنی بەها بە سلایدەر.</li>
+      <li>file: هەڵبژاردنی فایل.</li>
+      <li>tel: ژمارەی تەلەفۆن.</li>
+    </ul>
+
+    <h3>نموونە</h3>
+    <pre><code>&lt;label&gt;بەروار
+  &lt;input type="date"&gt;
+&lt;/label&gt;
+
+&lt;label&gt;ڕەنگ
+  &lt;input type="color"&gt;
+&lt;/label&gt;
+
+&lt;label&gt;فایل
+  &lt;input type="file"&gt;
+&lt;/label&gt;</code></pre>
+  `,
+  code: `<label>بەروار
+  <input type="date">
+</label>
+
+<label>ڕەنگ
+  <input type="color">
+</label>
+
+<label>فایل
+  <input type="file">
+</label>`,
+  practice: "فۆڕمێک دروست بکە کە بەروار و ڕەنگ و فایل وەربگرێت."
+},
+{
+  title: "٢٦. Accessibility",
+  level: "پێشکەوتوو",
+  duration: "٣٠ خولەک",
+  body: `
+    <h2>Accessibility چییە؟</h2>
+    <p>Accessibility واتە وێبسایتەکە بۆ ژمارەیەکی زۆرتر لە بەکارهێنەران بە ئاسانی بەکاربهێنرێت، لەوانە کە خوێنەری شاشە بەکاردەهێنن.</p>
+
+    <h3>ڕێنماییە گرنگەکان</h3>
+    <ul>
+      <li>هەمیشە alt بۆ وێنەکان بنووسە.</li>
+      <li>بۆ هەر input ـێک label بەکاربهێنە.</li>
+      <li>ناونیشانەکان بە ڕیزبەندی دروست بەکاربهێنە.</li>
+      <li>دوگمەکان ناوی ڕوونیان هەبێت.</li>
+      <li>Semantic HTML بەکاربهێنە.</li>
+    </ul>
+
+    <h3>نموونە</h3>
+    <pre><code>&lt;img src="logo.png" alt="لۆگۆی کۆمپانیا"&gt;
+
+&lt;label for="email"&gt;ئیمەیڵ&lt;/label&gt;
+&lt;input id="email" type="email"&gt;
+
+&lt;button type="button"&gt;
+  کردنەوەی پەڕە
+&lt;/button&gt;</code></pre>
+  `,
+  code: `<img src="logo.png" alt="لۆگۆی کۆمپانیا">
+
+<label for="email">ئیمەیڵ</label>
+<input id="email" type="email">
+
+<button type="button">کردنەوەی پەڕە</button>`,
+  practice: "پەڕەیەک دروست بکە کە وێنەی alt و فۆڕمی label ـی دروست هەبێت."
+},
+{
+  title: "٢٧. SEO و Metadata",
+  level: "پێشکەوتوو",
+  duration: "٣٠ خولەک",
+  body: `
+    <h2>SEO چییە؟</h2>
+    <p>SEO واتە باشترکردنی پەڕەی وێب بۆ ئەوەی لە ئەنجامی گەڕاندا بە باشی بناسرێت.</p>
+
+    <h3>Metadata چییە؟</h3>
+    <p>زانیارییەکانی ناو head ـی پەڕەن کە یارمەتی وێبگەڕ و سیستەمەکانی گەڕان دەدەن.</p>
+
+    <h3>نموونە</h3>
+    <pre><code>&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="description"
+    content="فێربوونی HTML بە کوردی"&gt;
+  &lt;meta name="viewport"
+    content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;فێربوونی HTML&lt;/title&gt;
+&lt;/head&gt;</code></pre>
+
+    <h3>باشترین ڕێنمایی</h3>
+    <ul>
+      <li>ناونیشانی تایبەت بۆ هەر پەڕەیەک.</li>
+      <li>پوختەی ڕوون بۆ ناوەڕۆک.</li>
+      <li>ناونیشانی ڕێکخراو.</li>
+      <li>ناوەڕۆکی بەسوود و ڕەسەن.</li>
+    </ul>
+  `,
+  code: `<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="فێربوونی HTML بە کوردی">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>فێربوونی HTML</title>
+</head>`,
+  practice: "Metadata ـی پەڕەیەک بۆ وانەکانی HTML دروست بکە."
+},
+{
+  title: "٢٨. HTML بۆ مۆبایل و Responsive",
+  level: "پێشکەوتوو",
+  duration: "٢٥ خولەک",
+  body: `
+    <h2>Responsive چییە؟</h2>
+    <p>واتە پەڕەکە لە مۆبایل، تابلێت و کۆمپیوتەر بە شێوەیەکی گونجاو پیشان بدرێت.</p>
+
+    <h3>Viewport</h3>
+    <p>ئەم meta ـیە یارمەتی وێبگەڕ دەدات قەبارەی پەڕە بەپێی ئامێر ڕێک بخات.</p>
+
+    <h3>نموونە</h3>
+    <pre><code>&lt;meta name="viewport"
+content="width=device-width, initial-scale=1.0"&gt;</code></pre>
+
+    <p>تێبینی: Responsive design بە تەنها HTML تەواو نابێت؛ زۆرجار CSS وەک Media Queries پێویستە.</p>
+  `,
+  code: `<meta name="viewport" content="width=device-width, initial-scale=1.0">`,
+  practice: "ئەم meta ـیە لە head ـی پەڕەیەکی HTML ـدا دابنێ و پەڕەکە لە مۆبایل تاقی بکەرەوە."
+},
+{
+  title: "٢٩. پەیوەندی HTML بە CSS و JavaScript",
+  level: "پێشکەوتوو",
+  duration: "٣٠ خولەک",
+  body: `
+    <h2>HTML و CSS و JavaScript</h2>
+    <ul>
+      <li>HTML: پێکهاتەی پەڕە دروست دەکات.</li>
+      <li>CSS: جوانکاری و دیزاین دەکات.</li>
+      <li>JavaScript: کارلێک و جووڵە زیاد دەکات.</li>
+    </ul>
+
+    <h3>پەیوەستکردنی CSS</h3>
+    <pre><code>&lt;link rel="stylesheet" href="style.css"&gt;</code></pre>
+
+    <h3>پەیوەستکردنی JavaScript</h3>
+    <pre><code>&lt;script src="script.js" defer&gt;&lt;/script&gt;</code></pre>
+
+    <p>باشترە script ـەکە بە defer پەیوەست بکەیت، بۆ ئەوەی دوای شیکردنەوەی HTML جێبەجێ بکرێت.</p>
+  `,
+  code: `<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+  <title>پەڕەی من</title>
+</head>
+<body>
+  <h1>بەخێربێیت</h1>
+</body>
+</html>`,
+  practice: "سێ فایل دروست بکە: index.html و style.css و script.js و HTML بە دوو فایلەکەی ترەوە ببەستە."
+},
+{
+  title: "٣٠. پڕۆژەی کۆتایی HTML",
+  level: "پڕۆژەی پراکتیکی",
+  duration: "٤٥ خولەک",
+  body: `
+    <h2>پڕۆژە: دروستکردنی وێبسایتی ناساندن</h2>
+    <p>ئێستا فێربووانەکانت بەکاربهێنە بۆ دروستکردنی پەڕەیەکی تەواو.</p>
+
+    <h3>پێداویستییەکان</h3>
+    <ul>
+      <li>DOCTYPE و پێکهاتەی HTML5.</li>
+      <li>header و nav و main و footer.</li>
+      <li>ناونیشان و پاراگراف.</li>
+      <li>وێنە و لینک.</li>
+      <li>فۆڕمی پەیوەندی.</li>
+      <li>Metadata و Accessibility.</li>
+    </ul>
+
+    <h3>کۆدی سەرەتایی پڕۆژە</h3>
+    <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ku" dir="rtl"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport"
+    content="width=device-width, initial-scale=1.0"&gt;
+  &lt;meta name="description"
+    content="وێبسایتی ناساندنی من"&gt;
+  &lt;title&gt;وێبسایتی من&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;بەخێربێن بۆ وێبسایتی من&lt;/h1&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+    &lt;section&gt;
+      &lt;h2&gt;دەربارەی من&lt;/h2&gt;
+      &lt;p&gt;من فێری دروستکردنی وێبسایت دەبم.&lt;/p&gt;
+    &lt;/section&gt;
+
+    &lt;section&gt;
+      &lt;h2&gt;پەیوەندی&lt;/h2&gt;
+      &lt;form&gt;
+        &lt;label for="name"&gt;ناو&lt;/label&gt;
+        &lt;input id="name" required&gt;
+        &lt;button type="submit"&gt;ناردن&lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+
+  &lt;footer&gt;سوپاس بۆ سەردانت&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+    <h3>ئامانجی پڕۆژە</h3>
+    <p>پەڕەیەکی ڕێکخراو دروست بکە و دڵنیابە لەوەی لە مۆبایل و کۆمپیوتەردا دەکرێتەوە.</p>
+  `,
+  code: `<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="وێبسایتی ناساندنی من">
+  <title>وێبسایتی من</title>
+</head>
+<body>
+  <header>
+    <h1>بەخێربێن بۆ وێبسایتی من</h1>
+  </header>
+  <main>
+    <section>
+      <h2>دەربارەی من</h2>
+      <p>من فێری دروستکردنی وێبسایت دەبم.</p>
+    </section>
+    <section>
+      <h2>پەیوەندی</h2>
+      <form>
+        <label for="name">ناو</label>
+        <input id="name" required>
+        <button type="submit">ناردن</button>
+      </form>
+    </section>
+  </main>
+  <footer>سوپاس بۆ سەردانت</footer>
+</body>
+</html>`,
+  practice: "پڕۆژەیەکی تەواوی ناساندنی خۆت دروست بکە و هەموو ئەو بەشانەی سەرەوەی تێدا جێبەجێ بکە."
+}
+
 ];
 
 let completed = new Set();
