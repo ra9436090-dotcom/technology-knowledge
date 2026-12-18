@@ -335,6 +335,28 @@ function updateComputerProgress() {
 const oldOpenLesson = openLesson;
 
 openLesson = function(i) {
+  const lesson = lessons[i];
+  if (!lesson) return;
+
+  const levels = ['سەرەتایی', 'ناوەندی', 'پێشکەوتوو'];
+  const currentLevel = levels.indexOf(lesson.level);
+
+  if (currentLevel > 0) {
+    const previousLessons = lessons.filter(l =>
+      levels.indexOf(l.level) >= 0 &&
+      levels.indexOf(l.level) < currentLevel
+    );
+
+    const allPreviousDone = previousLessons.every(l =>
+      completedLessons.has(l.title)
+    );
+
+    if (!allPreviousDone) {
+      alert('🔒 ئەم ئاستە داخراوە! سەرەتا هەموو وانەکانی ئاستی پێشوو تەواو بکە.');
+      return;
+    }
+  }
+
   oldOpenLesson(i);
 try {
   localStorage.setItem('computerLastLesson', lesson.title);
