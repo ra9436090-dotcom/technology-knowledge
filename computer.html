@@ -336,7 +336,9 @@ const oldOpenLesson = openLesson;
 
 openLesson = function(i) {
   oldOpenLesson(i);
-
+try {
+  localStorage.setItem('computerLastLesson', lesson.title);
+} catch (e) {}
   const lesson = lessons[i];
   if (!lesson) return;
 
