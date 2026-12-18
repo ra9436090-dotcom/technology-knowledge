@@ -375,6 +375,18 @@ try {
 document.getElementById('lessonCount').textContent = lessons.length;
 updateComputerProgress();
 render();
+
+// گەڕانەوە بۆ دوا وانەی کراوە
+try {
+  const lastLesson = localStorage.getItem('computerLastLesson');
+  const lastIndex = lessons.findIndex(
+    lesson => lesson.title === lastLesson
+  );
+
+  if (lastIndex !== -1) {
+    openLesson(lastIndex);
+  }
+} catch (e) {}
 </script>
 </body>
 </html>
