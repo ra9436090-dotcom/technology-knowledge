@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100407">
+<title>فێربوونی تۆڕ و ئینتەرنێت بە کوردی | 12 وانە - زانستی تەکنەلۆژیا</title>
+<meta name="description" content="فێربوونی تۆڕی کۆمپیوتەر بە کوردی: IP، DNS، Router، TCP/UDP، HTTP، Wi-Fi، فەرمانەکانی ping و traceroute و ئاسایشی تۆڕ.">
+<meta name="keywords" content="تۆڕ، ئینتەرنێت، IP، DNS، Wi-Fi، ئاسایشی تۆڕ">
+<link rel="canonical" href="https://zanisti-tech.github.io/learn/network.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="فێربوونی تۆڕ و ئینتەرنێت بە کوردی | 12 وانە - زانستی تەکنەلۆژیا">
+<meta property="og:description" content="فێربوونی تۆڕی کۆمپیوتەر بە کوردی: IP، DNS، Router، TCP/UDP، HTTP، Wi-Fi، فەرمانەکانی ping و traceroute و ئاسایشی تۆڕ.">
+<meta property="og:url" content="https://zanisti-tech.github.io/learn/network.html">
+<meta property="og:image" content="https://zanisti-tech.github.io/hero-tech.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../icon-192.png">
+<link rel="stylesheet" href="../course.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"فێربوونی تۆڕ و ئینتەرنێت بە کوردی","description":"فێربوونی تۆڕی کۆمپیوتەر بە کوردی: IP، DNS، Router، TCP/UDP، HTTP، Wi-Fi، فەرمانەکانی ping و traceroute و ئاسایشی تۆڕ.","inLanguage":"ckb","url":"https://zanisti-tech.github.io/learn/network.html","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"زانستی تەکنەلۆژیا","sameAs":"https://zanisti-tech.github.io/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","courseWorkload":"PT5H"}}</script>
+<style>.panel{margin:0 0 18px}.toc{padding:20px 26px;line-height:2.2}.toc ol{list-style:none;padding:0;color:#d8c5ca}.toc a{color:#ff9bad}.toc a:hover{color:#fff}.cta-row{margin:22px 0;display:flex;gap:10px;flex-wrap:wrap}.cta-row a{display:inline-block}details.quiz-box summary{cursor:pointer;font-weight:700;color:#ffc2cd}details.quiz-box ul{padding-right:22px;margin-top:10px;color:#e8d4da}.hero{grid-template-columns:1fr}</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><div class="brand-icon">⌘</div><div><h2>زانستی تەکنەلۆژیا</h2><p>فێربوون · دروستکردن · داهێنان</p></div></a>
+  <button class="menu-btn" onclick="document.getElementById('nav').classList.toggle('show')" aria-label="مینیو">☰</button>
+  <nav class="nav" id="nav">
+    <a href="../index.html">ماڵەوە</a>
+    <a href="../programming.html">پرۆگرامسازی</a>
+    <a href="../computer.html">کۆمپیوتەر</a>
+    <a href="../learn/ai.html">زیرەکی دەستکرد</a>
+    <a href="../learn/network.html">تۆڕ</a>
+    <a href="../quizzes.html">تاقیکردنەوەکان</a>
+  </nav>
+</header>
+<main class="container">
+  <section class="hero">
+    <div class="hero-content">
+      <h1>فێربوونی <span>تۆڕ و ئینتەرنێت</span> بە کوردی 🌐</h1>
+      <p>فێربوونی تۆڕی کۆمپیوتەر بە کوردی: IP، DNS، Router، TCP/UDP، HTTP، Wi-Fi، فەرمانەکانی ping و traceroute و ئاسایشی تۆڕ.</p>
+      <div class="hero-stats"><div class="hero-stat"><b>12</b>وانە</div><div class="hero-stat"><b>12</b>پرسیار</div><div class="hero-stat"><b>بەخۆڕایی</b>بۆ هەمووان</div></div>
+      <div class="cta-row"><a class="action-btn" href="../course.html?c=network">🚀 دەستپێکردن بە شێوەی کارلێککار (پێشکەوتن و پرسیار)</a></div>
+    </div>
+  </section>
+  <nav class="panel toc" aria-label="ناوەڕۆک"><h2 style="font-size:20px;margin-bottom:6px">ناوەڕۆکی کۆرس</h2>
+    <ol>
+      <li><a href="#lesson-1">١. تۆڕی کۆمپیوتەر چییە؟</a></li>
+      <li><a href="#lesson-2">٢. ئامێرەکانی تۆڕ: switch، router، modem و access point</a></li>
+      <li><a href="#lesson-3">٣. داتا چۆن دەگوازرێتەوە؟ packet و چینەکانی تۆڕ</a></li>
+      <li><a href="#lesson-4">٤. ناونیشانی IP: IPv4، IPv6، گشتی و تایبەتی</a></li>
+      <li><a href="#lesson-5">٥. DNS: پەڕتووکی تەلەفۆنی ئینتەرنێت</a></li>
+      <li><a href="#lesson-6">٦. MAC address و DHCP</a></li>
+      <li><a href="#lesson-7">٧. پۆرت، TCP و UDP</a></li>
+      <li><a href="#lesson-8">٨. HTTP، HTTPS و بارکردنی ماڵپەڕ هەنگاو بە هەنگاو</a></li>
+      <li><a href="#lesson-9">٩. Wi-Fi و ڕێکخستنی تۆڕی ماڵەوە</a></li>
+      <li><a href="#lesson-10">١٠. چارەسەرکردنی کێشەی تۆڕ: ping، traceroute و nslookup</a></li>
+      <li><a href="#lesson-11">١١. بنەماکانی ئاسایشی تۆڕ</a></li>
+      <li><a href="#lesson-12">١٢. دیزاینکردنی تۆڕێکی بچووک و ڕێگای فێربوون</a></li>
+    </ol>
+  </nav>
+
+  <article class="panel" id="lesson-1"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 1</span><span class="meta">⏱ ٢٠ خولەک</span><span class="meta">⭐ ئاستی سەرەتایی</span></div>
+    <h2>١. تۆڕی کۆمپیوتەر چییە؟</h2>
+    <h3>تۆڕ چییە؟</h3><p>تۆڕ (network) کۆمەڵێک ئامێرە کە بە یەکەوە بەستراون بۆ ئەوەی زانیاری و سەرچاوەکان ئاڵوگۆڕ بکەن. ئەگەر دوو کۆمپیوتەر بتوانن فایل بۆ یەکتر بنێرن، یان دوو مۆبایل یەک پرینتەر بەکار بهێنن، ئەوە تۆڕێکیان دروست کردووە. تۆڕ وەک ڕێگاوبانی شارێک وایە: ماڵەکان (ئامێرەکان) بە ڕێگاکانەوە بەیەک دەبەسترێنەوە و خەڵک دەتوانێت بچێتە لای یەکتر.</p><h3>LAN: تۆڕی ناوخۆیی</h3><p><strong>LAN</strong> کورتکراوەی Local Area Network ـە، واتە تۆڕی ناوچەیەکی بچووک، وەک ماڵێک، قوتابخانەیەک یان ئۆفیسێک. ئامێرەکانی ناو LAN نزیک یەکترن و خێرایی ئاڵوگۆڕی داتاکە زۆر بەرزە. وەک ئەوە وایە کە هەموو ماڵەکانی یەک گەڕەک بە کۆڵانێکی تایبەتی بەیەکەوە بەسترابێتنەوە.</p><h3>WAN: تۆڕی فراوان</h3><p><strong>WAN</strong> واتە Wide Area Network، تۆڕێک کە شارەکان یان وڵاتەکان بە یەکەوە دەبەستێتەوە. کۆمپانیای ئینتەرنێت (ISP) تۆڕی WAN ی خۆی هەیە و ماڵەکەی تۆ پێوە دەبەستێتەوە. ئەمە وەک ڕێگای نێوان شارەکان وایە، نەک کۆڵانی ناو گەڕەک.</p><h3>ئینتەرنێت چییە؟</h3><p>ئینتەرنێت (Internet) یەک تۆڕی تاک نییە، بەڵکو <strong>تۆڕی تۆڕەکانە</strong>: هەزاران هەزار LAN و WAN بە یەکەوە بەستراون و بە یاساکانی هاوبەش (protocol) قسە لەگەڵ یەک دەکەن. جیاوازی سەرەکی ئەمەیە:</p><ul><li>ئینتەرنێت: جیهانییە و هیچ کەسێک بە تەنیا خاوەنی نییە.</li><li>Intranet: تۆڕێکی تایبەتی ناو کۆمپانیایەک کە تەنیا کارمەندەکان دەیبینن.</li><li>Web: تەنیا یەکێکە لە خزمەتگوزارییەکانی ئینتەرنێت، هەروەها email و یاری ئۆنلاین و ... هەشن.</li></ul><p>زۆر کەس وشەکانی ئینتەرنێت و وێب بە یەک مانا بەکار دەهێنن، بەڵام وێب تەنیا بەشێکە لە ئینتەرنێت.</p><div class="code-box"><div class="code-head"><span>text</span></div><pre>[مۆبایل]   [لاپتۆپ]   [تەلەفزیۆن]
+      \        |        /
+        ---- LAN (ماڵەوە) ----
+                 |
+              [Router]
+                 |
+        WAN (کۆمپانیای ئینتەرنێت - ISP)
+                 |
+     ====== ئینتەرنێت (تۆڕی تۆڕەکان) ======</pre></div><div class="tip">💡 وشەی &quot;ئینتەرنێت&quot; و &quot;وێب&quot; هەمان شت نین. ئینتەرنێت ڕێگاوبانەکەیە و وێب یەکێکە لەو گەشتانەی پێیدا دەکرێن.</div><div class="tip">💡 تۆڕێک دەتوانێت بەبێ ئینتەرنێت کار بکات، وەک LAN ی نێوان دوو کۆمپیوتەر لە یەک ژوور.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>لە ماڵەوە بژمێرە چەند ئامێر بە wifi ـی ماڵەکەتەوە بەستراون (مۆبایل، لاپتۆپ، تەلەفزیۆن، یاریگا). لیستێکیان بنووسە و دیاری بکە کامیان بە کەیبڵ و کامیان بە wifi بەستراوە.</p></div>
+    <details class="quiz-box"><summary>🧪 کام جۆری تۆڕ تەنیا ناو ماڵێک یان ئۆفیسێک دەگرێتەوە؟</summary><ul><li>LAN ✅</li><li>WAN</li><li>DNS</li><li>HTTP</li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-2"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 2</span><span class="meta">⏱ ٢٠ خولەک</span><span class="meta">⭐ ئاستی سەرەتایی</span></div>
+    <h2>٢. ئامێرەکانی تۆڕ: switch، router، modem و access point</h2>
+    <h3>هەر ئامێرێک کارێکی هەیە</h3><p>تۆڕێکی ماڵەوە لە چەند ئامێرێک پێکدێت. باشترین ڕێگا بۆ تێگەیشتنیان ئەوەیە بیانچوێنین بە سیستەمی پۆستە.</p><h3>Modem</h3><p><strong>Modem</strong> وەک دەرگای ماڵەکەتە بەرەو ئینتەرنێت. ئەو ئاماژەیەی لە ڕێگای کەیبڵی تەلەفۆن، فایبەر یان کەیبڵی تەلەفزیۆنەوە دێت دەگۆڕێت بۆ داتایەک کە کۆمپیوتەر تێیدەگات، و پێچەوانەکەشی. بێ modem ناتوانیت بگەیتە ISP.</p><h3>Router</h3><p><strong>Router</strong> وەک ئەفسەری پۆستەیە. ئەو دەزانێت هەر نامەیەک (packet) دەبێت بچێتە کوێ. ئامێرەکانی ناو ماڵەوە بەیەک دەبەستێتەوە و هەروەها تۆڕی ماڵەوە بە ئینتەرنێت دەبەستێتەوە. هەر یەک IP ی گشتی (public) ی هەیە بۆ دەرەوە و IP ی تایبەتی (private) بۆ ناوەوە دابەش دەکات. زۆربەی ڕاوتەرە ماڵەکییەکان modem، switch و access point یش لە ناو خۆیاندا هەڵگرتووە.</p><h3>Switch</h3><p><strong>Switch</strong> وەک ناوەندێکی پۆستەیە لە ناو بینایەکدا. چەندین ئامێر بە کەیبڵ پێوەی دەبەسترێنەوە و نامەکان تەنیا دەگەیەنێتە ئەو ئامێرەی کە پێویستیەتی، نەک هەموو کەسێک. ئەمە دەبێتە هۆی خێرایی و ڕێکوپێکی.</p><h3>Access point</h3><p><strong>Access point (AP)</strong> ئامێرێکە کە wifi دروست دەکات بۆ ئەوەی ئامێرە بێ کەیبڵەکان بتوانن بچنە ناو LAN. ئەگەر ماڵەکەت گەورەیە و wifi لە ژوورێکدا لاوازە، AP ی زیاتر بە کەیبڵ بە router ەوە ببەستەوە.</p><div class="code-box"><div class="code-head"><span>text</span></div><pre>ئینتەرنێت --- [Modem] --- [Router] --- [Switch] --- کۆمپیوتەر (کەیبڵ)
+                              |            |-------- پرینتەر
+                              |
+                        [Access Point] ~~~ wifi ~~~ مۆبایل، لاپتۆپ</pre></div><div class="tip">💡 زۆر جار ئامێرێکی ماڵەوە هەموو ئەمانەی تێدایە (modem + router + switch + AP). بۆیە دەڵێین &quot;ئامێرێکی هەمەکارە&quot;.</div><div class="tip">💡 کەیبڵی Ethernet زۆر جار خێراتر و جێگیرترە لە wifi، بۆ یاری و بانگی ڤیدیۆی گرنگ بەکاری بهێنە.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>سەیری ئەو ئامێرانە بکە کە ISP لە ماڵەکەتدا دایناوە. دیاری بکە modem و router و access point لە یەک ئامێردان یان جیاوازن، و ناوی مۆدێلەکەیان بنووسە.</p></div>
+    <details class="quiz-box"><summary>🧪 کام ئامێر تۆڕی ماڵەوە بە ئینتەرنێت دەبەستێتەوە و ڕێگای packet ـەکان دیاری دەکات؟</summary><ul><li>Router ✅</li><li>Switch</li><li>Access point</li><li>کەیبڵی Ethernet</li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-3"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 3</span><span class="meta">⏱ ٢٥ خولەک</span><span class="meta">⭐ ئاستی سەرەتایی</span></div>
+    <h2>٣. داتا چۆن دەگوازرێتەوە؟ packet و چینەکانی تۆڕ</h2>
+    <h3>Packet چییە؟</h3><p>ئەگەر بتەوێت کتێبێکی ٣٠٠ لاپەڕەیی بنێریت، لە پۆستەخانە هەموو کتێبەکە لە یەک پاکێتی گەورەدا نانێریت؛ دەتوانیت بیکەیتە چەند پاکێتێکی بچووک و هەر یەکەیان ژمارەی هەبێت. تۆڕەکانیش هەمان شت دەکەن. داتا دەکرێت بە پارچەی بچووک بە ناوی <strong>packet</strong>. هەر packet ـێک دوو بەشی هەیە:</p><ul><li><strong>Header</strong>: وەک ناونیشانی سەر نامەکە، ئەو IP ـەی کە لێیەوە هاتووە، ئەوەی بۆی دەچێت، ژمارەی پارچەکە و ...</li><li><strong>Payload</strong>: ناوەڕۆکی ڕاستەقینە، واتە بەشێک لە وێنە یان ئیمەیلەکە.</li></ul><h3>بۆچی packet؟</h3><p>چونکە packet ـەکان دەتوانن ڕێگای جیاواز بگرنە بەر. ئەگەر ڕێگایەک قەرەباڵغ بێت، ڕاوتەرەکان ڕێگایەکی تر هەڵدەبژێرن. لە کۆتاییدا ئامێری وەرگر بە یارمەتی ژمارەکان هەموویان ڕیز دەکاتەوە. ئەگەر یەکێکیان ون بوو، تەنیا هەمان ئەو پارچەیە دووبارە دەنێردرێتەوە.</p><h3>چینەکان (Layers)</h3><p>بۆ ئەوەی هەموو شتێک ڕێکبێت، تۆڕ بۆ چەند چینێک دابەش کراوە. هەر چینێک کارێکی تایبەتی هەیە، وەک ئەوەی کەسێک نامەکە دەنووسێت، یەکێک دەیخاتە ناو زەرفێک، یەکێک ناونیشان دەنووسێت و یەکێک دەیگوازێتەوە. <strong>مۆدێلی TCP/IP</strong> چوار چینی هەیە:</p><ul><li>Application: ئەو بەرنامانەی تۆ بەکاریان دەهێنیت (وێب، ئیمەیل)</li><li>Transport: دابەشکردن بۆ پارچە و بەڕێوەبردنی (TCP یان UDP)</li><li>Internet: ناونیشانی IP و ڕێگا (routing)</li><li>Network Access (Link): گواستنەوەی ڕاستەقینە بە کەیبڵ یان wifi</li></ul><p><strong>مۆدێلی OSI</strong> هەمان بیرۆکەیە بەڵام بە حەوت چین: Physical، Data Link، Network، Transport، Session، Presentation، Application. ئەمە زیاتر بۆ فێربوونە.</p><p>کاتێک داتا دەنێردرێت، هەر چینێک header ـی خۆی دەخاتە سەری، وەک ئەوەی زەرفێک بخەیتە ناو زەرفێکی تر. ئەمە <strong>encapsulation</strong> ـە.</p><div class="code-box"><div class="code-head"><span>text</span></div><pre>TCP/IP                 OSI (حەوت چین)
+-----------------      ---------------------
+Application            7 Application
+                       6 Presentation
+                       5 Session
+Transport              4 Transport
+Internet               3 Network
+Network Access         2 Data Link
+                       1 Physical</pre></div><div class="tip">💡 بۆ لەبەرکردنی OSI: &quot;Please Do Not Throw Sausage Pizza Away&quot; لە Physical ـەوە بۆ Application.</div><div class="tip">💡 کاتێک دەڵێن &quot;ڕاوتەر لە چینی ٣ کار دەکات&quot; مەبەست Network layer ـە، و switch ـی ئاسایی لە چینی ٢ کار دەکات.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>لەگەڵ هاوڕێیەک یاری &quot;پۆستە&quot; بکەن: پەیامێکی درێژ بکەن بە چەند پارچەی بچووک، هەر پارچەیەک ژمارەی هەبێت و بە ناونیشانێکەوە بنێردرێت. دواتر هاوڕێکەت دەبێت بە ڕیزی ژمارەکان پەیامەکە دووبارە دروست بکاتەوە.</p></div>
+    <details class="quiz-box"><summary>🧪 کاتێک فایلێکی گەورە دەنێردرێت، چی ڕوودەدات؟</summary><ul><li>دەکرێت بە چەندین packet ی بچووک و لە لای وەرگرەوە دووبارە کۆدەکرێنەوە ✅</li><li>بە یەک پارچەی گەورە دەنێردرێت</li><li>تەنیا بۆ router دەنێردرێت</li><li>پێش ناردن فشار دەدرێت و هەرگیز نابێتە پارچە</li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-4"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 4</span><span class="meta">⏱ ٢٥ خولەک</span><span class="meta">⭐ ئاستی سەرەتایی</span></div>
+    <h2>٤. ناونیشانی IP: IPv4، IPv6، گشتی و تایبەتی</h2>
+    <h3>IP وەک ناونیشانی ماڵ</h3><p>هەر ئامێرێک لە تۆڕدا ناونیشانێکی <strong>IP</strong> (Internet Protocol) ی هەیە، وەک ئەوەی هەر ماڵێک ناونیشانی هەبێت بۆ ئەوەی پۆستەچی بیدۆزێتەوە.</p><h3>IPv4</h3><p>IPv4 لە چوار ژمارە پێکدێت کە هەر یەک لە ٠ بۆ ٢٥٥ ـە و بە خاڵ جیا دەکرێنەوە، وەک <code>192.168.1.10</code>. ئەمە ٣٢ بیتە و نزیکەی ٤.٣ ملیار ناونیشان دەدات، کە ئیتر کەمە. لەبەر ئەوە IPv6 هاتووە.</p><h3>IPv6</h3><p>IPv6 دوازدە ١٢٨ بیتە و بە hexadecimal نووسراوە، وەک <code>2001:db8::1</code>. ژمارەی ناونیشانەکانی بە بەراورد بە IPv4 زۆر زۆرە و بۆ هەموو ئامێرەکانی جیهان بەسە.</p><h3>گشتی و تایبەتی</h3><ul><li><strong>Public IP</strong>: ئەوەی ISP دەیدات و لە ئینتەرنێت دەبینرێت. یەکتایە.</li><li><strong>Private IP</strong>: تەنیا لە ناو LAN بەکاردێت و لە ماڵە جیاوازەکاندا دووبارە دەبێتەوە. ڕێنجە تایبەتییەکان ئەمانەن:</li></ul><div class="code-box"><div class="code-head"><span>text</span></div><pre>10.0.0.0    - 10.255.255.255   (10.0.0.0/8)
+172.16.0.0  - 172.31.255.255   (172.16.0.0/12)
+192.168.0.0 - 192.168.255.255  (192.168.0.0/16)</pre></div><p>Router ی ماڵەوە بە <strong>NAT</strong> ناونیشانە تایبەتییەکان بۆ یەک public IP وەردەگێڕێت.</p><h3>Subnet mask</h3><p>Subnet mask دیاری دەکات کامی ناونیشانەکە بەشی تۆڕە و کامی بەشی ئامێرە. نموونە:</p><div class="code-box"><div class="code-head"><span>text</span></div><pre>IP ی ئامێر:      192.168.1.10
+Subnet mask:     255.255.255.0   (واتە /24)
+ناونیشانی تۆڕ:    192.168.1.0
+Broadcast:       192.168.1.255
+ئامێرە بەکارهاتووەکان: 192.168.1.1 تا 192.168.1.254 (254 ئامێر)</pre></div><p>/24 واتە ٢٤ بیتی یەکەم بۆ تۆڕە. ئامێرێک بە <code>192.168.1.25</code> دەتوانێت ڕاستەوخۆ لەگەڵ <code>192.168.1.10</code> قسە بکات، بەڵام <code>192.168.2.5</code> لە تۆڕێکی جیاوازە و دەبێت بە router ڕابگوزرێت.</p><div class="tip">💡 <code>127.0.0.1</code> ناونیشانی خودی کۆمپیوتەرەکەتە (localhost). بۆ تاقیکردنەوە بەکاردێت.</div><div class="tip">💡 ناونیشانێک وەک <code>169.254.x.x</code> واتە ئامێرەکە نەیتوانیوە IP لە DHCP وەربگرێت.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>لە کۆمپیوتەر یان مۆبایلەکەتدا IP ی ناوخۆییت بدۆزەرەوە (لە Windows بە ipconfig و لە Linux بە ip addr). دیاری بکە لە کام ڕێنجی تایبەتی (private) دایە. دواتر لە ماڵپەڕێکی &quot;what is my IP&quot; IP ی گشتیت ببینە و بەراوردیان بکە.</p></div>
+    <details class="quiz-box"><summary>🧪 کامیان ناونیشانی IP ی تایبەتی (private) ـە؟</summary><ul><li>192.168.1.20 ✅</li><li>8.8.8.8</li><li>1.1.1.1</li><li>142.250.80.46</li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-5"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 5</span><span class="meta">⏱ ٢٠ خولەک</span><span class="meta">⭐ ئاستی سەرەتایی</span></div>
+    <h2>٥. DNS: پەڕتووکی تەلەفۆنی ئینتەرنێت</h2>
+    <h3>ناو یان ژمارە؟</h3><p>بۆ مرۆڤ ئاسانترە <code>google.com</code> لەبەر بکات نەک <code>142.250.80.46</code>. کۆمپیوتەرەکان تەنیا ژمارە دەزانن. <strong>DNS</strong> (Domain Name System) وەک پەڕتووکی تەلەفۆنە: ناوێک دەدەیتێ و ژمارەکەی بۆ دەدۆزێتەوە.</p><h3>DNS چۆن کار دەکات؟</h3><p>کاتێک <code>example.com</code> دەنووسیت:</p><ol><li>browser سەیری cache ی خۆی دەکات، ئایا پێشتر IP ـەکەی دۆزیوەتەوە؟</li><li>ئەگەر نا، داواکارییەکە دەچێتە <strong>DNS resolver</strong> (زۆرجار ئەوەی ISP یان router ی ماڵەوە).</li><li>resolver پرسیار لە Root server، دواتر لە سێرڤەری <code>.com</code>، دواتر لە سێرڤەری ئەو دۆمەینە دەکات.</li><li>وەڵامەکە (IP) دەگەڕێتەوە و cache دەکرێت بۆ خێراتر بوونی جاری داهاتوو.</li></ol><h3>جۆرەکانی record</h3><ul><li><strong>A</strong>: دۆمەین بۆ IPv4</li><li><strong>AAAA</strong>: دۆمەین بۆ IPv6</li><li><strong>CNAME</strong>: ناوێکی تر (alias) بۆ دۆمەینێک</li><li><strong>MX</strong>: سێرڤەری ئیمەیل</li></ul><p>DNS بە شێوەی ئاسایی پۆرتی ٥٣ بەکاردێنێت. هەندێک DNS ی گشتی ناسراو: <code>8.8.8.8</code> ی Google و <code>1.1.1.1</code> ی Cloudflare.</p><div class="code-box"><div class="code-head"><span>bash</span></div><pre>nslookup example.com</pre></div><p>نموونەی ئەنجامێکی ئاسایی (ژمارەکان دەگۆڕێن):</p><div class="code-box"><div class="code-head"><span>text</span></div><pre>Server:   192.168.1.1
+Address:  192.168.1.1#53
+
+Non-authoritative answer:
+Name:     example.com
+Address:  93.184.216.34</pre></div><div class="tip">💡 ئەگەر ماڵپەڕێک بە ناو نەکرایەوە بەڵام بە IP کرایەوە، کێشەکە لە DNS ـدایە نەک ئینتەرنێت.</div><div class="tip">💡 گۆڕینی DNS بۆ <code>1.1.1.1</code> یان <code>8.8.8.8</code> هەندێک جار خێراتر و جێگیرترە.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>لە terminal دا <code>nslookup</code> بۆ سێ ماڵپەڕی جیاواز بکە و IP ـەکانیان بنووسە. دواتر یەکێک لەو IP ـانە ڕاستەوخۆ لە browser دا بنووسە و ببینە ئایا دەکرێتەوە یان نا.</p></div>
+    <details class="quiz-box"><summary>🧪 DNS چ کارێک دەکات؟</summary><ul><li>ناوی دۆمەین دەگۆڕێت بۆ ناونیشانی IP ✅</li><li>ڕێگای wifi قفڵ دەکات</li><li>ڤایرۆس لابەرێت</li><li>خێرایی ئینتەرنێت زیاد دەکات</li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-6"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 6</span><span class="meta">⏱ ٢٠ خولەک</span><span class="meta">⭐ ئاستی سەرەتایی</span></div>
+    <h2>٦. MAC address و DHCP</h2>
+    <h3>MAC address وەک ژمارەی شاسی</h3><p>هەر کارتێکی تۆڕ (wifi یان Ethernet) ژمارەیەکی فیزیکی بەناوی <strong>MAC address</strong> ی هەیە کە کارگەکە دایناوە. وەک ژمارەی شاسی ئۆتۆمبێل وایە: لە ئامێرەکەوە دەمێنێتەوە. ٤٨ بیتە، واتە ٦ بایت بە شێوەی hexadecimal: <code>A4:5E:60:C1:2B:7F</code>.</p><p>جیاوازی لەگەڵ IP ـدا: MAC بۆ ناسینەوەی ئامێرە لە ناو یەک LAN، و IP بۆ ناونیشانی لۆژیکی ناو تۆڕەکەیە و دەگۆڕێت کاتێک تۆڕ دەگۆڕیت. switch ـەکان بە MAC کار دەکەن. پرۆتۆکۆڵی <strong>ARP</strong> پێت دەڵێت کام MAC سەر بە کام IP ـە لە ناو LAN.</p><h3>DHCP چییە؟</h3><p>ئەگەر بۆ هەر ئامێرێک IP بە دەست بنووسیت، کارێکی ماندووکەرە و هەڵەی تێدەکەوێت. <strong>DHCP</strong> (Dynamic Host Configuration Protocol) خۆکارانە ئەمانە دەدات بە ئامێر:</p><ul><li>IP address</li><li>Subnet mask</li><li>Default gateway (ناونیشانی router)</li><li>DNS server</li></ul><p>وەک بەڕێوەبەری ئوتێلێک وایە: کاتێک میوان دێت، ژوورێکی بەتاڵی دەداتێ و کلیلێکی کاتی دەدات (lease). کاتێک کاتەکە تەواو بوو، ژوورەکە بۆ کەسێکی تر ئازاد دەبێت.</p><h3>چوار هەنگاوی DHCP</h3><ol><li><strong>Discover</strong>: ئامێرەکە دەنگ دەدات &quot;کێ DHCP server ـە؟&quot;</li><li><strong>Offer</strong>: server پێشنیارێکی IP دەکات.</li><li><strong>Request</strong>: ئامێرەکە داوای هەمان IP ـە دەکات.</li><li><strong>Acknowledge</strong>: server پشتڕاستی دەکاتەوە.</li></ol><p>بە کورتی DORA. Router ی ماڵەوە زۆرجار DHCP server ـە.</p><div class="code-box"><div class="code-head"><span>bash</span></div><pre># Windows
+ipconfig /all
+
+# Linux
+ip addr
+ip link</pre></div><p>نموونەی بەشێک لە ئەنجامی <code>ipconfig /all</code>:</p><div class="code-box"><div class="code-head"><span>text</span></div><pre>Physical Address. . . : A4-5E-60-C1-2B-7F
+DHCP Enabled. . . . . : Yes
+IPv4 Address. . . . . : 192.168.1.25
+Default Gateway . . . : 192.168.1.1
+DHCP Server . . . . . : 192.168.1.1</pre></div><div class="tip">💡 لە Windows MAC بە <code>-</code> دەنووسرێت و لە Linux بە <code>:</code>، بەڵام هەمان شتن.</div><div class="tip">💡 هەندێک ئامێر MAC ـی randomized بەکار دەهێنن بۆ پاراستنی تایبەتمەندی لە wifi ی گشتی.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>MAC address ـی کارتی تۆڕی کۆمپیوتەرەکەت بدۆزەرەوە (ipconfig /all یان ip link) و لە ڕێکخستنەکانی router دا ببینە ئایا لیستی DHCP clients ی تێدایە و ئامێرەکەت لەوێ دەبینیت.</p></div>
+    <details class="quiz-box"><summary>🧪 کام پرۆتۆکۆڵ بە شێوەی خۆکار IP بە ئامێرەکان دەدات؟</summary><ul><li>DHCP ✅</li><li>DNS</li><li>FTP</li><li>SMTP</li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-7"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 7</span><span class="meta">⏱ ٢٥ خولەک</span><span class="meta">⭐ ئاستی ناوەندی</span></div>
+    <h2>٧. پۆرت، TCP و UDP</h2>
+    <h3>پۆرت وەک ژمارەی ژوور</h3><p>IP ناونیشانی بینایەکە، <strong>port</strong> ژمارەی ژوورەکەیە لەناو بینایەکەدا. یەک کۆمپیوتەر دەتوانێت هاوکات وێب، ئیمەیل و یاری بەکاربهێنێت و پۆرتەکان دیاری دەکەن کام داتا بۆ کام بەرنامە دەچێت. پۆرت ژمارەیەکە لە ٠ تا ٦٥٥٣٥.</p><h3>پۆرتە ناسراوەکان</h3><ul><li>80: HTTP</li><li>443: HTTPS</li><li>22: SSH</li><li>21: FTP</li><li>25: SMTP (ناردنی ئیمەیل)</li><li>53: DNS</li><li>67 و 68: DHCP</li><li>3389: Remote Desktop (RDP)</li></ul><h3>TCP</h3><p><strong>TCP</strong> وەک نامەی تۆمارکراو (registered mail) ـە. پێش ناردنی داتا پەیوەندی دروست دەکات بە <strong>three-way handshake</strong> (SYN، SYN-ACK، ACK)، packet ـەکان ژمارە دەکات، وەرگر ڕایدەگەیەنێت کە وەریگرتووە، و ئەوەی ون بوو دووبارە دەنێرێت. هیچ شتێک ون نابێت و بە ڕیز دەگات، بەڵام کەمێک هێواشترە. بۆ وێب، ئیمەیل و دابەزاندنی فایل بەکاردێت.</p><h3>UDP</h3><p><strong>UDP</strong> وەک پۆستکارتە: بێ پەیوەندی پێشوەختە دەینێریت و نازانیت گەیشت یان نا. بەڵام زۆر خێرایە و کەمتر بار دەخاتە سەر تۆڕ. بۆ بانگی ڤیدیۆ، یاری ئۆنلاین، پەخشی زیندوو و DNS بەکاردێت، چونکە لەم کارانەدا بچووکترین کاتی دواکەوتن گرنگترە لە ونبوونی یەک فریمی بچووک.</p><div class="code-box"><div class="code-head"><span>text</span></div><pre>TCP:  Client --SYN--&gt;      Server
+      Client &lt;--SYN-ACK--  Server
+      Client --ACK--&gt;      Server
+      (ئێستا داتا دەنێردرێت)
+
+UDP:  Client --داتا--&gt;     Server   (بێ handshake)</pre></div><p>ناونیشانێکی تەواو لە وێبدا IP و پۆرت پێکەوە دەبن، وەک <code>93.184.216.34:443</code>. پێی دەڵێن <strong>socket</strong>.</p><div class="tip">💡 Firewall زۆرجار پۆرتەکان دەبەستێت. ئەگەر خزمەتگوزارییەک کار ناکات، لەوانەیە پۆرتەکەی بەستراو بێت.</div><div class="tip">💡 پۆرتی کراوەی بێ پێویست مەترسییە. تەنیا ئەوانە بکەرەوە کە پێویستیتن.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>لە کۆمپیوتەرەکەتدا فەرمانی <code>netstat -an</code> (Windows) یان <code>ss -tuln</code> (Linux) بەکاربهێنە و بزانە کام پۆرتەکان کراوەن. پۆرتی ٤٤٣ و ٨٠ و ٥٣ بدۆزەرەوە ئەگەر هەبوون.</p></div>
+    <details class="quiz-box"><summary>🧪 HTTPS بە شێوەی ئاسایی کام پۆرت بەکاردەهێنێت؟</summary><ul><li>443 ✅</li><li>80</li><li>22</li><li>25</li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-8"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 8</span><span class="meta">⏱ ٢٥ خولەک</span><span class="meta">⭐ ئاستی ناوەندی</span></div>
+    <h2>٨. HTTP، HTTPS و بارکردنی ماڵپەڕ هەنگاو بە هەنگاو</h2>
+    <h3>HTTP چییە؟</h3><p><strong>HTTP</strong> (HyperText Transfer Protocol) زمانی نێوان browser و سێرڤەری وێبە. browser داوا (request) دەکات و سێرڤەر وەڵام (response) دەداتەوە، وەک ئەوەی لە چێشتخانەدا خواردنێک داوا بکەیت و گارسۆن بیهێنێت. <strong>HTTPS</strong> هەمان شتە بەڵام بە <strong>TLS</strong> شفرە کراوە، بۆیە کەس ناتوانێت لە ڕێگادا بیخوێنێتەوە یان بیگۆڕێت. دەبێت هەمیشە بەدوای قفڵەکەی تەنیشت ناونیشان بگەڕێیت.</p><h3>بارکردنی پەڕەیەک هەنگاو بە هەنگاو</h3><p>کاتێک <code>https://example.com</code> دەنووسیت:</p><ol><li>browser ناونیشانەکە دەشکێنێتەوە: پرۆتۆکۆڵ (https)، دۆمەین (example.com) و ڕێگا.</li><li><strong>DNS</strong> IP ی دۆمەینەکە دەدۆزێتەوە.</li><li><strong>TCP</strong> پەیوەندی لەگەڵ ئەو IP ـە لەسەر پۆرتی 443 دروست دەکات (handshake).</li><li><strong>TLS</strong> handshake: سێرڤەر certificate ی خۆی نیشان دەدات و کلیلێکی هاوبەش دروست دەکرێت.</li><li>browser داوای <code>GET /</code> دەنێرێت.</li><li>سێرڤەر وەڵام دەداتەوە بە status code و فایلی HTML.</li><li>browser HTML دەخوێنێتەوە و داوای CSS، JavaScript و وێنەکان دەکات.</li><li>browser هەموو شتێک پێکەوە دەنێت و پەڕەکە نیشان دەدات.</li></ol><h3>Status codeـە گرنگەکان</h3><ul><li>200: باشە، سەرکەوتوو</li><li>301: بۆ شوێنێکی تر گوازراوەتەوە</li><li>403: ڕێگەپێنەدراو</li><li>404: نەدۆزرایەوە</li><li>500: هەڵەی ناوخۆیی سێرڤەر</li></ul><div class="code-box"><div class="code-head"><span>bash</span></div><pre>curl -I https://example.com</pre></div><div class="code-box"><div class="code-head"><span>text</span></div><pre>HTTP/2 200
+content-type: text/html; charset=UTF-8
+content-length: 1256</pre></div><div class="tip">💡 HTTPS ناتوانێت بسەلمێنێت کە ماڵپەڕەکە دڵنیایە، تەنیا دەڵێت پەیوەندییەکە شفرەکراوە. ماڵپەڕی فێڵکارانەش دەتوانن HTTPS بەکاربهێنن.</div><div class="tip">💡 ئەگەر browser ئاگادارییەکی certificate نیشان دا، بەردەوام مەبە لە ماڵپەڕە گرنگەکاندا.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>لە browser ـەکەتدا F12 بکەرەوە و بچۆ بۆ تابی Network، دواتر ماڵپەڕێک بکەرەوە. ببینە چەند داواکاری (request) نێردرا، و status code ی چەند یەکێکیان چییە.</p></div>
+    <details class="quiz-box"><summary>🧪 Status code ی 404 واتە چی؟</summary><ul><li>ئەو پەڕەیە نەدۆزرایەوە ✅</li><li>داواکارییەکە سەرکەوتوو بوو</li><li>سێرڤەر تووشی هەڵە هاتووە</li><li>ئەو پەڕەیە گوازرایەوە بۆ شوێنێکی تر</li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-9"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 9</span><span class="meta">⏱ ٢٥ خولەک</span><span class="meta">⭐ ئاستی سەرەتایی</span></div>
+    <h2>٩. Wi-Fi و ڕێکخستنی تۆڕی ماڵەوە</h2>
+    <h3>Wi-Fi چۆن کار دەکات؟</h3><p>Wi-Fi داتا بە شەپۆلی ڕادیۆ دەگوازێتەوە. دوو باندی سەرەکی هەیە:</p><ul><li><strong>2.4 GHz</strong>: دووری زیاتر و تێپەڕین بە دیوارەکاندا باشتر، بەڵام هێواشتر و قەرەباڵغتر.</li><li><strong>5 GHz</strong>: خێراتر و کەمتر قەرەباڵغ، بەڵام دوورییەکەی کەمترە.</li></ul><p>هەروەها ستانداردە نوێکان وەک Wi-Fi 6 (802.11ax) خێراییەکی باشتریان هەیە. ئەگەر لە ژوورێکدا نزیکی router ی دەبیت، 5 GHz باشە؛ ئەگەر دوور بیت، 2.4 GHz.</p><h3>ئاسایشی Wi-Fi</h3><p>wifi ی بێ ئاسایش وەک دەرگای ماڵ بە کراوەیی هێشتنەوەیە. جۆرەکانی ئاسایش:</p><ul><li><strong>WEP</strong>: کۆن و ئاسان دەشکێت. هەرگیز بەکاری مەهێنە.</li><li><strong>WPA2</strong>: ستانداردی باوی ئێستا، ئەگەر وشەی نهێنیەکەت بەهێز بێت باشە.</li><li><strong>WPA3</strong>: نوێترین و ئاسایشترین. ئەگەر ئامێرەکانت پشتگیری دەکەن بەکاری بهێنە.</li></ul><h3>هەنگاوەکانی ڕێکخستنی ماڵەوە</h3><ol><li>router بخە ناوەڕاستی ماڵەکە و بەرز، دوور لە دیواری ئەستوور.</li><li>بچۆ ناو پەڕەی بەڕێوەبردن (admin) و <strong>وشەی نهێنی admin ی سەرەتایی بگۆڕە</strong>.</li><li>ناوی wifi (SSID) بگۆڕە و WPA2 یان WPA3 هەڵبژێرە.</li><li>وشەی نهێنییەکی بەهێز دابنێ: درێژ (١٢ پیت یان زیاتر)، تێکەڵ لە پیت، ژمارە و هێما.</li><li><strong>WPS</strong> ناچالاک بکە چونکە لاوازییەکی ناسراوی هەیە.</li><li>firmware ی router بە نوێکراوەیی بهێڵەوە.</li><li><strong>Guest network</strong> بۆ میوانەکان دروست بکە.</li></ol><div class="code-box"><div class="code-head"><span>text</span></div><pre>SSID:        MyHome-WiFi
+Security:    WPA2/WPA3
+Password:    ڕستەیەکی درێژ، وەک: TeaAndBooks!2025
+Admin page:  http://192.168.1.1  (وشەی نهێنی بگۆڕە)
+WPS:         Disabled</pre></div><div class="tip">💡 ڕستەیەکی درێژ لە وشەی نهێنیی کورت و ئاڵۆز بەهێزترە و لەبەرکردنی ئاسانترە.</div><div class="tip">💡 وشەی نهێنی wifi و وشەی نهێنی admin ی router دوو شتی جیاوازن، هەردووکیان بگۆڕە.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>چوونە ناو پەڕەی بەڕێوەبردنی router ەکەت (زۆرجار <code>192.168.1.1</code> یان <code>192.168.0.1</code>) و پشکنین بکە: جۆری ئاسایشی wifi چییە؟ ئایا WPS ناچالاکە؟ ئایا وشەی نهێنی admin گۆڕدراوە؟ ئەگەر پێویست بوو بیگۆڕە.</p></div>
+    <details class="quiz-box"><summary>🧪 کام ستانداردی ئاسایشی wifi باشترینە؟</summary><ul><li>WPA3 ✅</li><li>WEP</li><li>WPA2 ی بەبێ وشەی نهێنی</li><li>Open (بێ وشەی نهێنی)</li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-10"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 10</span><span class="meta">⏱ ٢٥ خولەک</span><span class="meta">⭐ ئاستی ناوەندی</span></div>
+    <h2>١٠. چارەسەرکردنی کێشەی تۆڕ: ping، traceroute و nslookup</h2>
+    <h3>کێشەکە لە کوێیە؟</h3><p>کاتێک ئینتەرنێت کار ناکات، وەک دکتۆر هەنگاو بە هەنگاو دەپشکنیت. دوو جۆر کێشە هەن: ناوخۆیی (ماڵەوە) یان دەرەکی (ISP یان ماڵپەڕەکە). فەرمانەکان یارمەتیت دەدەن.</p><h3>ipconfig و ip addr</h3><p>ئەمانە IP ی خۆت و gateway نیشان دەدەن. ئەگەر IP ت <code>169.254.x.x</code> بوو، DHCP کار ناکات.</p><h3>ping</h3><p><code>ping</code> پاکێتی بچووک دەنێرێت و کاتی وەڵامدانەوە دەپێوێت. وەک ئەوەی بانگ بکەیت و ببیستیت ئایا کەسێک وەڵام دەداتەوە. کاتەکە بە ms ـە، و کەمتر باشترە. <code>Request timed out</code> یان <code>100% packet loss</code> واتە وەڵام نایەت.</p><h3>traceroute</h3><p><code>traceroute</code> ڕێگای packet ـەکە لە هەر router ێکدا نیشان دەدات (هەر یەکێکیان hop ـە). بۆ دیاریکردنی ئەوەی کێشەکە لە کوێی ڕێگاکەیە. لە Windows <code>tracert</code>، لە Linux/macOS <code>traceroute</code>.</p><h3>نموونەی بەکارهێنان</h3><div class="code-box"><div class="code-head"><span>bash</span></div><pre>ping 8.8.8.8</pre></div><div class="code-box"><div class="code-head"><span>text</span></div><pre>Reply from 8.8.8.8: bytes=32 time=24ms TTL=117
+Reply from 8.8.8.8: bytes=32 time=23ms TTL=117
+Reply from 8.8.8.8: bytes=32 time=25ms TTL=117
+Ping statistics: Sent = 3, Received = 3, Lost = 0 (0% loss)</pre></div><div class="code-box"><div class="code-head"><span>bash</span></div><pre>tracert google.com      # Windows
+traceroute google.com   # Linux, macOS</pre></div><div class="code-box"><div class="code-head"><span>text</span></div><pre> 1    1 ms   192.168.1.1        (router ی ماڵەوە)
+ 2    8 ms   10.20.0.1          (ISP)
+ 3   15 ms   172.253.50.10
+ 4   24 ms   142.250.80.46      (مەبەست)</pre></div><h3>ڕێڕەوی پشکنین</h3><ol><li><code>ping 127.0.0.1</code>: ئایا کارتی تۆڕ سەلامەتە؟</li><li><code>ping</code> ی gateway (router): ئایا LAN کار دەکات؟</li><li><code>ping 8.8.8.8</code>: ئایا ئینتەرنێت هەیە؟</li><li><code>ping google.com</code> یان <code>nslookup google.com</code>: ئایا DNS کار دەکات؟</li></ol><div class="tip">💡 <code>* * *</code> لە traceroute دا هەمیشە واتە کێشە نییە؛ هەندێک router وەڵام نادەنەوە.</div><div class="tip">💡 ئەگەر هەموو شتێک شکستی هێنا، پێش هەموو شتێک router ـەکە ڕیستارت بکە.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>ئەم زنجیرە بکە: یەکەم <code>ping</code> بۆ router ـەکەت، دواتر <code>ping 8.8.8.8</code>، دواتر <code>ping google.com</code>. بنووسە هەر یەکەیان کار دەکات یان نا و بیرکەرەوە ئەگەر یەکێکیان شکستی هێنا کێشەکە لە کوێیە.</p></div>
+    <details class="quiz-box"><summary>🧪 ئەگەر <code>ping 8.8.8.8</code> سەرکەوتوو بێت بەڵام <code>ping google.com</code> شکست بێنێت، کێشەکە زۆرجار لە کوێیە؟</summary><ul><li>DNS ✅</li><li>کەیبڵی تۆڕ</li><li>کارتی تۆڕ</li><li>Subnet mask</li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-11"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 11</span><span class="meta">⏱ ٢٥ خولەک</span><span class="meta">⭐ ئاستی ناوەندی</span></div>
+    <h2>١١. بنەماکانی ئاسایشی تۆڕ</h2>
+    <h3>ئاسایش چییە؟</h3><p>ئینتەرنێت پڕە لە دەرفەت، بەڵام مەترسیشی هەیە. ئاسایش وەک قفڵ و ئاگادارییە، نەک تەنیا بەرنامەیەک.</p><h3>Firewall</h3><p><strong>Firewall</strong> وەک پاسەوانی دەرگایە: دەزانێت کێ دەتوانێت بێتە ژوورەوە و کێ ناتوانێت. یاسا دادەنێت لەسەر IP، پۆرت و پرۆتۆکۆڵ. router ی ماڵەوە firewall ی بنچینەیی هەیە و Windows یش خۆی firewall ی هەیە. وا باشە ئەمانە هەمیشە چالاک بن. Firewall ڕێگا نادات داواکاری نەناسراوی دەرەوە بێتە ناو تۆڕەکەت.</p><h3>VPN</h3><p><strong>VPN</strong> (Virtual Private Network) تونێلێکی شفرەکراو لە نێوان ئامێرەکەت و سێرڤەرێکی تر دروست دەکات. وەک ئەوەی نامەکانت لە ناو کۆنتەینەرێکی داخراو بنێریت. ISP یان کەسانی ناو هەمان wifi ناتوانن بزانن چ دەکەیت، بەڵام VPN ئەمە ناگۆڕێت کە سێرڤەری VPN دەتوانێت ببینێت. بۆیە VPN ی دڵنیا هەڵبژێرە. VPN تۆ لە ڤایرۆس یان phishing ناپارێزێت.</p><h3>Phishing</h3><p><strong>Phishing</strong> واتە فێڵ: ئیمەیل، SMS یان پەڕەی ساختە کە خۆی وەک بانک یان کۆمپانیا دەردەخات بۆ ئەوەی وشەی نهێنیت بدزێت. نیشانەکانی:</p><ul><li>پەلەکردن: &quot;ئەکاونتەکەت دەبەسترێت ئەگەر ئێستا کلیک نەکەیت!&quot;</li><li>ناونیشانی ئیمەیلی سەیر یان لینکێک کە لەگەڵ دۆمەینی ڕاستەقینە جیاوازە</li><li>داواکردنی وشەی نهێنی یان کۆدی OTP</li></ul><h3>Wi-Fi ی گشتی</h3><p>wifi ی گشتی (کافێ، فڕۆکەخانە) ئاسایش نییە: کەسێک لەسەر هەمان تۆڕ دەتوانێت هەوڵی چاودێری بدات یان تۆڕێکی ساختە (Evil Twin) بە هەمان ناو دروست بکات.</p><div class="code-box"><div class="code-head"><span>text</span></div><pre>ڕێنمایی کورت بۆ wifi ی گشتی:
+1. ناوی تۆڕەکە لە کارمەندی شوێنەکە دڵنیا بکەرەوە
+2. VPN چالاک بکە
+3. تەنیا ماڵپەڕی HTTPS بکەرەوە
+4. File sharing بکوژێنەرەوە
+5. دوای بەکارهێنان &quot;Forget network&quot; بکە</pre></div><h3>عادەتە باشەکان</h3><ul><li>ئامێر و بەرنامەکان بەردەوام update بکە.</li><li>بۆ هەر ئەکاونتێک وشەی نهێنی جیاواز بەکاربهێنە (password manager یارمەتیدەرە).</li><li><strong>2FA</strong> (دوو هەنگاوی) چالاک بکە.</li></ul><div class="tip">💡 هیچ بانک یان کۆمپانیایەکی ڕاستەقینە وشەی نهێنیت لە ئیمەیلەوە ناپرسێت.</div><div class="tip">💡 پێش کلیککردن لەسەر لینک، ماوسەکەت بەسەریدا ببە و ناونیشانی ڕاستەقینەکەی ببینە.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>لیستێک لە ئەو ئامێرانە دروست بکە کە بە wifi ی ماڵەوە بەستراون. سێ ئیمەیلی ڕاستەقینە یان ئەزموونی SMS ی گومانلێکراو بینە و دیاری بکە چ نیشانەیەکی phishing ـیان هەیە (لینکی سەیر، پەلە، داواکردنی وشەی نهێنی).</p></div>
+    <details class="quiz-box"><summary>🧪 کاتێک لە کافێیەکدا wifi ی گشتی بەکاردەهێنیت، چی باشترە؟</summary><ul><li>VPN بەکاربهێنیت و تەنیا ماڵپەڕی HTTPS بکەیتەوە ✅</li><li>بانکەکەت بەبێ حەز بکەیتەوە</li><li>وشەی نهێنی هەموو شتێک بنێریت</li><li>file sharing چالاک بکەیت</li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-12"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 12</span><span class="meta">⏱ ٣٠ خولەک</span><span class="meta">⭐ ئاستی ناوەندی</span></div>
+    <h2>١٢. دیزاینکردنی تۆڕێکی بچووک و ڕێگای فێربوون</h2>
+    <h3>پلان پێش کڕین</h3><p>دیزاینکردنی تۆڕ وەک نەخشەی ماڵێکە: پێش بنیاتنان پێویستە بزانیت چەند کەس تێیدا دەژین و چیان پێویستە. پرسیارەکانی سەرەتا:</p><ul><li>چەند ئامێر دەبەسترێنەوە، و چەندی بە کەیبڵ و چەندی بە wifi؟</li><li>چ خزمەتگوزارییەک هەیە (پرینتەر، کامێرا، سێرڤەر)؟</li><li>خێرایی ئینتەرنێتی پێویست چەندە؟</li><li>چ ئاستێکی ئاسایش پێویستە؟</li></ul><h3>نموونە: ئۆفیسێکی بچووک</h3><p>تۆڕێکی ئۆفیسێک بۆ ١٥ کەس دیزاین دەکەین. ڕێنجی <code>192.168.10.0/24</code> ٢٥٤ ئامێر دەگرێت و بەسە. تۆڕی میوان لە VLAN یان subnet ی جیا دەبێت بۆ ئەوەی میوانەکان نەگەنە ناو کۆمپیوتەرەکانی کارمەندان.</p><div class="code-box"><div class="code-head"><span>text</span></div><pre>ئینتەرنێت
+   |
+[Modem/ONT]
+   |
+[Router + Firewall]  192.168.10.1
+   |
+[Switch 24 port]
+   |-- کۆمپیوتەرەکان (کەیبڵ)   192.168.10.50-150  (DHCP)
+   |-- پرینتەر                  192.168.10.10      (static)
+   |-- Access Point ~ wifi کارمەندان (WPA3/WPA2)
+                    ~ wifi میوان (جیا)</pre></div><p>بیرۆکە گرنگەکان:</p><ul><li>بۆ ئامێرە ڕاگیرەکان (پرینتەر، سێرڤەر) IP ی <strong>static</strong> بەکاربهێنە، و بۆ هەموو ئامێرەکانی تر DHCP.</li><li>هەمیشە backup بۆ ڕێکخستنی router دروست بکە.</li><li>کەیبڵکردنی ڕێکوپێک بکە و لەسەر هەر کەیبڵێک لێبە (label) بدە.</li><li>نوێکردنەوە و چاودێریکردنی بەردەوام دابنێ.</li></ul><h3>ڕێگای فێربوون</h3><p>ئەگەر دەتەوێت لە تۆڕدا بەردەوام بیت، ئەمە ڕێگایەکی باشە:</p><ol><li>بنەماکان: OSI، IP، subnetting، DNS، DHCP (ئەوەی ئێستا فێربووی).</li><li><strong>CompTIA Network+</strong>: بڕوانامەیەکی گشتییە و پشتگیری ئامێری هیچ کۆمپانیایەکی تایبەت ناکات.</li><li><strong>Cisco CCNA</strong>: قووڵتر لەسەر routing، switching و ئامێرەکانی Cisco، زۆر ناسراو لە بازاڕی کاردا.</li><li>ڕاهێنان لە Packet Tracer، GNS3 یان لابەراتواری ماڵەوە.</li><li>دواتر: ئاسایش (Security+)، cloud یان automation.</li></ol><div class="tip">💡 subnetting هەموو ڕۆژێک ١٠ خولەک ڕاهێنان لێبکە؛ لە سەرەتادا سەخت دەردەکەوێت بەڵام ئاسان دەبێت.</div><div class="tip">💡 لابەراتواری ماڵەوە بە دوو لاپتۆپ و یەک router کۆن زۆر شتت فێر دەکات.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>تۆڕێکی ئۆفیسێکی بچووک بۆ ١٥ کارمەند دیزاین بکە لەسەر کاغەز: ڕێنجی IP، ئامێرەکان (router، switch، AP)، wifi ی کارمەندان و میوان، و چۆنیەتی پاراستنی. دواتر ئەگەر دەتوانیت بە Cisco Packet Tracer (بەخۆڕایی) تاقیبکەرەوە.</p></div>
+    <details class="quiz-box"><summary>🧪 کام بڕوانامە باشترین دەستپێکی ناسراوە بۆ فێربوونی تۆڕ؟</summary><ul><li>CompTIA Network+ یان Cisco CCNA ✅</li><li>CompTIA A+ تەنیا</li><li>AWS Cloud Practitioner تەنیا</li><li>Photoshop Certificate</li></ul></details>
+  </div></article>
+  <div class="cta-row"><a class="action-btn" href="../course.html?c=network">پێشکەوتنی خۆت پاشەکەوت بکە ←</a><a class="action-btn secondary" href="../index.html">گەڕانەوە بۆ ماڵەوە</a></div>
+</main>
+<footer>زانستی تەکنەلۆژیا · فێربوون بێ سنوورە ❤️</footer>
+</body>
+</html>

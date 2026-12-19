@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100407">
+<title>فێربوونی Python بە کوردی | 13 وانە - زانستی تەکنەلۆژیا</title>
+<meta name="description" content="فێربوونی Python بە کوردی لە سفرەوە: مەرج، گەڕانەوە، لیست، Dictionary، فەنکشن، فایل، OOP و پڕۆژەی کۆتایی.">
+<meta name="keywords" content="Python, فێربوونی Python، پرۆگرامسازی، OOP">
+<link rel="canonical" href="https://zanisti-tech.github.io/learn/python.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="فێربوونی Python بە کوردی | 13 وانە - زانستی تەکنەلۆژیا">
+<meta property="og:description" content="فێربوونی Python بە کوردی لە سفرەوە: مەرج، گەڕانەوە، لیست، Dictionary، فەنکشن، فایل، OOP و پڕۆژەی کۆتایی.">
+<meta property="og:url" content="https://zanisti-tech.github.io/learn/python.html">
+<meta property="og:image" content="https://zanisti-tech.github.io/hero-tech.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../icon-192.png">
+<link rel="stylesheet" href="../course.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"فێربوونی Python بە کوردی","description":"فێربوونی Python بە کوردی لە سفرەوە: مەرج، گەڕانەوە، لیست، Dictionary، فەنکشن، فایل، OOP و پڕۆژەی کۆتایی.","inLanguage":"ckb","url":"https://zanisti-tech.github.io/learn/python.html","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"زانستی تەکنەلۆژیا","sameAs":"https://zanisti-tech.github.io/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","courseWorkload":"PT5H"}}</script>
+<style>.panel{margin:0 0 18px}.toc{padding:20px 26px;line-height:2.2}.toc ol{list-style:none;padding:0;color:#d8c5ca}.toc a{color:#ff9bad}.toc a:hover{color:#fff}.cta-row{margin:22px 0;display:flex;gap:10px;flex-wrap:wrap}.cta-row a{display:inline-block}details.quiz-box summary{cursor:pointer;font-weight:700;color:#ffc2cd}details.quiz-box ul{padding-right:22px;margin-top:10px;color:#e8d4da}.hero{grid-template-columns:1fr}</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><div class="brand-icon">⌘</div><div><h2>زانستی تەکنەلۆژیا</h2><p>فێربوون · دروستکردن · داهێنان</p></div></a>
+  <button class="menu-btn" onclick="document.getElementById('nav').classList.toggle('show')" aria-label="مینیو">☰</button>
+  <nav class="nav" id="nav">
+    <a href="../index.html">ماڵەوە</a>
+    <a href="../programming.html">پرۆگرامسازی</a>
+    <a href="../computer.html">کۆمپیوتەر</a>
+    <a href="../learn/ai.html">زیرەکی دەستکرد</a>
+    <a href="../learn/network.html">تۆڕ</a>
+    <a href="../quizzes.html">تاقیکردنەوەکان</a>
+  </nav>
+</header>
+<main class="container">
+  <section class="hero">
+    <div class="hero-content">
+      <h1>فێربوونی <span>Python</span> بە کوردی 🐍</h1>
+      <p>فێربوونی Python بە کوردی لە سفرەوە: مەرج، گەڕانەوە، لیست، Dictionary، فەنکشن، فایل، OOP و پڕۆژەی کۆتایی.</p>
+      <div class="hero-stats"><div class="hero-stat"><b>13</b>وانە</div><div class="hero-stat"><b>13</b>پرسیار</div><div class="hero-stat"><b>بەخۆڕایی</b>بۆ هەمووان</div></div>
+      <div class="cta-row"><a class="action-btn" href="../course.html?c=python">🚀 دەستپێکردن بە شێوەی کارلێککار (پێشکەوتن و پرسیار)</a></div>
+    </div>
+  </section>
+  <nav class="panel toc" aria-label="ناوەڕۆک"><h2 style="font-size:20px;margin-bottom:6px">ناوەڕۆکی کۆرس</h2>
+    <ol>
+      <li><a href="#lesson-1">١. Python چییە؟</a></li>
+      <li><a href="#lesson-2">٢. print، گۆڕاوەکان و جۆرەکانی داتا</a></li>
+      <li><a href="#lesson-3">٣. input و کارپێکەرەکان</a></li>
+      <li><a href="#lesson-4">٤. مەرجەکان: if، elif، else</a></li>
+      <li><a href="#lesson-5">٥. گەڕانەوەکان: for و while</a></li>
+      <li><a href="#lesson-6">٦. لیست و tuple</a></li>
+      <li><a href="#lesson-7">٧. Dictionary و set</a></li>
+      <li><a href="#lesson-8">٨. فەنکشنەکان</a></li>
+      <li><a href="#lesson-9">٩. دەق (string) و میتۆدەکانی</a></li>
+      <li><a href="#lesson-10">١٠. فایل و بەڕێوەبردنی هەڵە</a></li>
+      <li><a href="#lesson-11">١١. Module، pip و کتێبخانە بەسوودەکان</a></li>
+      <li><a href="#lesson-12">١٢. Class و بنەماکانی OOP</a></li>
+      <li><a href="#lesson-13">١٣. پرۆژەی کۆتایی: یاری ئەندازیاری ژمارە</a></li>
+    </ol>
+  </nav>
+
+  <article class="panel" id="lesson-1"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 1</span><span class="meta">⏱ ١٥ خولەک</span><span class="meta">⭐ ئاستی سەرەتایی</span></div>
+    <h2>١. Python چییە؟</h2>
+    <h3>Python چییە؟</h3><p>Python زمانێکی بەرنامەنووسییە. واتە ڕێگەیەکە بۆ ئەوەی فەرمان بە کۆمپیوتەر بدەیت و پێی بڵێیت چی بکات. Python لە ساڵی ١٩٩١ لەلایەن Guido van Rossum دروستکرا و ئەمڕۆ یەکێکە لە خۆشەویستترین زمانەکانی جیهان. هۆکارەکەی ئەوەیە کە نووسینی کۆدەکەی زۆر ساکار و خوێندنەوەی ئاسانە، تقریبەن وەک ئینگلیزی ئاسایی دەخوێنرێتەوە.</p><h3>Python بۆ چی بەکاردێت؟</h3><ul><li>دروستکردنی ماڵپەڕ و ئەپی وێب</li><li>شیکاری داتا و زیرەکی دەستکرد (AI)</li><li>ئۆتۆماتیک کردنی کارە دووبارەکان</li><li>دروستکردنی یاری و ئامرازی بچووک</li></ul><h3>دامەزراندن</h3><p>بڕۆ بۆ ماڵپەڕی فەرمی <code>python.org</code>، بەشی Downloads، و دوایین وەشان دابەزێنە. لە Windows لەکاتی دامەزراندن دڵنیابە کە بژاردەی <strong>Add Python to PATH</strong> دیاریکراوە، چونکە ئەگەر نا ترمینال Python نابینێت. لە Mac و Linux زۆرجار Python پێشتر هەیە، بەڵام باشترە وەشانی نوێ دابمەزرێنیت.</p><p>بۆ دڵنیابوون، ترمینال بکەرەوە و بنووسە <code>python --version</code>. لە هەندێک سیستەم دەبێت <code>python3 --version</code> بنووسیت. ئەگەر ژمارەی وەشانێکت بینی، واتە دامەزراندنەکە سەرکەوتوو بووە.</p><h3>یەکەم بەرنامە</h3><p>فایلێک بەناوی <code>hello.py</code> دروست بکە و ئەم کۆدەی تێدا بنووسە:</p><div class="code-box"><div class="code-head"><span>python</span></div><pre>print(&quot;Hello, World!&quot;)
+print(&quot;Slaw, Python!&quot;)</pre></div><p>پاشان لە ترمینال بنووسە <code>python hello.py</code>. ئەنجامەکە ئەمە دەبێت:</p><div class="code-box"><div class="code-head"><span>python</span></div><pre># Hello, World!
+# Slaw, Python!</pre></div><p>فەرمانی <code>print()</code> هەر شتێک لەناو کەوانەکانیدا بێت لەسەر شاشە دەینووسێت. نووسینەکان دەبێت لەناو نیشانەی کۆتەیشن <code>&quot; &quot;</code> بن.</p><h3>ڕێگای دووەم: دۆخی تەعامولی</h3><p>ئەگەر تەنها <code>python</code> بنووسیت و Enter بکەیت، دەچیتە دۆخی interactive. لەوێ هەر فەرمانێک دەنووسیت یەکسەر جێبەجێ دەبێت. بۆ چوونەدەرەوە <code>exit()</code> بنووسە. ئەمە باشە بۆ تاقیکردنەوەی خێرا.</p><div class="tip">💡 دەتوانیت لە ناو دەقدا نیشانەی <code>#</code> بەکاربهێنیت بۆ نووسینی تێبینی. Python ئەو دێڕە پشتگوێ دەخات و تەنها بۆ مرۆڤەکانە.</div><div class="tip">💡 ئەگەر <code>python</code> کاری نەکرد، <code>python3</code> تاقی بکەرەوە. لە هەندێک کۆمپیوتەر ناوەکە جیاوازە.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>Python دابمەزرێنە، ترمینال یان Command Prompt بکەرەوە و <code>python --version</code> بنووسە. دواتر فایلێک بەناوی <code>hello.py</code> دروست بکە، ناوی خۆت لەناو <code>print</code> بنووسە و بە <code>python hello.py</code> جێبەجێی بکە.</p></div>
+    <details class="quiz-box"><summary>🧪 فەرمانی <code>print(&quot;Hi&quot;)</code> چی دەکات؟</summary><ul><li>نووسینی Hi لەسەر شاشە دەرەکەوێنێت ✅</li><li>فایلێک دروست دەکات</li><li>کۆمپیوتەرەکە دادەخات</li><li>Python دادەمەزرێنێت</li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-2"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 2</span><span class="meta">⏱ ٢٠ خولەک</span><span class="meta">⭐ ئاستی سەرەتایی</span></div>
+    <h2>٢. print، گۆڕاوەکان و جۆرەکانی داتا</h2>
+    <h3>گۆڕاو چییە؟</h3><p>گۆڕاو (variable) وەک سندوقێکی ناونراوە کە داتایەکی تێدا هەڵدەگرین. بە نیشانەی <code>=</code> بەهایەک دەدەینە گۆڕاوەکە. ئەمە ئیشی ئەوە نییە کە بڵێین «یەکسانە بە»، بەڵکو واتای «هەڵیبگرە لەناو» دەدات.</p><div class="code-box"><div class="code-head"><span>python</span></div><pre>name = &quot;Aso&quot;
+age = 15
+height = 1.70
+is_student = True
+
+print(name)
+print(age, height, is_student)
+print(type(age))
+print(type(name))</pre></div><p>ئەنجامەکە:</p><div class="code-box"><div class="code-head"><span>python</span></div><pre># Aso
+# 15 1.7 True
+# &lt;class 'int'&gt;
+# &lt;class 'str'&gt;</pre></div><h3>جۆرە سەرەکییەکان</h3><ul><li><code>str</code> (string): دەق، وەک <code>&quot;Aso&quot;</code>. دەبێت لەناو <code>&quot; &quot;</code> یان <code>' '</code> بێت.</li><li><code>int</code>: ژمارەی تەواو، وەک <code>15</code> یان <code>-3</code>.</li><li><code>float</code>: ژمارەی دەهەدەیی، وەک <code>1.70</code>. بەرنامە ئەمە وەک <code>1.7</code> پیشان دەدات.</li><li><code>bool</code>: تەنها دوو بەهای هەیە، <code>True</code> و <code>False</code>. هەردووکیان بە پیتی گەورە دەست پێدەکەن.</li></ul><p>فەرمانی <code>type()</code> جۆری هەر بەهایەک پیشان دەدات.</p><h3>ڕێساکانی ناوی گۆڕاو</h3><p>ناوی گۆڕاو دەتوانێت پیت، ژمارە و <code>_</code> هەبێت، بەڵام نابێت بە ژمارە دەست پێبکات و نابێت بۆشایی تێدا بێت. Python گرنگی بە پیتی گەورە و بچووک دەدات، واتە <code>age</code> و <code>Age</code> دوو گۆڕاوی جیاوازن. باشترین ڕێگا بۆ ناوی دوو وشەیی ئەمەیە: <code>student_name</code>.</p><h3>f-string</h3><p>بۆ تێکەڵکردنی دەق و گۆڕاو، پیتی <code>f</code> لەپێش نووسینەکە دابنێ و گۆڕاو لەناو <code>{ }</code> بنووسە:</p><div class="code-box"><div class="code-head"><span>python</span></div><pre>name = &quot;Aso&quot;
+age = 15
+print(f&quot;My name is {name} and I am {age} years old.&quot;)</pre></div><p>ئەنجام: <code>My name is Aso and I am 15 years old.</code></p><div class="tip">💡 دەتوانیت بەهای گۆڕاو بگۆڕیت. ئەگەر دواتر بنووسیت <code>age = 16</code>، بەهای کۆن لەبیر دەچێتەوە.</div><div class="tip">💡 ناوی گۆڕاو بە ماناداری هەڵبژێرە. <code>age</code> زۆر باشترە لە <code>x</code>، چونکە دواتر کۆدەکەت خۆی ڕوون دەکاتەوە.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>بەرنامەیەک بنووسە کە ناو، تەمەن و شاری خۆت لەناو سێ گۆڕاودا هەڵدەگرێت، پاشان بە f-string ڕستەیەکی تەواو چاپ بکات. لە کۆتاییدا جۆری هەر گۆڕاوێک بە <code>type()</code> پیشان بدە.</p></div>
+    <details class="quiz-box"><summary>🧪 کام یەک جۆری <code>float</code>ـە؟</summary><ul><li>3.14 ✅</li><li>&quot;3.14&quot;</li><li>314</li><li>True</li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-3"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 3</span><span class="meta">⏱ ٢٠ خولەک</span><span class="meta">⭐ ئاستی سەرەتایی</span></div>
+    <h2>٣. input و کارپێکەرەکان</h2>
+    <h3>وەرگرتنی داتا لە بەکارهێنەر</h3><p>فەرمانی <code>input()</code> بەرنامەکە دەوەستێنێت و چاوەڕێی نووسینی بەکارهێنەر دەکات. هەرچی بنووسرێت، <strong>هەمیشە وەک <code>str</code> (دەق)</strong> دەگەڕێتەوە، تەنانەت ئەگەر ژمارەش بێت.</p><div class="code-box"><div class="code-head"><span>python</span></div><pre>name = input(&quot;What is your name? &quot;)
+print(&quot;Hello,&quot;, name)</pre></div><h3>گۆڕینی جۆر</h3><p>بۆ ئەوەی ژمارەیەک بەکاربهێنین، دەبێت دەقەکە بگۆڕین بۆ ژمارە بە <code>int()</code> یان <code>float()</code>:</p><div class="code-box"><div class="code-head"><span>python</span></div><pre>age_text = &quot;15&quot;
+age = int(age_text)
+print(age + 1)
+
+price = float(&quot;2.5&quot;)
+print(price * 2)</pre></div><p>ئەنجام <code>16</code> و <code>5.0</code> دەبێت. ئەگەر بەبێ گۆڕین <code>&quot;15&quot; + 1</code> بکەیت، Python هەڵە (TypeError) دەدات چونکە ناتوانێت دەق و ژمارە کۆ بکاتەوە.</p><h3>کارپێکەرە ژمارەییەکان</h3><div class="code-box"><div class="code-head"><span>python</span></div><pre>a = 10
+b = 3
+print(a + b)
+print(a - b)
+print(a * b)
+print(a / b)
+print(a // b)
+print(a % b)
+print(a ** b)</pre></div><p>ئەنجامەکان بە ڕیز: <code>13</code>، <code>7</code>، <code>30</code>، <code>3.3333333333333335</code>، <code>3</code>، <code>1</code> و <code>1000</code>.</p><ul><li><code>/</code> هەمیشە ژمارەی دەهەدەیی (float) دەدات.</li><li><code>//</code> دابەشکردنی تەواوە و بەشی دەهەدەیی فڕێ دەدات.</li><li><code>%</code> ماوە (باقی) دەدات. بۆ نموونە <code>10 % 2</code> دەکاتە <code>0</code>، واتە ژمارەکە جووتە.</li><li><code>**</code> توانە، وەک <code>2 ** 3</code> کە دەکاتە <code>8</code>.</li></ul><h3>کورتکراوەکان</h3><p>بەجیاتی <code>score = score + 5</code> دەتوانیت بنووسیت <code>score += 5</code>. هەروەها <code>-=</code>، <code>*=</code> و <code>/=</code> هەن.</p><h3>نموونەی تەواو</h3><div class="code-box"><div class="code-head"><span>python</span></div><pre>x = int(input(&quot;First number: &quot;))
+y = int(input(&quot;Second number: &quot;))
+print(&quot;Sum:&quot;, x + y)
+print(&quot;Product:&quot;, x * y)</pre></div><p>ئەگەر ٤ و ٥ بنووسیت، ئەنجامەکە <code>Sum: 9</code> و <code>Product: 20</code> دەبێت.</p><div class="tip">💡 ئەگەر بەکارهێنەر دەق بنووسێت لە شوێنی ژمارە، <code>int()</code> هەڵە دەدات. لە وانەی دەیەمدا فێر دەبین چۆن ئەمە بەڕێوە ببەین.</div><div class="tip">💡 بۆ پشکنینی جووت یان تاک، <code>number % 2</code> بەکاربهێنە. ئەگەر <code>0</code> بوو، ژمارەکە جووتە.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>بەرنامەیەک بنووسە کە دوو ژمارە لە بەکارهێنەر وەردەگرێت و کۆکردنەوە، لێدەرکردن، لێکدان، dividing ئاسایی، دابەشکردنی تەواو و ڕێژەی ماوە (%) پیشان بدات.</p></div>
+    <details class="quiz-box"><summary>🧪 ئەنجامی <code>7 // 2</code> چییە؟</summary><ul><li>3 ✅</li><li>3.5</li><li>4</li><li>1</li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-4"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 4</span><span class="meta">⏱ ٢٠ خولەک</span><span class="meta">⭐ ئاستی سەرەتایی</span></div>
+    <h2>٤. مەرجەکان: if، elif، else</h2>
+    <h3>بڕیاردان لەناو بەرنامە</h3><p>بەرنامەکان دەبێت بتوانن بڕیار بدەن. ئەمە بە <code>if</code> دەکرێت. ئەگەر مەرجێک ڕاست (True) بوو، ئەو کۆدەی لەژێریەتی جێبەجێ دەبێت.</p><h3>ڕێکخستنی کۆد: indentation</h3><p>دوای مەرجەکە دەبێت نیشانەی <code>:</code> دابنێیت، و دێڕەکانی دواتر چەند بۆشاییەک (ئاسایی ٤ بۆشایی) بچنە ناوەوە. ئەمە لە Python زۆر گرنگە، چونکە Python بەم شێوەیە دەزانێت کام کۆد سەر بە مەرجەکەیە.</p><div class="code-box"><div class="code-head"><span>python</span></div><pre>age = 17
+
+if age &gt;= 18:
+    print(&quot;You are an adult.&quot;)
+elif age &gt;= 13:
+    print(&quot;You are a teenager.&quot;)
+else:
+    print(&quot;You are a child.&quot;)</pre></div><p>لێرەدا ئەنجام <code>You are a teenager.</code> دەبێت. Python مەرجەکان بە ڕیز دەپشکنێت و یەکەمی ڕاست جێبەجێ دەکات، پاشان باقییەکان پشتگوێ دەخات.</p><h3>کارپێکەرەکانی بەراورد</h3><ul><li><code>==</code> یەکسانە، <code>!=</code> یەکسان نییە</li><li><code>&gt;</code> گەورەتر، <code>&lt;</code> بچووکتر</li><li><code>&gt;=</code> گەورەتر یان یەکسان، <code>&lt;=</code> بچووکتر یان یەکسان</li></ul><div class="tip">💡 هەڵەیەکی زۆر باو: <code>=</code> بۆ دانانی بەهایە، و <code>==</code> بۆ بەراوردکردن. لە مەرجدا دەبێت <code>==</code> بنووسیت.</div><h3>and، or و not</h3><p>دەتوانیت چەند مەرجێک تێکەڵ بکەیت:</p><div class="code-box"><div class="code-head"><span>python</span></div><pre>age = 20
+has_ticket = True
+
+if age &gt;= 18 and has_ticket:
+    print(&quot;Welcome!&quot;)
+
+if not has_ticket or age &lt; 10:
+    print(&quot;Sorry, you cannot enter.&quot;)
+else:
+    print(&quot;Enjoy the show.&quot;)</pre></div><ul><li><code>and</code> کاتێک ڕاستە کە هەردوو مەرجەکە ڕاست بن.</li><li><code>or</code> کاتێک ڕاستە کە یەکێکیان ڕاست بێت.</li><li><code>not</code> ئەنجامەکە پێچەوانە دەکاتەوە.</li></ul><p>لێرەدا ئەنجام <code>Welcome!</code> و دواتر <code>Enjoy the show.</code> دەبێت.</p><h3>مەرجی ناو مەرج</h3><p>دەتوانیت <code>if</code> بخەیتە ناو <code>if</code>ی تر، بەڵام هەوڵ بدە زۆر قووڵ نەبێت چونکە خوێندنەوەی گران دەبێت.</p><div class="tip">💡 هەرگیز indentation تێکەڵ مەکە: یان هەمیشە ٤ بۆشایی، یان tab. تێکەڵکردنیان <code>IndentationError</code> دروست دەکات.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>بەرنامەیەک بنووسە کە نمرەیەک (٠ تا ١٠٠) وەردەگرێت و ئەگەر ٥٠ یان زیاتر بوو بنووسێت &quot;Pass&quot;، ئەگەرنا &quot;Fail&quot;. پاشان بیگەشەپێبدە بۆ پلەکان: A، B، C و F.</p></div>
+    <details class="quiz-box"><summary>🧪 لە Python چۆن پشکنین دەکەیت کە دوو بەها یەکسانن؟</summary><ul><li>a == b ✅</li><li>a = b</li><li>a =&gt; b</li><li>a equals b</li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-5"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 5</span><span class="meta">⏱ ٢٠ خولەک</span><span class="meta">⭐ ئاستی سەرەتایی</span></div>
+    <h2>٥. گەڕانەوەکان: for و while</h2>
+    <h3>بۆچی گەڕانەوە؟</h3><p>ئەگەر بتەوێت ١٠٠ جار شتێک چاپ بکەیت، نابێت ١٠٠ دێڕ بنووسیت. بۆ ئەمە گەڕانەوە (loop) هەیە. Python دوو جۆری سەرەکی هەیە: <code>for</code> و <code>while</code>.</p><h3>گەڕانەوەی for</h3><p><code>for</code> بۆ ئەوە باشە کە دەزانیت چەند جار دەگەڕێیتەوە، یان بەسەر کۆمەڵێک شتدا دەڕۆیت. <code>range()</code> ژمارە دروست دەکات. گرنگ: ژمارەی کۆتایی <strong>ناگیرێت</strong>.</p><div class="code-box"><div class="code-head"><span>python</span></div><pre>for i in range(1, 6):
+    print(i)
+
+total = 0
+for n in range(1, 101):
+    total += n
+print(&quot;Sum 1..100 =&quot;, total)</pre></div><p>یەکەم بەش <code>1</code> تا <code>5</code> چاپ دەکات، و دووەم بەش کۆی ١ تا ١٠٠ دەدۆزێتەوە: <code>Sum 1..100 = 5050</code>.</p><p>دەتوانیت بەسەر دەقیشدا بگەڕێیت، چونکە دەق زنجیرەیەک پیتە:</p><div class="code-box"><div class="code-head"><span>python</span></div><pre>for letter in &quot;Python&quot;:
+    print(letter)</pre></div><p>ئەمە هەر پیتێک لە دێڕێکی جیاوازدا چاپ دەکات: <code>P</code>، <code>y</code>، <code>t</code>، <code>h</code>، <code>o</code>، <code>n</code>.</p><h3>گەڕانەوەی while</h3><p><code>while</code> تا ئەو کاتەی مەرجەکە ڕاست بێت دووبارە دەبێتەوە. بۆ ئەو کاتانە باشە کە نازانیت چەند جار دەگەڕێتەوە.</p><div class="code-box"><div class="code-head"><span>python</span></div><pre>count = 3
+while count &gt; 0:
+    print(&quot;Countdown:&quot;, count)
+    count -= 1
+print(&quot;Go!&quot;)</pre></div><p>ئەنجام: <code>Countdown: 3</code>، <code>Countdown: 2</code>، <code>Countdown: 1</code> و دواتر <code>Go!</code>.</p><div class="tip">💡 ئەگەر مەرجەکەی <code>while</code> هەرگیز false نەبێت، بەرنامەکە بۆ هەمیشە دەگەڕێتەوە. ئەمە بە infinite loop ناسراوە. بۆ وەستاندن لە ترمینال <code>Ctrl + C</code> بکە.</div><h3>break و continue</h3><ul><li><code>break</code> گەڕانەوەکە یەکسەر دەوەستێنێت.</li><li><code>continue</code> ئەم جارە تێدەپەڕێنێت و دەچێتە جاری دواتر.</li></ul><div class="code-box"><div class="code-head"><span>python</span></div><pre>for i in range(1, 10):
+    if i == 3:
+        continue
+    if i == 6:
+        break
+    print(i)</pre></div><p>ئەنجام: <code>1</code>، <code>2</code>، <code>4</code>، <code>5</code>. ژمارە ٣ تێپەڕێندرا و لە ٦ گەڕانەوەکە وەستا.</p><div class="tip">💡 هەمیشە بیر لەوە بکەرەوە کە گۆڕاوی مەرجی <code>while</code> لەناو گەڕانەوەکە دەگۆڕدرێت، نەک بۆ هەمیشە وەک خۆی بمێنێتەوە.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>بەرنامەیەک بنووسە کە خشتەی لێکدانی ژمارەیەک (بۆ نموونە ٧) لە ١ تا ١٠ بە <code>for</code> چاپ بکات. پاشان یارییەکی بچووک بە <code>while</code> دروست بکە کە تا بەکارهێنەر &quot;stop&quot; نەنووسێت بەردەوام بێت.</p></div>
+    <details class="quiz-box"><summary>🧪 <code>range(1, 4)</code> کام ژمارانە دروست دەکات؟</summary><ul><li>1، 2، 3 ✅</li><li>1، 2، 3، 4</li><li>0، 1، 2، 3</li><li>2، 3، 4</li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-6"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 6</span><span class="meta">⏱ ٢٥ خولەک</span><span class="meta">⭐ ئاستی سەرەتایی</span></div>
+    <h2>٦. لیست و tuple</h2>
+    <h3>لیست (list)</h3><p>لیست کۆمەڵێک بەهایە لەناو یەک گۆڕاودا، لەناو <code>[ ]</code> دەنووسرێت و بەهاکان بە کۆما جیا دەکرێنەوە. لیست دەتوانێت جۆری جیاواز هەڵبگرێت و <strong>دەگۆڕدرێت</strong> (mutable).</p><div class="code-box"><div class="code-head"><span>python</span></div><pre>fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;cherry&quot;]
+print(fruits[0])
+print(fruits[-1])
+print(len(fruits))</pre></div><p>ئەنجام: <code>apple</code>، <code>cherry</code> و <code>3</code>.</p><h3>index</h3><p>ژمارەی شوێن (index) لە <strong>٠</strong> دەست پێدەکات، نەک ١. یەکەم بەها <code>fruits[0]</code> ـە. ژمارەی نەرێنی لە کۆتاییەوە دەژمێرێت: <code>fruits[-1]</code> دوایین بەهایە. ئەگەر index بنووسیت کە نییە، <code>IndexError</code> دەبینیت.</p><h3>گۆڕینی لیست</h3><div class="code-box"><div class="code-head"><span>python</span></div><pre>fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;cherry&quot;]
+fruits.append(&quot;orange&quot;)
+fruits.insert(0, &quot;mango&quot;)
+fruits.remove(&quot;banana&quot;)
+print(fruits)
+
+numbers = [5, 2, 9, 1]
+numbers.sort()
+print(numbers)
+print(sorted(numbers, reverse=True))
+print(numbers[1:3])</pre></div><p>ئەنجامەکان:</p><div class="code-box"><div class="code-head"><span>python</span></div><pre># ['mango', 'apple', 'cherry', 'orange']
+# [1, 2, 5, 9]
+# [9, 5, 2, 1]
+# [2, 5]</pre></div><ul><li><code>append()</code> لە کۆتاییدا زیاد دەکات.</li><li><code>insert(i, x)</code> لە شوێنی دیاریکراودا زیاد دەکات.</li><li><code>remove(x)</code> یەکەم <code>x</code> دەسڕێتەوە.</li><li><code>sort()</code> لیستەکە ڕیز دەکات.</li><li><code>numbers[1:3]</code> پارچەیەک دەدات (slicing): لە index ١ تا پێش ٣.</li></ul><h3>گەڕان بەسەر لیستدا</h3><p>بەکارهێنانی <code>for item in fruits:</code> ئاسانترین ڕێگایە. هەروەها <code>if &quot;apple&quot; in fruits:</code> دەپشکنێت ئایا بەهایەک هەیە یان نا.</p><h3>tuple</h3><p>tuple لە لیست دەچێت بەڵام لەناو <code>( )</code> دەنووسرێت و <strong>ناگۆڕدرێت</strong> (immutable). بۆ ئەو داتایانە باشە کە نابێت بگۆڕدرێن، وەک کۆردینەیتی شوێنێک.</p><div class="code-box"><div class="code-head"><span>python</span></div><pre>point = (10, 20)
+x, y = point
+print(x, y)</pre></div><p>ئەنجام: <code>10 20</code>. ئەگەر هەوڵ بدەیت <code>point[0] = 5</code> بکەیت، Python <code>TypeError</code> دەدات.</p><div class="tip">💡 <code>append</code> شتێک ناگەڕێنێتەوە، هەر خودی لیستەکە دەگۆڕێت. بۆیە <code>fruits = fruits.append(&quot;x&quot;)</code> مەنووسە، چونکە <code>None</code> دەبێت.</div><div class="tip">💡 دوو هێمای <code>[ ]</code> بۆ لیست و <code>( )</code> بۆ tuple لەبیر بکە.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>لیستێک لە پێنج ناوی خواردن دروست بکە. ناوێکی نوێ زیاد بکە، یەکێک لابە، لیستەکە ڕیز بکە و بە <code>for</code> هەموویان چاپ بکە. لە کۆتاییدا درێژی لیستەکە بە <code>len()</code> پیشان بدە.</p></div>
+    <details class="quiz-box"><summary>🧪 لە لیستی <code>x = [10, 20, 30]</code> ئەنجامی <code>x[0]</code> چییە؟</summary><ul><li>10 ✅</li><li>20</li><li>30</li><li>هەڵەیە</li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-7"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 7</span><span class="meta">⏱ ٢٥ خولەک</span><span class="meta">⭐ ئاستی سەرەتایی</span></div>
+    <h2>٧. Dictionary و set</h2>
+    <h3>Dictionary</h3><p>dictionary داتا بە جووتی <strong>key</strong> و <strong>value</strong> هەڵدەگرێت، وەک فەرهەنگێکی ڕاستەقینە: وشەیەک (key) و مانای (value). لەناو <code>{ }</code> دەنووسرێت. بۆ دۆزینەوەی بەها، key بەکاردێنین نەک ژمارەی شوێن.</p><div class="code-box"><div class="code-head"><span>python</span></div><pre>student = {&quot;name&quot;: &quot;Aso&quot;, &quot;age&quot;: 15, &quot;city&quot;: &quot;Erbil&quot;}
+
+print(student[&quot;name&quot;])
+student[&quot;age&quot;] = 16
+student[&quot;grade&quot;] = &quot;A&quot;
+print(student)
+print(student.get(&quot;phone&quot;, &quot;unknown&quot;))
+
+for key, value in student.items():
+    print(key, &quot;=&quot;, value)</pre></div><p>ئەنجامەکان:</p><div class="code-box"><div class="code-head"><span>python</span></div><pre># Aso
+# {'name': 'Aso', 'age': 16, 'city': 'Erbil', 'grade': 'A'}
+# unknown
+# name = Aso
+# age = 16
+# city = Erbil
+# grade = A</pre></div><h3>کارە سەرەکییەکان</h3><ul><li><code>student[&quot;name&quot;]</code> بەها دەخوێنێتەوە. ئەگەر key نەبێت <code>KeyError</code> دەدات.</li><li><code>student.get(&quot;phone&quot;, &quot;unknown&quot;)</code> ئەگەر key نەبێت بەهای ئاسایی دەدات و هەڵە نادات.</li><li><code>student[&quot;grade&quot;] = &quot;A&quot;</code> بەهای نوێ زیاد دەکات یان بەهای کۆن دەگۆڕێت.</li><li><code>del student[&quot;city&quot;]</code> جووتێک دەسڕێتەوە.</li><li><code>student.keys()</code> و <code>student.values()</code> هەموو key و valueـەکان دەدەن.</li><li><code>&quot;name&quot; in student</code> دەپشکنێت ئایا key هەیە.</li></ul><div class="tip">💡 key دەبێت تایبەت بێت. ئەگەر دوو جار هەمان key بنووسیت، دواییەکەیان بەهاکەی دەگرێت.</div><h3>set</h3><p>set کۆمەڵێک بەهایە کە <strong>دووبارە قبووڵ ناکات</strong> و ڕیزبەندی نییە. لەناو <code>{ }</code> دەنووسرێت بەڵام بێ key.</p><div class="code-box"><div class="code-head"><span>python</span></div><pre>numbers = [1, 2, 2, 3, 3, 3]
+unique = set(numbers)
+print(len(unique))
+print(sorted(unique))
+
+a = {1, 2, 3}
+b = {3, 4}
+print(a &amp; b)
+print(a | b)</pre></div><p>ئەنجامەکان: <code>3</code>، <code>[1, 2, 3]</code>، <code>{3}</code> و <code>{1, 2, 3, 4}</code>. نیشانەی <code>&amp;</code> بەشە هاوبەشەکان و <code>|</code> یەکخستنی هەردووکیان دەدات.</p><div class="tip">💡 بۆ دروستکردنی set بەتاڵ <code>set()</code> بنووسە. <code>{}</code> تەنها dictionary-ی بەتاڵە.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>dictionary-یەک بۆ خۆت دروست بکە کە ناو، تەمەن و شار هەڵدەگرێت. بەهایەکی نوێ زیاد بکە، تەمەن بگۆڕە و بە <code>for</code> هەموو key و value-ەکان چاپ بکە. پاشان لە لیستێکی دووبارە، بە <code>set</code> دووبارەکان لابە.</p></div>
+    <details class="quiz-box"><summary>🧪 dictionary بۆ چی بەکاردێت؟</summary><ul><li>هەڵگرتنی داتا بە شێوەی key و value ✅</li><li>تەنها هەڵگرتنی ژمارە</li><li>ڕیزکردنی داتا بە index</li><li>کێشانی وێنە</li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-8"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 8</span><span class="meta">⏱ ٢٥ خولەک</span><span class="meta">⭐ ئاستی ناوەندی</span></div>
+    <h2>٨. فەنکشنەکان</h2>
+    <h3>فەنکشن چییە؟</h3><p>فەنکشن (function) پارچەکۆدێکی ناونراوە کە دەتوانیت چەندین جار بانگی بکەیت. بەجیاتی ئەوەی هەمان کۆد چەند جار بنووسیتەوە، یەک جار فەنکشنەکە دروست دەکەیت. ئێمە پێشتر فەنکشنی ئامادەمان بەکارهێناوە، وەک <code>print()</code> و <code>len()</code>.</p><h3>دروستکردن بە def</h3><div class="code-box"><div class="code-head"><span>python</span></div><pre>def greet(name):
+    print(&quot;Hello,&quot;, name)
+
+greet(&quot;Aso&quot;)
+greet(&quot;Lana&quot;)</pre></div><p>ئەنجام: <code>Hello, Aso</code> و <code>Hello, Lana</code>. لێرەدا <code>name</code> <strong>پارامیتەر</strong>ـە، و <code>&quot;Aso&quot;</code> <strong>ئارگیومێنتە</strong>. فەنکشنەکە تا بانگ نەکرێت هیچ ناکات.</p><h3>return</h3><p>فەنکشن دەتوانێت ئەنجامێک بگەڕێنێتەوە بە <code>return</code>، و دەتوانیت لە گۆڕاودا هەڵیبگریت:</p><div class="code-box"><div class="code-head"><span>python</span></div><pre>def add(a, b):
+    return a + b
+
+def area(width, height=10):
+    return width * height
+
+result = add(3, 4)
+print(result)
+print(area(5))
+print(area(5, 2))
+print(area(height=3, width=4))</pre></div><p>ئەنجامەکان: <code>7</code>، <code>50</code>، <code>10</code> و <code>12</code>.</p><ul><li><code>height=10</code> بەهای ئاسایی (default)ـە. ئەگەر ئارگیومێنت نەدەیت، ئەمە بەکاردێت.</li><li>دەتوانیت ناوی پارامیتەر بنووسیت (keyword argument)، وەک <code>area(height=3, width=4)</code>، و ڕیزبەندی گرنگ نابێت.</li><li>دوای <code>return</code> فەنکشنەکە تەواو دەبێت و کۆدی دواتر ناخوێندرێتەوە.</li><li>ئەگەر <code>return</code> نەبێت، فەنکشنەکە <code>None</code> دەگەڕێنێتەوە.</li></ul><h3>scope</h3><p>گۆڕاوێک کە لەناو فەنکشندا دروست دەکرێت، تەنها لەناو ئەو فەنکشنەدا بوونی هەیە (local). لە دەرەوە بەکاری بهێنیت <code>NameError</code> دەبینیت.</p><h3>چەندین بەها</h3><div class="code-box"><div class="code-head"><span>python</span></div><pre>def min_max(numbers):
+    return min(numbers), max(numbers)
+
+low, high = min_max([4, 9, 1, 7])
+print(low, high)</pre></div><p>ئەنجام: <code>1 9</code>. لە ڕاستیدا tuple دەگەڕێتەوە و ئێمە بەسەر دوو گۆڕاودا دابەشی دەکەین.</p><div class="tip">💡 فەنکشنی باش تەنها یەک کار دەکات و ناوێکی ڕوونی هەیە، وەک <code>calculate_total</code> یان <code>is_even</code>.</div><div class="tip">💡 لە <code>print</code> و <code>return</code> جیا بکەرەوە: <code>print</code> تەنها لەسەر شاشە دەینووسێت، بەڵام <code>return</code> بەهایەک دەداتەوە کە دەتوانیت لە شوێنێکی تر بەکاری بهێنیت.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>فەنکشنێک بنووسە بەناوی <code>is_even(n)</code> کە <code>True</code> بگەڕێنێتەوە ئەگەر ژمارەکە جووت بێت. پاشان فەنکشنێکی تر بنووسە کە لیستێک وەردەگرێت و گەورەترین ژمارەی تێدا دەگەڕێنێتەوە، بێ ئەوەی <code>max()</code> بەکاربهێنیت.</p></div>
+    <details class="quiz-box"><summary>🧪 وشەی کلیلی بۆ گەڕاندنەوەی بەها لە فەنکشن کامەیە؟</summary><ul><li>return ✅</li><li>print</li><li>give</li><li>output</li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-9"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 9</span><span class="meta">⏱ ٢٠ خولەک</span><span class="meta">⭐ ئاستی ناوەندی</span></div>
+    <h2>٩. دەق (string) و میتۆدەکانی</h2>
+    <h3>دەق وەک زنجیرەی پیت</h3><p>string زنجیرەیەک پیتە. هەروەک لیست، index و slicing دەگرێت. بەڵام string <strong>ناگۆڕدرێت</strong> (immutable)، واتە میتۆدەکان دەقێکی نوێ دەگەڕێننەوە و ئەسڵەکە نایگۆڕن.</p><div class="code-box"><div class="code-head"><span>python</span></div><pre>word = &quot;Python&quot;
+print(word[0])
+print(word[-1])
+print(word[0:2])
+print(word[::-1])
+print(len(word))</pre></div><p>ئەنجام: <code>P</code>، <code>n</code>، <code>Py</code>، <code>nohtyP</code> و <code>6</code>. نووسینی <code>[::-1]</code> دەقەکە پێچەوانە دەکاتەوە.</p><h3>میتۆدە باشەکان</h3><div class="code-box"><div class="code-head"><span>python</span></div><pre>text = &quot;  Hello, Python World  &quot;
+clean = text.strip()
+print(clean)
+print(clean.upper())
+print(clean.lower())
+print(clean.replace(&quot;World&quot;, &quot;Friends&quot;))
+print(clean.split(&quot;,&quot;))
+print(clean.startswith(&quot;Hello&quot;))
+print(clean.find(&quot;Python&quot;))
+print(clean.count(&quot;o&quot;))
+print(&quot;-&quot;.join([&quot;a&quot;, &quot;b&quot;, &quot;c&quot;]))</pre></div><p>ئەنجامەکان بە ڕیز:</p><div class="code-box"><div class="code-head"><span>python</span></div><pre># Hello, Python World
+# HELLO, PYTHON WORLD
+# hello, python world
+# Hello, Python Friends
+# ['Hello', ' Python World']
+# True
+# 7
+# 3
+# a-b-c</pre></div><ul><li><code>strip()</code> بۆشاییی سەرەتا و کۆتایی لادەبات.</li><li><code>upper()</code> و <code>lower()</code> پیتەکان دەگۆڕن بۆ گەورە و بچووک.</li><li><code>replace(a, b)</code> بەشێکی دەق دەگۆڕێت.</li><li><code>split(x)</code> دەقەکە دەکات بە لیست. ئەگەر هیچ نەنووسیت، بە بۆشایی دایدەبەشێت.</li><li><code>find(x)</code> شوێنی یەکەم دۆزینەوە دەدات، یان <code>-1</code> ئەگەر نەبێت.</li><li><code>&quot;-&quot;.join(list)</code> لیستێک دەکات بە یەک دەق.</li></ul><h3>پشکنین و فۆرمات</h3><p>دەتوانیت بە <code>in</code> بپشکنیت: <code>&quot;Py&quot; in &quot;Python&quot;</code> دەکاتە <code>True</code>. بۆ دەقی فرە دێڕ سێ کۆتەیشن بەکاربێنە. بۆ ژمارەی دەهەدەیی لە f-string دەتوانیت بنووسیت <code>{price:.2f}</code> بۆ دوو ژمارە دوای ممیز:</p><div class="code-box"><div class="code-head"><span>python</span></div><pre>price = 3.14159
+print(f&quot;Price: {price:.2f}&quot;)
+print(&quot;Ha&quot; * 3)</pre></div><p>ئەنجام: <code>Price: 3.14</code> و <code>HaHaHa</code>. لێکدانی دەق بە ژمارە دووبارەی دەکاتەوە.</p><div class="tip">💡 <code>lower()</code> بەکاربهێنە کاتێک دەتەوێت پیتی گەورە و بچووک بەراورد نەکرێن، وەک <code>answer.lower() == &quot;yes&quot;</code>.</div><div class="tip">💡 لەبیر نەکەیت کە <code>text.upper()</code> خودی <code>text</code> ناگۆڕێت. ئەنجامەکە لە گۆڕاوێکدا هەڵبگرە.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>بەرنامەیەک بنووسە کە ڕستەیەک وەردەگرێت و ژمارەی وشەکان، گۆڕینی بۆ پیتی گەورە، و ئەوەی ئایا وشەی &quot;python&quot; تێدایە یان نا پیشان بدات. دواتر بیکە بە فەنکشنێک بۆ پشکنینی palindrome.</p></div>
+    <details class="quiz-box"><summary>🧪 ئەنجامی <code>&quot;hello&quot;.upper()</code> چییە؟</summary><ul><li>&quot;HELLO&quot; ✅</li><li>&quot;Hello&quot;</li><li>&quot;hello&quot;</li><li>هەڵە دەدات</li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-10"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 10</span><span class="meta">⏱ ٢٥ خولەک</span><span class="meta">⭐ ئاستی ناوەندی</span></div>
+    <h2>١٠. فایل و بەڕێوەبردنی هەڵە</h2>
+    <h3>کارکردن لەگەڵ فایل</h3><p>بۆ هەڵگرتنی داتا بۆ ماوەیەکی درێژ، فایل بەکاردێنین. فەنکشنی <code>open()</code> فایل دەکاتەوە و لە شێوەی <code>with</code> باشترین ڕێگایە، چونکە فایلەکە خۆکارانە دادەخرێت.</p><div class="code-box"><div class="code-head"><span>python</span></div><pre>with open(&quot;notes.txt&quot;, &quot;w&quot;) as f:
+    f.write(&quot;Line one\n&quot;)
+    f.write(&quot;Line two\n&quot;)
+
+with open(&quot;notes.txt&quot;, &quot;r&quot;) as f:
+    content = f.read()
+print(content)
+
+with open(&quot;notes.txt&quot;) as f:
+    for line in f:
+        print(line.strip())</pre></div><p>بەشی یەکەم فایلێک دروست دەکات. بەشی دووەم هەموو ناوەڕۆک دەخوێنێتەوە. بەشی سێیەم دێڕ بە دێڕ دەیخوێنێتەوە و <code>strip()</code> نیشانەی دێڕی نوێ (<code>\n</code>) لادەبات.</p><h3>مۆدەکانی فایل</h3><ul><li><code>&quot;r&quot;</code> خوێندنەوە (ئاسایی). ئەگەر فایلەکە نەبێت هەڵە دەدات.</li><li><code>&quot;w&quot;</code> نووسین. ئەگەر فایلەکە هەبێت، <strong>ناوەڕۆکی کۆن دەسڕێتەوە</strong>.</li><li><code>&quot;a&quot;</code> زیادکردن لە کۆتایی، بێ سڕینەوەی کۆن.</li></ul><div class="tip">💡 <code>&quot;w&quot;</code> وریابە! ئەگەر فایلێکی گرنگ بەم مۆدە بکەیتەوە، هەموو ناوەڕۆکەکەی دەفەوتێت.</div><h3>هەڵە و try/except</h3><p>کاتێک هەڵەیەک ڕوودەدات، بەرنامەکە دەوەستێت (crash). بە <code>try</code> و <code>except</code> دەتوانیت هەڵەکە بگریت و بەرنامەکە بەردەوام بێت:</p><div class="code-box"><div class="code-head"><span>python</span></div><pre>try:
+    number = int(&quot;abc&quot;)
+    print(number)
+except ValueError:
+    print(&quot;That is not a number!&quot;)
+
+try:
+    with open(&quot;missing.txt&quot;) as f:
+        print(f.read())
+except FileNotFoundError:
+    print(&quot;File not found.&quot;)
+finally:
+    print(&quot;Done.&quot;)</pre></div><p>ئەنجام:</p><div class="code-box"><div class="code-head"><span>python</span></div><pre># That is not a number!
+# File not found.
+# Done.</pre></div><p>کۆدی ناو <code>try</code> هەوڵ دەدرێت. ئەگەر هەڵەی ئەو جۆرەی لە <code>except</code> نووسراوە ڕووبدات، کۆدی <code>except</code> جێبەجێ دەبێت. <code>finally</code> هەمیشە کار دەکات.</p><h3>هەڵە باوەکان</h3><ul><li><code>ValueError</code>: بەهایەکی نادروست، وەک <code>int(&quot;abc&quot;)</code>.</li><li><code>ZeroDivisionError</code>: دابەشکردن بە سفر.</li><li><code>FileNotFoundError</code>: فایل نەدۆزرایەوە.</li><li><code>KeyError</code> و <code>IndexError</code>: key یان index نییە.</li></ul><div class="tip">💡 هەوڵ بدە جۆری هەڵەکە دیاری بکەیت، و <code>except:</code> بەتەنها بەکار مەهێنە. چونکە هەموو هەڵەیەک دەشارێتەوە، تەنانەت ئەوانەی خۆت هەڵەت تێیاندا کردووە.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>بەرنامەیەک بنووسە کە ناوێک لە بەکارهێنەر وەردەگرێت و لە فایلی <code>names.txt</code> زیادی دەکات. پاشان هەموو ناوەکان دەخوێنێتەوە. هەروەها <code>try/except</code> بەکاربهێنە بۆ ئەو کاتەی فایلەکە نییە.</p></div>
+    <details class="quiz-box"><summary>🧪 کام مۆد (mode) داتای کۆنی فایل دەسڕێتەوە و لە سەرەتاوە دەنووسێت؟</summary><ul><li>&quot;w&quot; ✅</li><li>&quot;r&quot;</li><li>&quot;a&quot;</li><li>&quot;x&quot; بە هەڵە</li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-11"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 11</span><span class="meta">⏱ ٢٠ خولەک</span><span class="meta">⭐ ئاستی ناوەندی</span></div>
+    <h2>١١. Module، pip و کتێبخانە بەسوودەکان</h2>
+    <h3>module چییە؟</h3><p>module فایلێکی Python-ـە کە فەنکشن و گۆڕاوی ئامادەی تێدایە. Python بە هەزاران module-ی ئامادەی لەگەڵ خۆی هەیە، بە ناوی <strong>standard library</strong>. بۆ بەکارهێنانیان بە <code>import</code> بانگیان دەکەیت.</p><div class="code-box"><div class="code-head"><span>python</span></div><pre>import math
+import random
+from datetime import date
+
+print(math.sqrt(16))
+print(math.pi)
+print(math.floor(3.7))
+
+dice = random.randint(1, 6)
+print(1 &lt;= dice &lt;= 6)
+
+names = [&quot;Aso&quot;, &quot;Lana&quot;, &quot;Karwan&quot;]
+print(random.choice(names) in names)
+
+today = date.today()
+print(today.year &gt;= 2024)</pre></div><p>ئەنجامەکان: <code>4.0</code>، <code>3.141592653589793</code>، <code>3</code>، و سێ جار <code>True</code>. لەبەر ئەوەی <code>random</code> و <code>date</code> هەموو جارێک بەهای جیاواز دەدەن، لێرە تەنها دڵنیا دەبین کە ئەنجامەکە لەناو ڕادەی دروستدایە.</p><h3>شێوازەکانی import</h3><ul><li><code>import math</code> پاشان <code>math.sqrt(9)</code>، ناوی module-ەکە دەنووسیت.</li><li><code>from math import sqrt</code> پاشان بە شێوەی <code>sqrt(9)</code> ڕاستەوخۆ.</li><li><code>import random as rnd</code> ناوێکی کورت دەدەیتە module.</li></ul><h3>module-ی خۆت</h3><p>هەر فایلێکی <code>.py</code> دەتوانێت module بێت. ئەگەر <code>tools.py</code> دروست بکەیت و فەنکشنێکی <code>add</code> تێدا بێت، لە فایلێکی تر دەتوانیت بنووسیت <code>import tools</code> و <code>tools.add(1, 2)</code>.</p><h3>pip: دامەزراندنی کتێبخانەی دەرەکی</h3><p>pip بەڕێوەبەری پاکێجەکانی Python ـە. ئەو کتێبخانانەی خەڵکی تر دروستیان کردووە، لە <strong>PyPI</strong> دەدۆزرێنەوە و بەم شێوەیە دادەمەزرێن لە ترمینال:</p><div class="code-box"><div class="code-head"><span>python</span></div><pre># pip install requests
+# pip list
+# pip uninstall requests</pre></div><p>دوای دامەزراندن دەتوانیت بیهێنیت: <code>import requests</code>. چەند کتێبخانەی ناسراو:</p><ul><li><code>requests</code> بۆ ناردنی داواکاری وێب</li><li><code>pandas</code> و <code>numpy</code> بۆ داتا و ژمارە</li><li><code>matplotlib</code> بۆ کێشانی چارت</li><li><code>flask</code> و <code>django</code> بۆ دروستکردنی ماڵپەڕ</li><li><code>pygame</code> بۆ یاری</li></ul><div class="tip">💡 بۆ هەر پرۆژەیەک باشترە virtual environment بەکاربهێنیت: <code>python -m venv venv</code>. بەم شێوەیە کتێبخانەکانی پرۆژەکان تێکەڵ نابن.</div><div class="tip">💡 ناوی فایلەکەت وەک ناوی module-ێکی ئامادە دامەنێ. ئەگەر فایلەکەت <code>random.py</code> بێت، <code>import random</code> فایلەکەی خۆت دەهێنێت و هەڵە دروست دەبێت.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>بە <code>random.choice</code> ناوێک لە لیستێکی ٥ ناوی هەڵبژێرە. دواتر بە <code>datetime</code> ڕێکەوتی ئەمڕۆ چاپ بکە. پاشان بە <code>math</code> ڕووبەری بازنەیەک بدۆزەرەوە کە نیوەتیرەکەی ٥ ـە.</p></div>
+    <details class="quiz-box"><summary>🧪 کام فەرمان کتێبخانەیەکی دەرەکی دادەمەزرێنێت؟</summary><ul><li>pip install requests ✅</li><li>python install requests</li><li>import requests install</li><li>pip run requests</li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-12"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 12</span><span class="meta">⏱ ٢٥ خولەک</span><span class="meta">⭐ ئاستی ناوەندی</span></div>
+    <h2>١٢. Class و بنەماکانی OOP</h2>
+    <h3>بۆچی class؟</h3><p>تا ئێستا داتا و فەنکشنەکانمان جیا بوون. لە OOP (Object-Oriented Programming) داتا و ئەو کارانەی لەسەری دەکرێن لە یەک شوێندا کۆ دەکرێنەوە. <strong>Class</strong> وەک نەخشەی خانوویەکە، و <strong>object</strong> ئەو خانووەیە کە لەسەر نەخشەکە دروست دەکرێت. دەتوانیت لە یەک نەخشە چەندین خانوو دروست بکەیت.</p><h3>یەکەم class</h3><div class="code-box"><div class="code-head"><span>python</span></div><pre>class Dog:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def bark(self):
+        print(f&quot;{self.name} says Woof!&quot;)
+
+    def birthday(self):
+        self.age += 1
+
+rex = Dog(&quot;Rex&quot;, 3)
+luna = Dog(&quot;Luna&quot;, 5)
+
+rex.bark()
+rex.birthday()
+print(rex.age)
+print(luna.name)</pre></div><p>ئەنجام:</p><div class="code-box"><div class="code-head"><span>python</span></div><pre># Rex says Woof!
+# 4
+# Luna</pre></div><h3>ڕوونکردنەوە</h3><ul><li><code>class Dog:</code> نەخشەکە دروست دەکات. ناوی class باشترە بە پیتی گەورە دەست پێبکات.</li><li><code>__init__</code> میتۆدی تایبەتە و کاتێک object دروست دەکەیت خۆکارانە جێبەجێ دەبێت. پێی دەگوترێت <strong>constructor</strong>.</li><li><code>self</code> ئاماژەیە بۆ ئەو object-ەی ئێستا کاری لەسەر دەکرێت. هەموو میتۆدێک دەبێت <code>self</code> لە یەکەم پارامیتەردا هەبێت، بەڵام کاتی بانگکردن ناینووسیت.</li><li><code>self.name</code> تایبەتمەندی (attribute)ـە، واتە داتای ناو object.</li><li><code>bark</code> و <code>birthday</code> میتۆدن، واتە فەنکشنی ناو class.</li></ul><h3>object-ەکان سەربەخۆن</h3><p><code>rex</code> و <code>luna</code> هەردووکیان لە یەک class دروست بوون، بەڵام هەریەکەیان داتای تایبەت بەخۆی هەیە. گۆڕینی تەمەنی <code>rex</code> کاریگەری لەسەر <code>luna</code> نییە.</p><h3>میراتگری بە کورتی</h3><p>class دەتوانێت لە class-ێکی تر بمێنێتەوە (inheritance):</p><div class="code-box"><div class="code-head"><span>python</span></div><pre>class Puppy(Dog):
+    def play(self):
+        print(f&quot;{self.name} is playing!&quot;)
+
+p = Puppy(&quot;Mini&quot;, 1)
+p.bark()
+p.play()</pre></div><p><code>Puppy</code> هەموو شتەکانی <code>Dog</code> وەردەگرێت و میتۆدی خۆشی هەیە. ئەنجام: <code>Mini says Woof!</code> و <code>Mini is playing!</code>.</p><div class="tip">💡 لەبیر نەکەیت <code>self</code> بنووسیت لە یەکەم پارامیتەری هەموو میتۆدەکان. ئەگەر نەینووسیت <code>TypeError</code> دەبینیت.</div><div class="tip">💡 OOP هەمیشە پێویست نییە. بۆ بەرنامەی بچووک فەنکشن بەسە، بەڵام کاتێک پرۆژەکەت گەورە دەبێت class یارمەتیدەرە.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>class-ێک بەناوی <code>Student</code> دروست بکە کە <code>name</code> و <code>grades</code> (لیست) هەبێت. میتۆدێکی <code>add_grade</code> و میتۆدێکی <code>average</code> بۆی بنووسە. دوو قوتابی دروست بکە و ناوەندی نمرەکانیان چاپ بکە.</p></div>
+    <details class="quiz-box"><summary>🧪 لە class دا، <code>self</code> چی نیشان دەدات؟</summary><ul><li>ئەو object-ەی کە ئێستا بەکاردێت ✅</li><li>ناوی class-ەکە</li><li>ناوی فایلەکە</li><li>جۆری گۆڕاوەکە</li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-13"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 13</span><span class="meta">⏱ ٣٠ خولەک</span><span class="meta">⭐ ئاستی ناوەندی</span></div>
+    <h2>١٣. پرۆژەی کۆتایی: یاری ئەندازیاری ژمارە</h2>
+    <h3>بیرۆکەی پرۆژەکە</h3><p>ئێستا هەموو ئەو شتانەی فێربووین کۆدەکەینەوە لە یارییەکدا. کۆمپیوتەر ژمارەیەکی نهێنی لە ١ تا ٢٠ هەڵدەبژێرێت، و تۆ دەبێت لە ٥ هەوڵدا بیدۆزیتەوە. لە هەر هەوڵێکدا کۆمپیوتەر پێت دەڵێت ژمارەکەت زۆر بچووکە یان زۆر گەورە.</p><p>لەم پرۆژەیەدا ئەمانە بەکاردێن: <code>import</code>، فەنکشن، <code>while</code>، <code>if/elif/else</code>، <code>try/except</code> و f-string.</p><h3>کۆدی تەواو</h3><div class="code-box"><div class="code-head"><span>python</span></div><pre>import random
+
+MAX_TRIES = 5
+LOW = 1
+HIGH = 20
+
+
+def ask_number(prompt):
+    &quot;&quot;&quot;Keep asking until the user types a valid whole number.&quot;&quot;&quot;
+    while True:
+        text = input(prompt)
+        try:
+            return int(text)
+        except ValueError:
+            print(&quot;Please type a number, not text!&quot;)
+
+
+def play():
+    secret = random.randint(LOW, HIGH)
+    print(f&quot;I picked a number between {LOW} and {HIGH}.&quot;)
+    print(f&quot;You have {MAX_TRIES} tries.&quot;)
+
+    for attempt in range(1, MAX_TRIES + 1):
+        guess = ask_number(f&quot;Try {attempt}: &quot;)
+
+        if guess &lt; secret:
+            print(&quot;Too low!&quot;)
+        elif guess &gt; secret:
+            print(&quot;Too high!&quot;)
+        else:
+            print(f&quot;Correct! You won in {attempt} tries.&quot;)
+            return
+
+    print(f&quot;Game over. The number was {secret}.&quot;)
+
+
+play()</pre></div><h3>کۆدەکە چۆن کار دەکات؟</h3><ol><li><code>MAX_TRIES</code>، <code>LOW</code> و <code>HIGH</code> نرخی نەگۆڕن، بەم هۆیە بە پیتی گەورە نووسراون. دەتوانیت بەئاسانی لە سەرەوە بیانگۆڕیت.</li><li><code>ask_number</code> تا ژمارەیەکی دروست نەنووسرێت دەگەڕێتەوە. ئەگەر <code>int()</code> هەڵە بدات، <code>except</code> دەیگرێت و بەرنامەکە ناوەستێت.</li><li><code>play</code> یاریەکە بەڕێوە دەبات. <code>for</code> هەوڵەکان دەژمێرێت و <code>if/elif/else</code> ژمارەکە بەراورد دەکات.</li><li>ئەگەر بەکارهێنەر دروست بخوێنێتەوە، <code>return</code> فەنکشنەکە دەوەستێنێت و نامەی دۆڕاندن چاپ ناکرێت.</li><li>لە کۆتایی <code>play()</code> یاریەکە دەست پێدەکات.</li></ol><p>نموونەی یاریکردنێک ئەگەر ژمارەی نهێنی ١٤ بێت: ئەگەر بنووسیت <code>10</code> دەبینیت <code>Too low!</code>، ئەگەر <code>abc</code> بنووسیت داوات لێدەکات ژمارە بنووسیت و هەوڵەکەت ناسووتێت، ئەگەر <code>17</code> بنووسیت <code>Too high!</code>، و کاتێک <code>14</code> بنووسیت <code>Correct! You won in 3 tries.</code>.</p><div class="tip">💡 لە کۆدی خۆتدا چەند جار تاقی بکەرەوە. هەڵەکان لە فێربوونی بەرنامەنووسیدا شتێکی ئاساییە و باشترین مامۆستان.</div><div class="tip">💡 ئەگەر ئەم یارییە ئاسان بوو، پرۆژەیەکی گەورەتر هەڵبژێرە، وەک دفتەری ژمارەی تەلەفۆن بە dictionary و فایل. دەتوانیت هەموو ئەو شتانە بەکاربهێنیت کە لێرە فێربووی.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>یارییەکە بنووسە و جێبەجێی بکە. پاشان بەرەوپێشی ببە: ژمارەی هەوڵەکان بگۆڕە، ڕادەکە بکە بە ١ تا ٥٠، یان لە کۆتایی پرسیار بکە ئایا بەکارهێنەر دەیەوێت دووبارە یاری بکات.</p></div>
+    <details class="quiz-box"><summary>🧪 لەم یارییەدا <code>random.randint(1, 20)</code> بۆ چی بەکاردێت؟</summary><ul><li>هەڵبژاردنی ژمارەیەکی نهێنی لە ١ تا ٢٠ ✅</li><li>ڕیزکردنی ژمارەکان</li><li>وەرگرتنی ژمارە لە بەکارهێنەر</li><li>دروستکردنی فایل</li></ul></details>
+  </div></article>
+  <div class="cta-row"><a class="action-btn" href="../course.html?c=python">پێشکەوتنی خۆت پاشەکەوت بکە ←</a><a class="action-btn secondary" href="../index.html">گەڕانەوە بۆ ماڵەوە</a></div>
+</main>
+<footer>زانستی تەکنەلۆژیا · فێربوون بێ سنوورە ❤️</footer>
+</body>
+</html>

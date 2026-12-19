@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100407">
+<title>فێربوونی JavaScript بە کوردی | 13 وانە - زانستی تەکنەلۆژیا</title>
+<meta name="description" content="فێربوونی JavaScript بە کوردی: گۆڕاو، فەنکشن، Array، Object، DOM، ڕووداو، fetch و پڕۆژەی کۆتایی، بە نموونەی کۆد.">
+<meta name="keywords" content="JavaScript, فێربوونی JavaScript، DOM، پرۆگرامسازی وێب">
+<link rel="canonical" href="https://zanisti-tech.github.io/learn/javascript.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="فێربوونی JavaScript بە کوردی | 13 وانە - زانستی تەکنەلۆژیا">
+<meta property="og:description" content="فێربوونی JavaScript بە کوردی: گۆڕاو، فەنکشن، Array، Object، DOM، ڕووداو، fetch و پڕۆژەی کۆتایی، بە نموونەی کۆد.">
+<meta property="og:url" content="https://zanisti-tech.github.io/learn/javascript.html">
+<meta property="og:image" content="https://zanisti-tech.github.io/hero-tech.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../icon-192.png">
+<link rel="stylesheet" href="../course.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"فێربوونی JavaScript بە کوردی","description":"فێربوونی JavaScript بە کوردی: گۆڕاو، فەنکشن، Array، Object، DOM، ڕووداو، fetch و پڕۆژەی کۆتایی، بە نموونەی کۆد.","inLanguage":"ckb","url":"https://zanisti-tech.github.io/learn/javascript.html","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"زانستی تەکنەلۆژیا","sameAs":"https://zanisti-tech.github.io/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","courseWorkload":"PT5H"}}</script>
+<style>.panel{margin:0 0 18px}.toc{padding:20px 26px;line-height:2.2}.toc ol{list-style:none;padding:0;color:#d8c5ca}.toc a{color:#ff9bad}.toc a:hover{color:#fff}.cta-row{margin:22px 0;display:flex;gap:10px;flex-wrap:wrap}.cta-row a{display:inline-block}details.quiz-box summary{cursor:pointer;font-weight:700;color:#ffc2cd}details.quiz-box ul{padding-right:22px;margin-top:10px;color:#e8d4da}.hero{grid-template-columns:1fr}</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><div class="brand-icon">⌘</div><div><h2>زانستی تەکنەلۆژیا</h2><p>فێربوون · دروستکردن · داهێنان</p></div></a>
+  <button class="menu-btn" onclick="document.getElementById('nav').classList.toggle('show')" aria-label="مینیو">☰</button>
+  <nav class="nav" id="nav">
+    <a href="../index.html">ماڵەوە</a>
+    <a href="../programming.html">پرۆگرامسازی</a>
+    <a href="../computer.html">کۆمپیوتەر</a>
+    <a href="../learn/ai.html">زیرەکی دەستکرد</a>
+    <a href="../learn/network.html">تۆڕ</a>
+    <a href="../quizzes.html">تاقیکردنەوەکان</a>
+  </nav>
+</header>
+<main class="container">
+  <section class="hero">
+    <div class="hero-content">
+      <h1>فێربوونی <span>JavaScript</span> بە کوردی ⚡</h1>
+      <p>فێربوونی JavaScript بە کوردی: گۆڕاو، فەنکشن، Array، Object، DOM، ڕووداو، fetch و پڕۆژەی کۆتایی، بە نموونەی کۆد.</p>
+      <div class="hero-stats"><div class="hero-stat"><b>13</b>وانە</div><div class="hero-stat"><b>13</b>پرسیار</div><div class="hero-stat"><b>بەخۆڕایی</b>بۆ هەمووان</div></div>
+      <div class="cta-row"><a class="action-btn" href="../course.html?c=javascript">🚀 دەستپێکردن بە شێوەی کارلێککار (پێشکەوتن و پرسیار)</a></div>
+    </div>
+  </section>
+  <nav class="panel toc" aria-label="ناوەڕۆک"><h2 style="font-size:20px;margin-bottom:6px">ناوەڕۆکی کۆرس</h2>
+    <ol>
+      <li><a href="#lesson-1">١. JavaScript چییە؟</a></li>
+      <li><a href="#lesson-2">٢. گۆڕاو و جۆرەکانی داتا</a></li>
+      <li><a href="#lesson-3">٣. ئۆپەراتۆر و مەرجەکان</a></li>
+      <li><a href="#lesson-4">٤. گەڕانەوە (Loops)</a></li>
+      <li><a href="#lesson-5">٥. فەنکشن و Arrow Function</a></li>
+      <li><a href="#lesson-6">٦. Array</a></li>
+      <li><a href="#lesson-7">٧. Object</a></li>
+      <li><a href="#lesson-8">٨. DOM و هەڵبژاردنی توخمەکان</a></li>
+      <li><a href="#lesson-9">٩. ڕووداو (Events)</a></li>
+      <li><a href="#lesson-10">١٠. فۆرم و وەرگرتنی داتا</a></li>
+      <li><a href="#lesson-11">١١. localStorage و JSON</a></li>
+      <li><a href="#lesson-12">١٢. fetch و کۆدی ناهاوکات</a></li>
+      <li><a href="#lesson-13">١٣. پڕۆژەی کۆتایی: ئەپی لیستی ئەرک (To-Do)</a></li>
+    </ol>
+  </nav>
+
+  <article class="panel" id="lesson-1"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 1</span><span class="meta">⏱ ٢٠ خولەک</span><span class="meta">⭐ ئاستی سەرەتایی</span></div>
+    <h2>١. JavaScript چییە؟</h2>
+    <h3>JavaScript چییە؟</h3><p>JavaScript زمانێکی پڕۆگرامسازییە و بە دریژایی ماڵپەڕەکان دەژیت. ئەگەر HTML ئێسکوپرووسکی ماڵپەڕەکە بێت و CSS جوانییەکەی، ئەوا JavaScript (کورتکراوەکەی JS) ئەو بەشەیە کە ماڵپەڕەکە <strong>چالاک</strong> دەکات. کاتێک دوگمەیەک دەکەیتەوە و شتێک دەگۆڕێت، کاتێک فۆرمێک پشکنین دەکرێت پێش ناردن، یان کاتێک لیستێک بێ نوێکردنەوەی پەڕە زیاد دەبێت، ئەمانە هەموو کاری JavaScript ـن.</p><p>JavaScript تەنها بۆ ماڵپەڕ نییە. بە یارمەتی Node.js دەتوانیت لە سێرڤەریش بەکاری بهێنیت، بۆ دروستکردنی ئەپی مۆبایل و یاریش. بۆیە یەکێکە لە باشترین زمانەکان بۆ دەستپێکردن.</p><h3>لە کوێ جێبەجێی بکەین؟</h3><p>ئاسانترین شێوە <strong>Console</strong>ـی وێبگەڕەکەتە. لە Chrome یان Edge دا F12 بکە، پاشان تابی Console هەڵبژێرە. هەر شتێک لێرە بنووسیت دەستبەجێ جێبەجێ دەبێت.</p><div class="code-box"><div class="code-head"><span>javascript</span></div><pre>console.log(&quot;Hello, world!&quot;);
+console.log(2 + 3);</pre></div><p>فەرمانی <code>console.log()</code> شتێک لە Console دا چاپ دەکات. ئەمە باشترین هاوڕێتە بۆ تاقیکردنەوە و دۆزینەوەی هەڵە.</p><h3>بەکارهێنانی لە ناو پەڕەی HTML</h3><p>بۆ ئەوەی کۆدەکەت لە فایلێکدا بمێنێتەوە، دەتوانیت لە ناو HTML دا بە تاگی <code>&lt;script&gt;</code> بینووسیت.</p><div class="code-box"><div class="code-head"><span>html</span></div><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+  &lt;h1 id=&quot;title&quot;&gt;Hello&lt;/h1&gt;
+
+  &lt;script&gt;
+    console.log(&quot;The page is ready&quot;);
+    document.getElementById(&quot;title&quot;).textContent = &quot;Hello from JavaScript!&quot;;
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></div><p>لێرەدا JavaScript ناوەڕۆکی <code>h1</code> دەگۆڕێت. تاگی <code>&lt;script&gt;</code> باشترە لە کۆتایی <code>&lt;body&gt;</code> دابنرێت، تاکو یەکەم جار تەواوی HTML بخوێنرێتەوە. دەتوانیت کۆدەکەش لە فایلێکی جیاوازدا بنووسیت و بەم شێوەیە پەیوەستی بکەیت: <code>&lt;script src=&quot;app.js&quot;&gt;&lt;/script&gt;</code>.</p><div class="tip">💡 JavaScript و Java دوو زمانی تەواو جیاوازن! ناوەکانیان لەیەک دەچن، بەڵام پەیوەندییان بەیەکەوە نییە.</div><div class="tip">💡 هەر کاتێک هەڵەیەکت هەبوو، Console بکەرەوە. وێبگەڕ هەمیشە هەڵەکە و ژمارەی دێڕەکەی لەوێ پیشان دەدات.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>لە کۆمپیوتەرەکەتدا Chrome بکەرەوە، F12 بکە و بچۆ بۆ تابی Console. بنووسە <code>console.log(&quot;My name is ...&quot;)</code> و ناوی خۆتی تێدا بنووسە، پاشان Enter بکە. دوای ئەوە فایلێکی <code>index.html</code> دروست بکە، <code>&lt;script&gt;</code> ی تێدا دابنێ و پەیامێکی تر لە Console بنووسە.</p></div>
+    <details class="quiz-box"><summary>🧪 JavaScript بۆ چی بەکاردێت لە ماڵپەڕەکاندا؟</summary><ul><li>بۆ ئەوەی ماڵپەڕ چالاک بێت و وەڵامی بەکارهێنەر بداتەوە ✅</li><li>تەنها بۆ ڕەنگکردنی ماڵپەڕ</li><li>تەنها بۆ دروستکردنی ناوەڕۆکی HTML</li><li>بۆ دابەزاندنی ئینتەرنێت</li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-2"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 2</span><span class="meta">⏱ ٢٥ خولەک</span><span class="meta">⭐ ئاستی سەرەتایی</span></div>
+    <h2>٢. گۆڕاو و جۆرەکانی داتا</h2>
+    <h3>گۆڕاو چییە؟</h3><p>گۆڕاو (variable) وەک سندوقێکی ناونراوە کە بەهایەکی تێدا دەپارێزیت. دوو شێوازی سەرەکی بۆ دروستکردنی هەیە.</p><ul><li><code>let</code> بۆ ئەو بەهایانە کە دەتوانرێت دواتر بگۆڕدرێن.</li><li><code>const</code> بۆ ئەو بەهایانە کە دوای دانان ناگۆڕدرێن.</li></ul><div class="code-box"><div class="code-head"><span>javascript</span></div><pre>const name = &quot;Aza&quot;;
+let score = 0;
+
+score = score + 10;
+console.log(name, score); // Aza 10
+
+// name = &quot;Bryar&quot;; // هەڵە! const ناگۆڕدرێت</pre></div><p>ڕێنمایی باش ئەوەیە هەمیشە بە <code>const</code> دەست پێ بکەیت و تەنها کاتێک <code>let</code> بەکاربهێنیت کە بزانیت بەهاکە دەگۆڕێت. ناوی گۆڕاو دەبێت بە پیت یان <code>_</code> دەست پێ بکات، نابێت بۆشایی تێدا بێت، و پیتی گەورە و بچووک جیاوازن (<code>age</code> و <code>Age</code> دوو گۆڕاوی جیاوازن). بە شێوازی camelCase دەنووسرێت، وەک <code>userName</code>.</p><h3>جۆرەکانی داتا</h3><p>بەهاکان جۆریان هەیە. گرنگترینەکان:</p><ul><li><code>string</code>: دەق، لە ناو کۆتەیشن، وەک <code>&quot;Hello&quot;</code>.</li><li><code>number</code>: ژمارە، وەک <code>42</code> یان <code>3.14</code>.</li><li><code>boolean</code>: تەنها <code>true</code> یان <code>false</code>.</li><li><code>undefined</code>: گۆڕاو دروستکراوە بەڵام بەهای نەدراوەتێ.</li><li><code>null</code>: بەتاڵی بە مەبەست.</li></ul><p>بۆ زانینی جۆری بەها <code>typeof</code> بەکاربهێنە.</p><div class="code-box"><div class="code-head"><span>javascript</span></div><pre>console.log(typeof &quot;Hello&quot;); // string
+console.log(typeof 42);      // number
+console.log(typeof true);    // boolean
+
+let city;
+console.log(city);           // undefined</pre></div><h3>Template literal</h3><p>بۆ تێکەڵکردنی دەق و گۆڕاو، بە جیاتی <code>+</code> باشترە backtick (`<code> </code> `<code>) و </code>${}` بەکاربهێنیت.</p><div class="code-box"><div class="code-head"><span>javascript</span></div><pre>const user = &quot;Aza&quot;;
+const age = 16;
+console.log(`My name is ${user} and I am ${age} years old.`);</pre></div><div class="tip">💡 هەڵەیەکی باو: <code>&quot;5&quot; + 3</code> دەبێتە <code>&quot;53&quot;</code> (دەق)، نەک <code>8</code>. کاتێک دەق و ژمارە تێکەڵ دەکەیت وریا بە.</div><div class="tip">💡 ئەگەر دڵنیا نەبوویت گۆڕاوەکەت چ جۆرێکە، <code>console.log(typeof variable)</code> بنووسە.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>لە Console دا گۆڕاوێک بە <code>const</code> دروست بکە بۆ ناوەکەت و گۆڕاوێکی <code>let</code> بۆ تەمەنت. دوای ئەوە بە template literal ڕستەیەک چاپ بکە، وەک <code>My name is ... and I am ... years old</code>. پاشان <code>typeof</code> بۆ هەر یەکێکیان تاقی بکەرەوە.</p></div>
+    <details class="quiz-box"><summary>🧪 کامیان بۆ ئەو بەهایانە باشترە کە دوای دیاریکردن ناگۆڕدرێن؟</summary><ul><li>const ✅</li><li>let</li><li>var</li><li>typeof</li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-3"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 3</span><span class="meta">⏱ ٢٥ خولەک</span><span class="meta">⭐ ئاستی سەرەتایی</span></div>
+    <h2>٣. ئۆپەراتۆر و مەرجەکان</h2>
+    <h3>ئۆپەراتۆرەکان</h3><p>ئۆپەراتۆر هێمایەکە کە کارێک لەسەر بەهاکان ئەنجام دەدات.</p><ul><li>ژمارەیی: <code>+</code> <code>-</code> <code>*</code> <code>/</code> <code>%</code> (ماوەی دابەشکردن) <code>**</code> (توان).</li><li>بەراوردکردن: <code>&gt;</code> <code>&lt;</code> <code>&gt;=</code> <code>&lt;=</code> <code>===</code> <code>!==</code>.</li><li>لۆژیکی: <code>&amp;&amp;</code> (و)، <code>||</code> (یان)، <code>!</code> (نەخێر).</li></ul><div class="code-box"><div class="code-head"><span>javascript</span></div><pre>console.log(10 % 3);   // 1
+console.log(2 ** 3);   // 8
+console.log(5 === 5);  // true
+console.log(5 === &quot;5&quot;); // false
+console.log(5 == &quot;5&quot;);  // true  (باش نییە)
+console.log(true &amp;&amp; false); // false
+console.log(true || false); // true</pre></div><p>هەمیشە <code>===</code> و <code>!==</code> بەکاربهێنە، چونکە جۆری بەهاش بەراورد دەکەن و کەمتر هەڵەت بۆ دروست دەکەن.</p><h3>مەرجەکان</h3><p>بە <code>if</code> دەتوانیت کۆدەکەت بڕیار بدات چ ڕێگەیەک بگرێتەبەر.</p><div class="code-box"><div class="code-head"><span>javascript</span></div><pre>const age = 17;
+
+if (age &gt;= 18) {
+  console.log(&quot;You are an adult&quot;);
+} else if (age &gt;= 13) {
+  console.log(&quot;You are a teenager&quot;);
+} else {
+  console.log(&quot;You are a child&quot;);
+}</pre></div><p>کۆدەکە لە سەرەوە بۆ خوارەوە دەخوێنرێتەوە و یەکەم مەرجی ڕاست جێبەجێ دەبێت، پاشان باقی تێپەڕ دەکرێن. لێرەدا ٱەنجام <code>You are a teenager</code> دەبێت.</p><h3>ternary و switch</h3><p>بۆ مەرجی کورت <code>ternary</code> هەیە: <code>مەرج ? ئەگەرڕاست : ئەگەرهەڵە</code>. بۆ چەندین بەهای دیاریکراویش <code>switch</code> باشە.</p><div class="code-box"><div class="code-head"><span>javascript</span></div><pre>const isLoggedIn = true;
+console.log(isLoggedIn ? &quot;Welcome back&quot; : &quot;Please log in&quot;);
+
+const day = 6;
+switch (day) {
+  case 5:
+    console.log(&quot;Friday&quot;);
+    break;
+  case 6:
+    console.log(&quot;Saturday&quot;);
+    break;
+  default:
+    console.log(&quot;Another day&quot;);
+}</pre></div><div class="tip">💡 لە <code>switch</code> دا <code>break</code> لەبیر مەکە. بەبێ ئەو، کۆدەکە دەچێتە سەر <code>case</code> ـی دوای خۆی.</div><div class="tip">💡 بەهاکانی <code>0</code>، <code>&quot;&quot;</code>، <code>null</code>، <code>undefined</code> و <code>NaN</code> لە مەرجدا وەک <code>false</code> دەبینرێن (falsy).</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>گۆڕاوێک بە ناوی <code>temperature</code> دروست بکە. بە <code>if / else if / else</code> وا بکە کە ئەگەر لە ٣٠ زیاتر بوو بنووسێت &quot;Hot&quot;، ئەگەر لە ١٥ زیاتر بوو &quot;Nice&quot;، ئەگەرنا &quot;Cold&quot;. پاشان بەهاکە بگۆڕە و ئەنجامەکە ببینە.</p></div>
+    <details class="quiz-box"><summary>🧪 جیاوازی <code>===</code> و <code>==</code> چییە؟</summary><ul><li><code>===</code> جۆری بەهاش بەراورد دەکات، بەڵام <code>==</code> ڕەنگە جۆر بگۆڕێت ✅</li><li>هیچ جیاوازییەکیان نییە</li><li><code>===</code> تەنها بۆ دەقەکانە</li><li><code>==</code> لە <code>===</code> ئاسایشتر و باشترە</li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-4"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 4</span><span class="meta">⏱ ٢٥ خولەک</span><span class="meta">⭐ ئاستی سەرەتایی</span></div>
+    <h2>٤. گەڕانەوە (Loops)</h2>
+    <h3>بۆچی loop؟</h3><p>ئەگەر بتەوێت ١٠٠ جار شتێک چاپ بکەیت، نابێت ١٠٠ دێڕ بنووسیت. Loop کۆدێک چەندین جار دووبارە دەکاتەوە.</p><h3>for</h3><p><code>for</code> سێ بەشی هەیە: دەستپێک، مەرجی بەردەوامبوون، و هەنگاو.</p><div class="code-box"><div class="code-head"><span>javascript</span></div><pre>for (let i = 1; i &lt;= 5; i++) {
+  console.log(&quot;Number:&quot;, i);
+}</pre></div><p>یەکەم جار <code>i</code> دەبێتە <code>1</code>. تا <code>i &lt;= 5</code> ڕاست بێت، ناوەوەی کەوانەکان جێبەجێ دەبێت، و دوای هەر جارێک <code>i++</code> بەهاکە یەک زیاد دەکات.</p><h3>while</h3><p><code>while</code> تا ئەو کاتەی مەرجەکە ڕاستە بەردەوام دەبێت. دەبێت دڵنیا بیت کە مەرجەکە لە ئەنجامدا هەڵە دەبێت، ئەگەرنا loop ـەکە بێکۆتایی دەبێت!</p><div class="code-box"><div class="code-head"><span>javascript</span></div><pre>let count = 3;
+while (count &gt; 0) {
+  console.log(&quot;Countdown:&quot;, count);
+  count--;
+}
+console.log(&quot;Go!&quot;);</pre></div><h3>for...of</h3><p>بۆ گەڕان بەسەر ناوەڕۆکی array دا، <code>for...of</code> ئاسانترین ڕێگەیە.</p><div class="code-box"><div class="code-head"><span>javascript</span></div><pre>const fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;];
+for (const fruit of fruits) {
+  console.log(fruit);
+}</pre></div><h3>break و continue</h3><ul><li><code>break</code> loop ـەکە یەکسەر دەوەستێنێت.</li><li><code>continue</code> ئەو هەنگاوەی ئێستا تێدەپەڕێنێت و دەچێتە سەر هەنگاوی دواتر.</li></ul><div class="code-box"><div class="code-head"><span>javascript</span></div><pre>for (let i = 1; i &lt;= 10; i++) {
+  if (i === 3) continue; // 3 تێپەڕ دەکرێت
+  if (i === 6) break;    // لێرە دەوەستێت
+  console.log(i);        // 1 2 4 5
+}</pre></div><p>وەک نموونەیەکی بەکارهێنانی ڕاستەقینە، کۆکردنەوەی ژمارەکان:</p><div class="code-box"><div class="code-head"><span>javascript</span></div><pre>let total = 0;
+for (let i = 1; i &lt;= 100; i++) {
+  total += i;
+}
+console.log(total); // 5050</pre></div><div class="tip">💡 ئەگەر loop ـەکەت بێکۆتایی بوو و وێبگەڕەکە هەڵواسرا، تابەکە دابخە و کۆدەکەت بپشکنە: ئایا گۆڕاوی مەرجەکە دەگۆڕێت؟</div><div class="tip">💡 بۆ loop ی ئاسایی <code>let i</code> بەکاربهێنە نەک <code>const</code>، چونکە <code>i</code> هەر جارێک دەگۆڕێت.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>بە <code>for</code> ژمارەکانی ١ بۆ ١٠ چاپ بکە. پاشان بە loop کۆی ژمارەکانی ١ بۆ ١٠٠ بدۆزەرەوە (دەبێت ٥٠٥٠ بێت). لە کۆتاییدا بە <code>for...of</code> ناوی سێ هاوڕێت لە array یەک چاپ بکە.</p></div>
+    <details class="quiz-box"><summary>🧪 <code>break</code> لە loop دا چی دەکات؟</summary><ul><li>loop یەکسەر دەوەستێنێت ✅</li><li>هەنگاوی ئێستا تێدەپەڕێنێت</li><li>loop لە سەرەتاوە دەست پێدەکاتەوە</li><li>هەڵە دەدات</li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-5"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 5</span><span class="meta">⏱ ٢٥ خولەک</span><span class="meta">⭐ ئاستی سەرەتایی</span></div>
+    <h2>٥. فەنکشن و Arrow Function</h2>
+    <h3>فەنکشن چییە؟</h3><p>فەنکشن (function) پارچە کۆدێکە کە ناوێکی هەیە و دەتوانیت هەر کاتێک ویستت بانگی بکەیت. بەمەش یەک کۆد چەندین جار بەکاردێت و پڕۆگرامەکەت ڕێکخراوتر دەبێت.</p><div class="code-box"><div class="code-head"><span>javascript</span></div><pre>function add(a, b) {
+  return a + b;
+}
+
+const result = add(2, 3);
+console.log(result); // 5</pre></div><p><code>a</code> و <code>b</code> پێیان دەگوترێت <strong>پارامیتەر</strong> (parameter)، و ئەو بەهایانەی لە کاتی بانگکردندا دەیاننێریت (<code>2</code> و <code>3</code>) پێیان دەگوترێت <strong>ئارگومێنت</strong>. <code>return</code> بەهایەک دەگەڕێنێتەوە و فەنکشنەکە کۆتایی پێدێت. ئەگەر <code>return</code> نەبێت، فەنکشنەکە <code>undefined</code> دەگەڕێنێتەوە.</p><h3>بەهای بنەڕەتی</h3><p>دەتوانیت بۆ پارامیتەرەکان بەهای بنەڕەتی دابنێیت، بۆ ئەو کاتانەی ئارگومێنت نانێردرێت.</p><div class="code-box"><div class="code-head"><span>javascript</span></div><pre>function greet(name = &quot;friend&quot;) {
+  return `Hello, ${name}!`;
+}
+
+console.log(greet(&quot;Aza&quot;)); // Hello, Aza!
+console.log(greet());      // Hello, friend!</pre></div><h3>Arrow function</h3><p>شێوازێکی کورتتر بۆ نووسینی فەنکشن هەیە کە بە <code>=&gt;</code> دەناسرێتەوە.</p><div class="code-box"><div class="code-head"><span>javascript</span></div><pre>const multiply = (a, b) =&gt; a * b;
+const double = n =&gt; n * 2;
+const sayHi = () =&gt; console.log(&quot;Hi!&quot;);
+
+console.log(multiply(4, 5)); // 20
+console.log(double(7));      // 14
+sayHi();                     // Hi!</pre></div><p>کاتێک تەنها یەک دێڕ هەیە، <code>return</code> و کەوانە گەورەکان پێویست نین و ئەنجامەکە خۆکارانە دەگەڕێتەوە. ئەگەر چەند دێڕێکت هەبوو، کەوانەی <code>{}</code> و <code>return</code> بەکاربهێنە:</p><div class="code-box"><div class="code-head"><span>javascript</span></div><pre>const grade = score =&gt; {
+  if (score &gt;= 50) {
+    return &quot;Pass&quot;;
+  }
+  return &quot;Fail&quot;;
+};
+console.log(grade(70)); // Pass</pre></div><h3>Scope</h3><p>ئەو گۆڕاوانەی لە ناو فەنکشندا دروستدەکرێن تەنها لە هەمان فەنکشندا دەبینرێن. ئەمە پێی دەگوترێت <strong>scope</strong>.</p><div class="tip">💡 هەر فەنکشنێک با یەک کاری هەبێت. فەنکشنی بچووک و بە ناوی ڕوون (<code>calculateTotal</code>، <code>isEven</code>) خوێندنەوەی کۆدەکە ئاسان دەکات.</div><div class="tip">💡 فەنکشنەکە بانگ بکە! تەنها نووسینی <code>greet</code> بەبێ <code>()</code> فەنکشنەکە جێبەجێ ناکات.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>فەنکشنێک بنووسە بە ناوی <code>square</code> کە ژمارەیەک وەربگرێت و دووجای بگەڕێنێتەوە. پاشان بە arrow function فەنکشنێکی <code>greet(name)</code> بنووسە کە <code>Hello, name!</code> بگەڕێنێتەوە، و ئەنجامی هەردووکیان چاپ بکە.</p></div>
+    <details class="quiz-box"><summary>🧪 <code>return</code> لە فەنکشن دا چی دەکات؟</summary><ul><li>بەهایەک دەگەڕێنێتەوە و فەنکشنەکە کۆتایی پێدەهێنێت ✅</li><li>بەهایەک لە Console چاپ دەکات</li><li>فەنکشنەکە دەسڕێتەوە</li><li>گۆڕاوێکی نوێ دروست دەکات</li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-6"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 6</span><span class="meta">⏱ ٢٥ خولەک</span><span class="meta">⭐ ئاستی سەرەتایی</span></div>
+    <h2>٦. Array</h2>
+    <h3>Array چییە؟</h3><p>Array لیستێکی ڕیزکراوە لە بەهاکان، لە ناو <code>[]</code>. هەر بەهایەک <strong>index</strong>ـێکی هەیە کە لە <code>0</code> دەست پێدەکات، نەک <code>1</code>.</p><div class="code-box"><div class="code-head"><span>javascript</span></div><pre>const colors = [&quot;red&quot;, &quot;green&quot;, &quot;blue&quot;];
+
+console.log(colors[0]);     // red
+console.log(colors[2]);     // blue
+console.log(colors.length); // 3
+
+colors[1] = &quot;yellow&quot;;
+console.log(colors);        // [&quot;red&quot;, &quot;yellow&quot;, &quot;blue&quot;]</pre></div><p>دەتوانین بەهای <code>const</code> array ـێک بگۆڕین (ناوەڕۆکەکەی)، بەڵام ناتوانین array ی تر بە هەمان ناو دابنێین.</p><h3>زیادکردن و لابردن</h3><ul><li><code>push(x)</code> لە کۆتاییەوە زیاد دەکات.</li><li><code>pop()</code> کۆتا بەها لادەبات.</li><li><code>unshift(x)</code> لە سەرەتاوە زیاد دەکات.</li><li><code>shift()</code> یەکەم بەها لادەبات.</li><li><code>includes(x)</code> دەزانێت ئایا بەهاکە هەیە.</li></ul><div class="code-box"><div class="code-head"><span>javascript</span></div><pre>const nums = [1, 2, 3];
+nums.push(4);
+nums.shift();
+console.log(nums);            // [2, 3, 4]
+console.log(nums.includes(3)); // true</pre></div><h3>forEach، map و filter</h3><p>ئەمانە سێ ئامرازی زۆر بەسوودن، و هەر سێکیان فەنکشنێک وەردەگرن.</p><ul><li><code>forEach</code> بۆ هەر بەهایەک کارێک دەکات.</li><li><code>map</code> array ێکی نوێ دروست دەکات کە هەر بەهایەکی گۆڕدراوە.</li><li><code>filter</code> array ێکی نوێ دروست دەکات کە تەنها بەهای دیاریکراوی تێدایە.</li></ul><div class="code-box"><div class="code-head"><span>javascript</span></div><pre>const prices = [10, 25, 40, 5];
+
+prices.forEach(p =&gt; console.log(&quot;Price:&quot;, p));
+
+const withTax = prices.map(p =&gt; p * 1.1);
+console.log(withTax);
+
+const expensive = prices.filter(p =&gt; p &gt; 20);
+console.log(expensive); // [25, 40]</pre></div><p>لێرەدا <code>map</code> و <code>filter</code> array ی بەرایی (<code>prices</code>) ناگۆڕن و یەکێکی نوێ دەگەڕێننەوە. ئەمە شتێکی زۆر گرنگە بۆ بیرکردنەوە لە کۆدەکەت.</p><div class="tip">💡 index ی کۆتا بەها هەمیشە <code>array.length - 1</code> ـە، چونکە لە <code>0</code> دەست پێدەکەین.</div><div class="tip">💡 هەوڵ بدە <code>for</code> ی کۆن بە <code>map</code> و <code>filter</code> بگۆڕیت. کۆدەکەت کورتتر و خوێندنەوەی ئاسانتر دەبێت.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>array ێک لە ژمارەکانی <code>[3, 8, 12, 5, 20]</code> دروست بکە. بە <code>map</code> هەموویان دووجا بکە، بە <code>filter</code> ئەوانە بدۆزەرەوە کە لە ١٠ گەورەترن، و بە <code>push</code> ژمارەیەکی نوێ زیاد بکە. دواتر <code>length</code> ی array ـەکە چاپ بکە.</p></div>
+    <details class="quiz-box"><summary>🧪 <code>filter</code> چی دەگەڕێنێتەوە؟</summary><ul><li>array ێکی نوێ کە تەنها ئەو بەهایانەی تێدایە کە مەرجەکەیان تێدا ڕاستە ✅</li><li>ئەو یەکەم بەهایەی مەرجەکەی هەیە</li><li>ژمارەی بەهاکان</li><li>array ـی بەرایی دەگۆڕێت و هیچ ناگەڕێنێتەوە</li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-7"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 7</span><span class="meta">⏱ ٢٥ خولەک</span><span class="meta">⭐ ئاستی ناوەندی</span></div>
+    <h2>٧. Object</h2>
+    <h3>Object چییە؟</h3><p>Array بۆ لیستە، بەڵام کاتێک بتەوێت زانیاری یەک شت (وەک بەکارهێنەرێک) کۆبکەیتەوە، <strong>object</strong> باشترە. Object کۆمەڵێک <strong>key: value</strong>ـە لە ناو <code>{}</code>.</p><div class="code-box"><div class="code-head"><span>javascript</span></div><pre>const user = {
+  name: &quot;Aza&quot;,
+  age: 16,
+  isStudent: true
+};
+
+console.log(user.name);      // Aza
+console.log(user[&quot;age&quot;]);    // 16
+
+user.age = 17;               // گۆڕین
+user.city = &quot;Hawler&quot;;        // زیادکردن
+delete user.isStudent;       // سڕینەوە
+console.log(user);</pre></div><p>بۆ خوێندنەوە دوو شێواز هەیە: خاڵ (<code>user.name</code>) و کەوانەی چوارگۆشە (<code>user[&quot;name&quot;]</code>). شێوازی دووەم کاتێک بەکاردێت کە ناوی key لە ناو گۆڕاوێکدایە.</p><h3>میتۆد</h3><p>کاتێک بەهای key ـێک فەنکشنێک بێت، پێی دەگوترێت <strong>method</strong>.</p><div class="code-box"><div class="code-head"><span>javascript</span></div><pre>const student = {
+  name: &quot;Dilan&quot;,
+  score: 85,
+  introduce() {
+    return `I am ${this.name} and my score is ${this.score}`;
+  }
+};
+
+console.log(student.introduce());</pre></div><p>وشەی <code>this</code> ئاماژەیە بۆ ئەو object ـەی کە method ـەکەی تێدایە. ئاگاداربە: لە arrow function دا <code>this</code> بەم شێوەیە کار ناکات، بۆیە بۆ method ی object ئاسایی <code>introduce() {}</code> بەکاربهێنە.</p><h3>Object لە ناو array</h3><p>لە ڕاستیدا زۆربەی داتای ڕاستەقینە لیستێکە لە object.</p><div class="code-box"><div class="code-head"><span>javascript</span></div><pre>const students = [
+  { name: &quot;Aza&quot;, score: 90 },
+  { name: &quot;Bryar&quot;, score: 45 },
+  { name: &quot;Cheman&quot;, score: 70 }
+];
+
+const passed = students.filter(s =&gt; s.score &gt;= 50);
+console.log(passed.map(s =&gt; s.name)); // [&quot;Aza&quot;, &quot;Cheman&quot;]</pre></div><h3>Destructuring و کەلوپەلی تر</h3><p>دەتوانیت چەندین بەها لە یەک جاردا دەربهێنیت.</p><div class="code-box"><div class="code-head"><span>javascript</span></div><pre>const { name, age } = { name: &quot;Aza&quot;, age: 16 };
+console.log(name, age);
+
+console.log(Object.keys({ a: 1, b: 2 }));   // [&quot;a&quot;, &quot;b&quot;]
+console.log(Object.values({ a: 1, b: 2 })); // [1, 2]</pre></div><div class="tip">💡 لە object دا key ەکان لە ڕاستیدا دەقن، بەڵام کاتێک ناوەکە ئاسایی بێت پێویست ناکات کۆتەیشنی بۆ دابنێیت.</div><div class="tip">💡 ئەگەر key ـێک لە object دا نەبێت، <code>undefined</code> دەگەڕێتەوە و هەڵە نادات. هەمیشە بپشکنە.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>object ێک بۆ خۆت دروست بکە بە ناو، تەمەن و شار، و فەنکشنێکی <code>introduce</code> ی تێدا زیاد بکە کە ڕستەیەکی خۆناساندن چاپ بکات. دوای ئەوە array ێک لە سێ object ـی قوتابی دروست بکە و ئەو قوتابیانە بدۆزەرەوە کە نمرەیان لە ٥٠ زیاترە.</p></div>
+    <details class="quiz-box"><summary>🧪 چۆن بەهای <code>name</code> لە object ـی <code>user</code> دەخوێنیتەوە؟</summary><ul><li><code>user.name</code> ✅</li><li><code>user[name]</code> بەبێ کۆتەیشن</li><li><code>user-&gt;name</code></li><li><code>name.user</code></li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-8"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 8</span><span class="meta">⏱ ٣٠ خولەک</span><span class="meta">⭐ ئاستی ناوەندی</span></div>
+    <h2>٨. DOM و هەڵبژاردنی توخمەکان</h2>
+    <h3>DOM چییە؟</h3><p>کاتێک وێبگەڕ پەڕەی HTML دەکاتەوە، ئەوە دەکات بە <strong>دار</strong>ێکی ئۆبجێکت پێی دەگوترێت <strong>DOM</strong> (Document Object Model). هەر تاگێک (<code>h1</code>، <code>p</code>، <code>div</code>) دەبێتە گرێیەک. JavaScript دەتوانێت ئەم دارە بخوێنێتەوە و بیگۆڕێت، و وێبگەڕ دەستبەجێ پەڕەکە نوێ دەکاتەوە.</p><h3>هەڵبژاردنی توخم</h3><p>باشترین ڕێگا <code>querySelector</code> ـە، کە هەمان selector ی CSS بەکاردەهێنێت.</p><ul><li><code>document.querySelector(&quot;...&quot;)</code> یەکەم توخمی گونجاو دەگەڕێنێتەوە.</li><li><code>document.querySelectorAll(&quot;...&quot;)</code> هەموو توخمە گونجاوەکان دەگەڕێنێتەوە.</li><li><code>document.getElementById(&quot;id&quot;)</code> توخم بەپێی id دەدۆزێتەوە.</li></ul><h3>گۆڕینی توخمەکان</h3><div class="code-box"><div class="code-head"><span>html</span></div><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+  &lt;h1 id=&quot;title&quot;&gt;Old title&lt;/h1&gt;
+  &lt;p class=&quot;note&quot;&gt;First note&lt;/p&gt;
+  &lt;p class=&quot;note&quot;&gt;Second note&lt;/p&gt;
+  &lt;ul id=&quot;list&quot;&gt;&lt;/ul&gt;
+
+  &lt;script&gt;
+    const title = document.querySelector(&quot;#title&quot;);
+    title.textContent = &quot;New title&quot;;
+    title.style.color = &quot;tomato&quot;;
+
+    const notes = document.querySelectorAll(&quot;.note&quot;);
+    notes.forEach(note =&gt; note.classList.add(&quot;highlight&quot;));
+
+    const list = document.querySelector(&quot;#list&quot;);
+    [&quot;HTML&quot;, &quot;CSS&quot;, &quot;JS&quot;].forEach(name =&gt; {
+      const li = document.createElement(&quot;li&quot;);
+      li.textContent = name;
+      list.appendChild(li);
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></div><p>لەم نموونەیەدا:</p><ul><li><code>textContent</code> دەقی توخمەکە دەگۆڕێت.</li><li><code>style</code> ڕاستەوخۆ CSS ی ئینلاین دادەنێت.</li><li><code>classList.add()</code> ، <code>remove()</code> و <code>toggle()</code> کلاسەکانی CSS بەڕێوە دەبەن. ئەمە باشترین ڕێگایە بۆ گۆڕینی ڕووکار.</li><li><code>createElement</code> توخمێکی نوێ دروست دەکات، و <code>appendChild</code> دەیخاتە ناو پەڕەکە.</li></ul><p>ئەمەی کۆتایی زۆر گرنگە: توخمێک تا نەخرێتە ناو پەڕە نابینرێت.</p><div class="tip">💡 <code>textContent</code> لە <code>innerHTML</code> ئاسایشترە. ئەگەر بەکارهێنەرێک <code>&lt;script&gt;</code> ی نووسی، <code>innerHTML</code> ڕەنگە جێبەجێی بکات.</div><div class="tip">💡 ئەگەر <code>querySelector</code> توخمەکەی نەدۆزییەوە <code>null</code> دەگەڕێنێتەوە. ئەگەر لە کاتی کار لەگەڵ <code>null</code> هەڵە بینیت، سەیر بکە selector ەکەت ڕاستە و <code>&lt;script&gt;</code> ەکەت لە کۆتایی <code>body</code> دایە.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>فایلی HTML ێک دروست بکە کە <code>h1</code>، پەرەگراف و <code>ul</code> ی تێدایە. بە JavaScript دەقی <code>h1</code> بگۆڕە، ڕەنگی پەرەگرافەکە بگۆڕە، و سێ <code>li</code> ی نوێ بە <code>createElement</code> بخەرە ناو لیستەکە.</p></div>
+    <details class="quiz-box"><summary>🧪 کام فەنکشن یەکەم توخمی دەگەڕێتەوە کە لەگەڵ CSS selector دەگونجێت؟</summary><ul><li>document.querySelector ✅</li><li>document.querySelectorAll</li><li>document.getElementsByTag</li><li>document.find</li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-9"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 9</span><span class="meta">⏱ ٢٥ خولەک</span><span class="meta">⭐ ئاستی ناوەندی</span></div>
+    <h2>٩. ڕووداو (Events)</h2>
+    <h3>ڕووداو چییە؟</h3><p>هەر شتێک کە لە پەڕەدا ڕوو دەدات ڕووداوە (event): کلیک، نووسین، جوڵاندنی ماوس، ناردنی فۆرم... ئێمە فەنکشنێک دەنووسین و پێی دەڵێین &quot;کاتێک ئەم ڕووداوە ڕوویدا، ئەمە جێبەجێ بکە&quot;. ئەو فەنکشنە ناوی <strong>event handler</strong>ـە.</p><h3>addEventListener</h3><div class="code-box"><div class="code-head"><span>html</span></div><pre>&lt;button id=&quot;btn&quot;&gt;Click me&lt;/button&gt;
+&lt;p id=&quot;output&quot;&gt;Clicks: 0&lt;/p&gt;
+
+&lt;script&gt;
+  const button = document.querySelector(&quot;#btn&quot;);
+  const output = document.querySelector(&quot;#output&quot;);
+  let clicks = 0;
+
+  button.addEventListener(&quot;click&quot;, () =&gt; {
+    clicks++;
+    output.textContent = &quot;Clicks: &quot; + clicks;
+  });
+&lt;/script&gt;</pre></div><p>یەکەم پارامیتەر ناوی ڕووداوەکەیە (<code>&quot;click&quot;</code>)، و دووەمیان ئەو فەنکشنەیە کە لە کاتی ڕووداوەکەدا جێبەجێ دەبێت. هەموو جارێک کە بەکارهێنەر کلیک بکات، <code>clicks</code> یەک زیاد دەبێت و دەقەکە نوێ دەبێتەوە.</p><h3>ئۆبجێکتی event</h3><p>فەنکشنی handler ئۆبجێکتێک وەردەگرێت کە زانیاری ڕووداوەکەی تێدایە. <code>event.target</code> ئەو توخمەیە کە ڕووداوەکەی لێ ڕوویداوە.</p><div class="code-box"><div class="code-head"><span>javascript</span></div><pre>const input = document.querySelector(&quot;#name&quot;);
+
+input.addEventListener(&quot;input&quot;, (event) =&gt; {
+  console.log(&quot;You typed:&quot;, event.target.value);
+});
+
+document.addEventListener(&quot;keydown&quot;, (event) =&gt; {
+  console.log(&quot;Key pressed:&quot;, event.key);
+});</pre></div><p>ڕووداوی <code>input</code> هەر جارێک کە نووسین دەگۆڕێت ڕوو دەدات. <code>keydown</code> کاتێک کلیلێکی کیبۆرد دادەگیرێت.</p><h3>ڕووداوە باوەکان</h3><ul><li><code>click</code>: کلیککردن.</li><li><code>input</code>: گۆڕانی بەهای input.</li><li><code>change</code>: گۆڕانی کۆتایی (وەک checkbox یان select).</li><li><code>submit</code>: ناردنی فۆرم.</li><li><code>keydown</code>: داگرتنی کلیل.</li><li><code>mouseover</code>: ماوس بەسەر توخمەکەدا.</li></ul><h3>Event delegation</h3><p>ئەگەر دەتەوێت لە چەندین توخم (وەک هەموو <code>li</code> ی لیستێک) گوێ بگریت، باشترە تەنها لە دایک گوێ بگریت. ڕووداوەکان بەرەو سەرەوە بڵاودەبنەوە.</p><div class="code-box"><div class="code-head"><span>javascript</span></div><pre>document.querySelector(&quot;#list&quot;).addEventListener(&quot;click&quot;, (event) =&gt; {
+  if (event.target.tagName === &quot;LI&quot;) {
+    event.target.classList.toggle(&quot;done&quot;);
+  }
+});</pre></div><p>بەمەش توخمە نوێیەکان کە دواتر زیاد دەکرێن، خۆکارانە کار دەکەن.</p><div class="tip">💡 <code>addEventListener</code> چەندین handler ی جیاواز لەسەر یەک توخم قبوڵ دەکات. بۆیە لە <code>onclick</code> باشترە.</div><div class="tip">💡 ئەگەر handler ی کلیکەکەت کار نەکرد، بپشکنە ئایا ناوی توخمەکە ڕاستە و <code>null</code> نییە.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>دوگمەیەک دروست بکە کە ژمارەی کلیکەکانی لە پەڕەکەدا پیشان بدات. پاشان <code>input</code> ێک زیاد بکە کە هەر کاتێک شتێک تێیدا دەنووسیت، ژمارەی پیتەکان لە ژێرەوە نوێ بکاتەوە.</p></div>
+    <details class="quiz-box"><summary>🧪 کام فەنکشن بۆ گوێگرتن لە ڕووداو بەکاردێت؟</summary><ul><li>addEventListener ✅</li><li>listenEvent</li><li>onEvent.add</li><li>catchClick</li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-10"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 10</span><span class="meta">⏱ ٣٠ خولەک</span><span class="meta">⭐ ئاستی ناوەندی</span></div>
+    <h2>١٠. فۆرم و وەرگرتنی داتا</h2>
+    <h3>ناردنی فۆرم</h3><p>بە شێوەی بنەڕەتی، کاتێک فۆرمێک دەنێردرێت، وێبگەڕ پەڕەکە نوێ دەکاتەوە. ئێمە بە JavaScript ڕێگا دەگرین و خۆمان داتاکە بەڕێوە دەبەین. بۆ ئەوە گوێ لە ڕووداوی <code>submit</code> دەگرین و <code>event.preventDefault()</code> بانگ دەکەین.</p><h3>خوێندنەوەی بەهای input</h3><p>بەهای هەر input ێک لە <code>value</code> دایە، و هەمیشە <strong>دەق</strong> (string) ـە، تەنانەت ئەگەر <code>type=&quot;number&quot;</code> یش بێت. بۆ ژمارە <code>Number()</code> بەکاربهێنە.</p><div class="code-box"><div class="code-head"><span>html</span></div><pre>&lt;form id=&quot;signup&quot;&gt;
+  &lt;input id=&quot;name&quot; type=&quot;text&quot; placeholder=&quot;Name&quot;&gt;
+  &lt;input id=&quot;age&quot; type=&quot;number&quot; placeholder=&quot;Age&quot;&gt;
+  &lt;button type=&quot;submit&quot;&gt;Send&lt;/button&gt;
+&lt;/form&gt;
+&lt;p id=&quot;message&quot;&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  const form = document.querySelector(&quot;#signup&quot;);
+  const message = document.querySelector(&quot;#message&quot;);
+
+  form.addEventListener(&quot;submit&quot;, (event) =&gt; {
+    event.preventDefault();
+
+    const name = document.querySelector(&quot;#name&quot;).value.trim();
+    const age = Number(document.querySelector(&quot;#age&quot;).value);
+
+    if (name === &quot;&quot;) {
+      message.textContent = &quot;Please enter your name.&quot;;
+      return;
+    }
+    if (age &lt; 10) {
+      message.textContent = &quot;You must be at least 10 years old.&quot;;
+      return;
+    }
+
+    message.textContent = `Welcome, ${name}! You are ${age} years old.`;
+    form.reset();
+  });
+&lt;/script&gt;</pre></div><p>لەم کۆدەدا:</p><ul><li><code>trim()</code> بۆشاییەکانی سەرەتا و کۆتای دەق لادەبات، بۆ ئەوەی کەسێک تەنها بۆشایی نەنووسێت.</li><li><code>Number()</code> دەق دەگۆڕێت بۆ ژمارە.</li><li><code>return</code> ئەگەر هەڵە هەبێت فەنکشنەکە دەوەستێنێت.</li><li><code>form.reset()</code> هەموو خانەکان بەتاڵ دەکاتەوە.</li></ul><h3>Checkbox و select</h3><p>بۆ checkbox بەهای <code>checked</code> (true یان false) بخوێنەوە، و بۆ <code>select</code> هەر <code>value</code> ـەکەی.</p><div class="code-box"><div class="code-head"><span>javascript</span></div><pre>const agree = document.querySelector(&quot;#agree&quot;);
+console.log(agree.checked);
+
+const country = document.querySelector(&quot;#country&quot;);
+console.log(country.value);</pre></div><h3>پشکنینی ناوخۆیی</h3><p>HTML خۆی تایبەتمەندی هەیە وەک <code>required</code>، <code>minlength</code> و <code>min</code>. بەکارهێنانیان باشە، بەڵام هەمیشە لە JavaScript و لە سێرڤەریش پشکنین بکە، چونکە بەکارهێنەر دەتوانێت پشکنینی وێبگەڕ تێپەڕێنێت.</p><div class="tip">💡 پێش بەکارهێنانی بەهای input، هەمیشە <code>trim()</code> بکە و بپشکنە بەتاڵ نەبێت.</div><div class="tip">💡 لە کۆدی نموونەکەدا ئەگەر ژمارەیەک بنووسیت و <code>Number(&quot;&quot;)</code> بکەیت، ئەنجامەکە <code>0</code> ـە. لەبەر ئەوە پێشتر پشکنینی بەتاڵی بکە.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>فۆرمێکی ناوتۆمارکردن بنووسە بە <code>name</code> و <code>age</code>. کاتێک ناردرا، ئەگەر ناوەکە بەتاڵ بوو یان تەمەن لە ١٠ کەمتر بوو، پەیامی هەڵە لە پەڕەکەدا پیشان بدە. ئەگەرنا پەیامی بەخێرهاتن پیشان بدە و input ەکان بەتاڵ بکەرەوە.</p></div>
+    <details class="quiz-box"><summary>🧪 بۆ چی <code>event.preventDefault()</code> لە submit دا بەکاردێت؟</summary><ul><li>بۆ ئەوەی وێبگەڕ پەڕەکە دووبارە بار نەکات و فۆرمەکە نەنێرێت ✅</li><li>بۆ سڕینەوەی فۆرمەکە</li><li>بۆ ناردنی فۆرمەکە بۆ سێرڤەر</li><li>بۆ دانانی بەهای بنەڕەتی</li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-11"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 11</span><span class="meta">⏱ ٢٥ خولەک</span><span class="meta">⭐ ئاستی ناوەندی</span></div>
+    <h2>١١. localStorage و JSON</h2>
+    <h3>localStorage چییە؟</h3><p>ئەگەر لە پەڕەکەدا گۆڕاوێکت هەبێت و پەڕەکە نوێ بکەیتەوە، هەموو داتاکە ون دەبێت. <strong>localStorage</strong> شوێنێکە لە ناو وێبگەڕدا کە داتا لەوێ دەمێنێتەوە، تەنانەت دوای داخستنی وێبگەڕیش. ئەو داتایە تەنها بۆ هەمان ماڵپەڕە و بە شێوەی جووتی key و value ـە.</p><div class="code-box"><div class="code-head"><span>javascript</span></div><pre>localStorage.setItem(&quot;username&quot;, &quot;Aza&quot;);
+
+const saved = localStorage.getItem(&quot;username&quot;);
+console.log(saved); // Aza
+
+console.log(localStorage.getItem(&quot;missing&quot;)); // null
+
+localStorage.removeItem(&quot;username&quot;);</pre></div><ul><li><code>setItem(key, value)</code> پاشەکەوت دەکات.</li><li><code>getItem(key)</code> دەیخوێنێتەوە، یان <code>null</code> ئەگەر نەبێت.</li><li><code>removeItem(key)</code> دەیسڕێتەوە.</li><li><code>clear()</code> هەمووی دەسڕێتەوە.</li></ul><h3>کێشەی دەق</h3><p>localStorage <strong>تەنها دەق</strong> (string) پاشەکەوت دەکات. ئەگەر array یان object بنێریت، دەبێتە <code>&quot;[object Object]&quot;</code> یان شتێکی بێسوود. ڕێگەچارەکە <strong>JSON</strong>ـە، کە شێوازێکی نووسینی داتایە لە ناو دەقدا.</p><ul><li><code>JSON.stringify(value)</code> object یان array دەگۆڕێت بۆ دەق.</li><li><code>JSON.parse(text)</code> دەقەکە دەگەڕێنێتەوە بۆ object یان array.</li></ul><div class="code-box"><div class="code-head"><span>javascript</span></div><pre>const settings = { theme: &quot;dark&quot;, fontSize: 16 };
+
+const text = JSON.stringify(settings);
+console.log(text); // {&quot;theme&quot;:&quot;dark&quot;,&quot;fontSize&quot;:16}
+
+localStorage.setItem(&quot;settings&quot;, text);
+
+const loaded = JSON.parse(localStorage.getItem(&quot;settings&quot;));
+console.log(loaded.theme); // dark</pre></div><h3>نموونەیەکی بەکارهێنانی ڕاستەقینە</h3><p>بۆ پاشەکەوتکردنی لیستێک، پێویستت بە دوو فەنکشنی ساکارە. لە لێدانی یەکەمدا <code>getItem</code> ـەکە <code>null</code> دەگەڕێنێتەوە، بۆیە دەبێت بەهای بنەڕەتی دابنێین.</p><div class="code-box"><div class="code-head"><span>javascript</span></div><pre>function loadList() {
+  const saved = localStorage.getItem(&quot;items&quot;);
+  return saved ? JSON.parse(saved) : [];
+}
+
+function saveList(list) {
+  localStorage.setItem(&quot;items&quot;, JSON.stringify(list));
+}
+
+const items = loadList();
+items.push(&quot;Buy milk&quot;);
+saveList(items);
+console.log(loadList());</pre></div><div class="tip">💡 localStorage شوێنی نهێنی نییە. هەرگیز وشەی نهێنی یان زانیاری هەستیار لەوێ پاشەکەوت مەکە، چونکە هەر کەسێک دەتوانێت لە developer tools ببینێت.</div><div class="tip">💡 بۆ بینینی داتاکانت، F12 بکە، بچۆ بۆ تابی Application، پاشان Local Storage.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>input ێک و دوگمەیەک دروست بکە کە ناوی بەکارهێنەر لە localStorage پاشەکەوت بکات. کاتێک پەڕەکە دەکرێتەوە، ئەگەر ناو هەبوو &quot;Welcome back, ...&quot; پیشان بدە. پاشان object ێکی ڕێکخستن (وەک theme) بە JSON پاشەکەوت بکە و بیخوێنەوە.</p></div>
+    <details class="quiz-box"><summary>🧪 بۆچی پێش پاشەکەوتکردنی array لە localStorage دا <code>JSON.stringify</code> بەکاردێنین؟</summary><ul><li>چونکە localStorage تەنها دەق پاشەکەوت دەکات ✅</li><li>چونکە array خێراتر دەبێت</li><li>چونکە JSON داتا دەسڕێتەوە</li><li>چونکە ناتوانین بێ ئەوە array دروست بکەین</li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-12"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 12</span><span class="meta">⏱ ٣٠ خولەک</span><span class="meta">⭐ ئاستی پێشکەوتوو</span></div>
+    <h2>١٢. fetch و کۆدی ناهاوکات</h2>
+    <h3>کۆدی ناهاوکات (asynchronous)</h3><p>هەندێک کار کاتی دەوێت، وەک هێنانی داتا لە ئینتەرنێت. ئەگەر JavaScript چاوەڕێی بکردایە، پەڕەکە هەڵدەواسرا. بۆیە ئەم کارانە بە شێوەی <strong>ناهاوکات</strong> دەکرێن: داواکارییەکە دەنێردرێت و کۆدەکەی تر بەردەوام دەبێت، و کاتێک ئەنجامەکە گەیشت، کارەکەی دواتر جێبەجێ دەکرێت.</p><h3>Promise</h3><p><strong>Promise</strong> بەڵێنێکە بۆ بەهایەک کە دواتر دێت. سێ دۆخی هەیە: چاوەڕوان (pending)، سەرکەوتوو (fulfilled)، یان شکستخواردوو (rejected). بە <code>.then()</code> ئەنجامی سەرکەوتوو وەردەگریت و بە <code>.catch()</code> هەڵەکان.</p><div class="code-box"><div class="code-head"><span>javascript</span></div><pre>fetch(&quot;https://jsonplaceholder.typicode.com/todos/1&quot;)
+  .then(response =&gt; response.json())
+  .then(data =&gt; console.log(data.title))
+  .catch(error =&gt; console.log(&quot;Error:&quot;, error));</pre></div><p><code>fetch</code> داواکارییەک بۆ ناونیشانێک دەنێرێت و Promise ێک دەگەڕێنێتەوە. <code>response.json()</code> یش خۆی Promise ە کە جەستەی وەڵامەکە دەگۆڕێت بۆ object.</p><h3>async / await</h3><p><code>async/await</code> شێوازێکی خۆشترە بۆ نووسینی هەمان شت، وەک ئەوەی کۆدەکە ئاسایی بێت.</p><div class="code-box"><div class="code-head"><span>javascript</span></div><pre>async function loadTodo() {
+  try {
+    const response = await fetch(&quot;https://jsonplaceholder.typicode.com/todos/1&quot;);
+
+    if (!response.ok) {
+      throw new Error(&quot;Request failed: &quot; + response.status);
+    }
+
+    const todo = await response.json();
+    console.log(todo.title);
+  } catch (error) {
+    console.log(&quot;Something went wrong:&quot;, error.message);
+  }
+}
+
+loadTodo();</pre></div><ul><li><code>async</code> لە پێش فەنکشن وای لێدەکات هەمیشە Promise بگەڕێنێتەوە.</li><li><code>await</code> تەنها لە ناو فەنکشنی <code>async</code> دا بەکاردێت و چاوەڕێ دەکات تا Promise تەواو دەبێت.</li><li><code>try / catch</code> هەڵەکان دەگرێت، وەک نەبوونی ئینتەرنێت.</li><li><code>response.ok</code> دەڵێت ئایا کۆدی وەڵامەکە سەرکەوتوو بووە (200 تا 299). <code>fetch</code> بۆ کۆدی 404 هەڵە ناگرێت، بۆیە خۆمان دەیپشکنین.</li></ul><h3>نموونەی پیشاندانی داتا</h3><div class="code-box"><div class="code-head"><span>javascript</span></div><pre>async function showUser() {
+  const response = await fetch(&quot;https://jsonplaceholder.typicode.com/users/1&quot;);
+  const user = await response.json();
+  document.body.append(`${user.name} - ${user.email}`);
+}
+showUser();</pre></div><div class="tip">💡 هەمیشە <code>try / catch</code> یان <code>.catch()</code> بەکاربهێنە، چونکە ئینتەرنێت هەموو کات نییە و داواکاری دەشکێت.</div><div class="tip">💡 ئەگەر لە Console هەڵەی <code>await is only valid in async function</code> ت بینی، وشەی <code>async</code> ت لەبیر کردووە.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>بە <code>fetch</code> داتای <code>https://jsonplaceholder.typicode.com/users/1</code> وەربگرە و ناو و ئیمەیڵی بەکارهێنەرەکە لە پەڕەکەدا پیشان بدە. بیر لە حاڵەتی هەڵەش بکەرەوە: <code>try / catch</code> زیاد بکە و پەیامی &quot;Something went wrong&quot; پیشان بدە ئەگەر داواکارییەکە سەرکەوتوو نەبوو.</p></div>
+    <details class="quiz-box"><summary>🧪 <code>await</code> لە ناو async function دا چی دەکات؟</summary><ul><li>چاوەڕێ دەکات تا Promise تەواو دەبێت و ئەنجامەکەی دەدات ✅</li><li>Promise دەسڕێتەوە</li><li>فەنکشنەکە بۆ هەمیشە دەوەستێنێت</li><li>هەڵەکان خۆکارانە چاک دەکات</li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-13"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 13</span><span class="meta">⏱ ٤٠ خولەک</span><span class="meta">⭐ ئاستی پێشکەوتوو</span></div>
+    <h2>١٣. پڕۆژەی کۆتایی: ئەپی لیستی ئەرک (To-Do)</h2>
+    <h3>ئەو شتانەی کە فێربووین</h3><p>ئێستا هەموو بنەماکانت فێربوون، و کاتی ئەوەیە هەمووی بخەینە ناو یەک پڕۆژە. ئەپێکی تەواو دروست دەکەین کە دەتوانێت ئەرک زیاد بکات، وەک تەواوبوو نیشانەی بکات، بیسڕێتەوە، و لە localStorage دا بیپارێزێت بۆ ئەوەی دوای نوێکردنەوەی پەڕە نەمێنێتەوە.</p><h3>پلان</h3><p>ئەپەکە سێ بەشی سەرەکی هەیە:</p><ol><li><strong>داتا</strong>: array ێک لە object ـی ئەرک. هەر ئەرکێک <code>id</code>، <code>text</code> و <code>done</code> ـی هەیە.</li><li><strong>render()</strong>: فەنکشنێک کە لیستی ئەرکەکان لە سەرەتاوە لەسەر پەڕە دەکێشێتەوە.</li><li><strong>ڕووداوەکان</strong>: ناردنی فۆرم بۆ زیادکردن، checkbox بۆ تەواوکردن، و دوگمە بۆ سڕینەوە.</li></ol><p>هەر گۆڕانکارییەک لە array ـەکەدا دەکرێت، پاشان <code>saveTodos()</code> و دواتر <code>render()</code> بانگ دەکرێن. ئەم شێوازە ئاسان و پارێزراوە، چونکە array ـەکە هەمیشە تاکە سەرچاوەی ڕاستییە.</p><h3>کۆدی تەواو</h3><p>ئەم کۆدە لە یەک فایلدا بنووسە و بیکەرەوە:</p><div class="code-box"><div class="code-head"><span>html</span></div><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ckb&quot; dir=&quot;rtl&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;To-Do List&lt;/title&gt;
+  &lt;style&gt;
+    body {
+      font-family: sans-serif;
+      background: #f2f4f8;
+      margin: 0;
+      padding: 20px;
+    }
+    main {
+      max-width: 480px;
+      margin: 0 auto;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    form {
+      display: flex;
+      gap: 8px;
+    }
+    #todo-input {
+      flex: 1;
+      padding: 10px;
+      font-size: 16px;
+    }
+    button {
+      cursor: pointer;
+      padding: 10px 14px;
+      font-size: 14px;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #eee;
+    }
+    li span {
+      flex: 1;
+    }
+    li.done span {
+      text-decoration: line-through;
+      color: #999;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main&gt;
+    &lt;h1&gt;My Tasks&lt;/h1&gt;
+
+    &lt;form id=&quot;todo-form&quot;&gt;
+      &lt;input id=&quot;todo-input&quot; type=&quot;text&quot; placeholder=&quot;New task...&quot; autocomplete=&quot;off&quot;&gt;
+      &lt;button type=&quot;submit&quot;&gt;Add&lt;/button&gt;
+    &lt;/form&gt;
+
+    &lt;p id=&quot;counter&quot;&gt;&lt;/p&gt;
+    &lt;ul id=&quot;todo-list&quot;&gt;&lt;/ul&gt;
+  &lt;/main&gt;
+
+  &lt;script&gt;
+    const STORAGE_KEY = &quot;todos&quot;;
+
+    const form = document.querySelector(&quot;#todo-form&quot;);
+    const input = document.querySelector(&quot;#todo-input&quot;);
+    const list = document.querySelector(&quot;#todo-list&quot;);
+    const counter = document.querySelector(&quot;#counter&quot;);
+
+    function loadTodos() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      return saved ? JSON.parse(saved) : [];
+    }
+
+    function saveTodos() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
+    }
+
+    let todos = loadTodos();
+
+    function render() {
+      list.innerHTML = &quot;&quot;;
+
+      todos.forEach(todo =&gt; {
+        const li = document.createElement(&quot;li&quot;);
+        if (todo.done) {
+          li.classList.add(&quot;done&quot;);
+        }
+
+        const checkbox = document.createElement(&quot;input&quot;);
+        checkbox.type = &quot;checkbox&quot;;
+        checkbox.checked = todo.done;
+        checkbox.addEventListener(&quot;change&quot;, () =&gt; {
+          todo.done = checkbox.checked;
+          saveTodos();
+          render();
+        });
+
+        const text = document.createElement(&quot;span&quot;);
+        text.textContent = todo.text;
+
+        const deleteButton = document.createElement(&quot;button&quot;);
+        deleteButton.textContent = &quot;Delete&quot;;
+        deleteButton.addEventListener(&quot;click&quot;, () =&gt; {
+          todos = todos.filter(item =&gt; item.id !== todo.id);
+          saveTodos();
+          render();
+        });
+
+        li.append(checkbox, text, deleteButton);
+        list.appendChild(li);
+      });
+
+      const remaining = todos.filter(todo =&gt; !todo.done).length;
+      counter.textContent = `${remaining} task(s) left`;
+    }
+
+    form.addEventListener(&quot;submit&quot;, (event) =&gt; {
+      event.preventDefault();
+
+      const text = input.value.trim();
+      if (text === &quot;&quot;) {
+        return;
+      }
+
+      todos.push({ id: Date.now(), text: text, done: false });
+      saveTodos();
+      render();
+
+      input.value = &quot;&quot;;
+      input.focus();
+    });
+
+    render();
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></div><h3>چۆن کار دەکات؟</h3><ul><li><code>loadTodos()</code> لە کاتی کردنەوەی پەڕەدا داتا لە localStorage دەخوێنێتەوە، و ئەگەر هیچ نەبوو array ی بەتاڵ دەگەڕێنێتەوە.</li><li><code>render()</code> ناوەڕۆکی <code>ul</code> دەسڕێتەوە و بۆ هەر ئەرکێک <code>li</code> یەکی نوێ دروست دەکات. بۆ دەق <code>textContent</code> بەکاردێنین بۆ ئەوەی کۆدی HTML ی بەکارهێنەر جێبەجێ نەبێت.</li><li><code>Date.now()</code> ژمارەیەکی بێهاوتا وەک <code>id</code> دەدات.</li><li>بۆ سڕینەوە <code>filter</code> بەکاردێنین: هەموو ئەرکەکان دەهێڵینەوە جگە لە ئەرکی هەڵبژێردراو.</li><li><code>checkbox.checked</code> دەبێتە بەهای <code>todo.done</code>، و کلاسی <code>done</code> هێڵ بەسەر دەقەکەدا دەهێنێت.</li></ul><div class="tip">💡 دەتوانیت پڕۆژەکە زۆر گەشە پێ بدەیت: دەستکاریکردنی ئەرک، بەروار، فلتەر، یان دەنگی ئاگادارکردنەوە. هەر پێشکەوتنێک مەشق بۆ ئەوەی فێربووی.</div><div class="tip">💡 پیرۆزە، تۆ ئێستا ئەپێکی ڕاستەقینەت بە JavaScript نووسی. بۆ هەنگاوی دواتر، React یان Node.js فێربە.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>ئەپەکە لە فایلێکی <code>index.html</code> دا بنووسە و بیکەرەوە. دوای ئەوە ئەم پێشکەوتنانە زیاد بکە: دوگمەیەک بۆ سڕینەوەی هەموو ئەرکە تەواوبووەکان، و پەنجەرەیەکی ڕەنگ بۆ گۆڕینی ڕووکار. ئەگەر بتەوێت، دەتوانیت دوو فلتەریش زیاد بکەیت: &quot;All&quot; و &quot;Active&quot;.</p></div>
+    <details class="quiz-box"><summary>🧪 لە ئەپی To-Do دا بۆچی دوای هەر گۆڕانکارییەک <code>saveTodos()</code> بانگ دەکەین؟</summary><ul><li>بۆ ئەوەی دوای نوێکردنەوەی پەڕە ئەرکەکان نەسڕێنەوە ✅</li><li>بۆ ئەوەی پەڕەکە خێراتر بێت</li><li>بۆ ئەوەی CSS کار بکات</li><li>بۆ ئەوەی فۆرمەکە بنێردرێت</li></ul></details>
+  </div></article>
+  <div class="cta-row"><a class="action-btn" href="../course.html?c=javascript">پێشکەوتنی خۆت پاشەکەوت بکە ←</a><a class="action-btn secondary" href="../index.html">گەڕانەوە بۆ ماڵەوە</a></div>
+</main>
+<footer>زانستی تەکنەلۆژیا · فێربوون بێ سنوورە ❤️</footer>
+</body>
+</html>

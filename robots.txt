@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zanisti-tech.github.io/sitemap.xml

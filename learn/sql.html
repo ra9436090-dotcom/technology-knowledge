@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100407">
+<title>فێربوونی SQL بە کوردی | 10 وانە - زانستی تەکنەلۆژیا</title>
+<meta name="description" content="فێربوونی SQL و داتابەیس بە کوردی: SELECT، WHERE، UPDATE، GROUP BY، کلیل و JOIN بە نموونەی ڕاستەقینە.">
+<meta name="keywords" content="SQL, فێربوونی SQL، داتابەیس، JOIN">
+<link rel="canonical" href="https://zanisti-tech.github.io/learn/sql.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="فێربوونی SQL بە کوردی | 10 وانە - زانستی تەکنەلۆژیا">
+<meta property="og:description" content="فێربوونی SQL و داتابەیس بە کوردی: SELECT، WHERE، UPDATE، GROUP BY، کلیل و JOIN بە نموونەی ڕاستەقینە.">
+<meta property="og:url" content="https://zanisti-tech.github.io/learn/sql.html">
+<meta property="og:image" content="https://zanisti-tech.github.io/hero-tech.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../icon-192.png">
+<link rel="stylesheet" href="../course.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"فێربوونی SQL بە کوردی","description":"فێربوونی SQL و داتابەیس بە کوردی: SELECT، WHERE، UPDATE، GROUP BY، کلیل و JOIN بە نموونەی ڕاستەقینە.","inLanguage":"ckb","url":"https://zanisti-tech.github.io/learn/sql.html","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"زانستی تەکنەلۆژیا","sameAs":"https://zanisti-tech.github.io/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","courseWorkload":"PT4H"}}</script>
+<style>.panel{margin:0 0 18px}.toc{padding:20px 26px;line-height:2.2}.toc ol{list-style:none;padding:0;color:#d8c5ca}.toc a{color:#ff9bad}.toc a:hover{color:#fff}.cta-row{margin:22px 0;display:flex;gap:10px;flex-wrap:wrap}.cta-row a{display:inline-block}details.quiz-box summary{cursor:pointer;font-weight:700;color:#ffc2cd}details.quiz-box ul{padding-right:22px;margin-top:10px;color:#e8d4da}.hero{grid-template-columns:1fr}</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><div class="brand-icon">⌘</div><div><h2>زانستی تەکنەلۆژیا</h2><p>فێربوون · دروستکردن · داهێنان</p></div></a>
+  <button class="menu-btn" onclick="document.getElementById('nav').classList.toggle('show')" aria-label="مینیو">☰</button>
+  <nav class="nav" id="nav">
+    <a href="../index.html">ماڵەوە</a>
+    <a href="../programming.html">پرۆگرامسازی</a>
+    <a href="../computer.html">کۆمپیوتەر</a>
+    <a href="../learn/ai.html">زیرەکی دەستکرد</a>
+    <a href="../learn/network.html">تۆڕ</a>
+    <a href="../quizzes.html">تاقیکردنەوەکان</a>
+  </nav>
+</header>
+<main class="container">
+  <section class="hero">
+    <div class="hero-content">
+      <h1>فێربوونی <span>SQL</span> بە کوردی 🗄️</h1>
+      <p>فێربوونی SQL و داتابەیس بە کوردی: SELECT، WHERE، UPDATE، GROUP BY، کلیل و JOIN بە نموونەی ڕاستەقینە.</p>
+      <div class="hero-stats"><div class="hero-stat"><b>10</b>وانە</div><div class="hero-stat"><b>10</b>پرسیار</div><div class="hero-stat"><b>بەخۆڕایی</b>بۆ هەمووان</div></div>
+      <div class="cta-row"><a class="action-btn" href="../course.html?c=sql">🚀 دەستپێکردن بە شێوەی کارلێککار (پێشکەوتن و پرسیار)</a></div>
+    </div>
+  </section>
+  <nav class="panel toc" aria-label="ناوەڕۆک"><h2 style="font-size:20px;margin-bottom:6px">ناوەڕۆکی کۆرس</h2>
+    <ol>
+      <li><a href="#lesson-1">١. SQL و داتابەیس چییە؟</a></li>
+      <li><a href="#lesson-2">٢. دروستکردنی خشتە و جۆرەکانی داتا</a></li>
+      <li><a href="#lesson-3">٣. INSERT و SELECT: زیادکردن و خوێندنەوەی داتا</a></li>
+      <li><a href="#lesson-4">٤. فلتەرکردن بە WHERE و ئۆپەراتەرەکان</a></li>
+      <li><a href="#lesson-5">٥. ORDER BY، LIMIT و DISTINCT</a></li>
+      <li><a href="#lesson-6">٦. UPDATE و DELETE: گۆڕین و سڕینەوە</a></li>
+      <li><a href="#lesson-7">٧. فەرمانە کۆکەرەوەکان، GROUP BY و HAVING</a></li>
+      <li><a href="#lesson-8">٨. کلیلە سەرەکی و دەرەکییەکان و پەیوەندییەکان</a></li>
+      <li><a href="#lesson-9">٩. JOIN: پێکەوەبەستنی خشتەکان</a></li>
+      <li><a href="#lesson-10">١٠. پڕۆژەی کۆتایی: داتابەیسی کتێبخانە</a></li>
+    </ol>
+  </nav>
+
+  <article class="panel" id="lesson-1"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 1</span><span class="meta">⏱ ٢٠ خولەک</span><span class="meta">⭐ ئاستی سەرەتایی</span></div>
+    <h2>١. SQL و داتابەیس چییە؟</h2>
+    <h3>داتابەیس چییە؟</h3><p>داتابەیس (<strong>Database</strong>) شوێنێکە بۆ هەڵگرتنی زانیارییەکان بە شێوەیەکی ڕێکخراو. بیر لە دەفتەرێکی گەورەی قوتابخانە بکەرەوە کە ناوی قوتابیان، تەمەنیان و نمرەکانیان تێدا نووسراوە. داتابەیس هەمان کار دەکات، بەڵام کۆمپیوتەر دەتوانێت لە چرکەیەکدا ملیۆنان تۆمار بدۆزێتەوە و ڕیزیان بکات.</p><p>هەموو ئەپ و سایتێک داتابەیسی هەیە. کاتێک لە ئینستاگرام لۆگین دەکەیت، یان کاڵایەک لە فرۆشگایەکی ئۆنلاین دەکڕیت، زانیارییەکانت لە داتابەیسدا هەڵدەگیرێن.</p><h3>SQL چییە؟</h3><p>SQL کورتکراوەی <strong>Structured Query Language</strong> ە. ئەمە زمانێکە بۆ قسەکردن لەگەڵ داتابەیس. بە SQL دەتوانیت داتا زیاد بکەیت، بیخوێنیتەوە، بیگۆڕیت و بیسڕیتەوە. زمانەکە زۆر نزیکە لە ئینگلیزی ئاسایی، بۆیە فێربوونی ئاسانە.</p><h3>خشتە، ڕیز و ستوون</h3><p>زۆربەی داتابەیسەکان <strong>relational</strong> ن، واتە داتا لە <strong>خشتە</strong> (table) دا هەڵدەگیرێت. هەر خشتەیەک وەک خشتەی Excel وایە:</p><ul><li><strong>ستوون</strong> (column) جۆری زانیارییەکە دیاری دەکات، وەک <code>name</code> یان <code>age</code>.</li><li><strong>ڕیز</strong> (row) یەک تۆماری تەواوە، وەک یەک قوتابی.</li></ul><p>لەم کۆرسەدا نموونەیەکی قوتابخانە بەکار دەهێنین: خشتەی <code>students</code>، خشتەی <code>courses</code> و خشتەی <code>enrollments</code>. لە وانەکانی داهاتوودا هەنگاو بە هەنگاو دروستیان دەکەین.</p><h3>سیستەمە جیاوازەکان</h3><p>چەند سیستەمی داتابەیس هەن، وەک <strong>SQLite</strong>، <strong>MySQL</strong> و <strong>PostgreSQL</strong>. هەموویان SQL بەکار دەهێنن و زۆربەی فەرمانەکان لە هەموویاندا وەک یەکن. بۆ فێربوون SQLite باشترینە، چونکە ڕێکخستنی ناوێت و تەنها لە یەک فایلدا کار دەکات. هەرجێگایەک جیاوازییەک هەبوو، لە وانەکاندا ئاماژەی پێ دەکەین.</p><p>یەکەم فەرمانی SQL ی ئێمە زۆر سادەیە. فەرمانی <code>SELECT</code> دەتوانێت بەبێ خشتەش کار بکات:</p><div class="code-box"><div class="code-head"><span>sql</span></div><pre>SELECT 'Hello SQL' AS message;
+SELECT 10 * 5 AS result;</pre></div><p>هەر فەرمانێک بە <code>;</code> کۆتایی دێت. وشەی <code>AS</code> ناوێکی نوێ دەدات بە ستوونی ئەنجامەکە.</p><div class="tip">💡 SQL هەستیار نییە بە گەورە و بچووکی keyword ەکان، بەڵام باشترە <code>SELECT</code> و <code>FROM</code> بە گەورە بنووسیت بۆ ئەوەی کۆدەکەت خوێنراوە بێت.</div><div class="tip">💡 لە کۆتایی هەر فەرمانێکدا <code>;</code> دابنێ، بەتایبەت کاتێک چەند فەرمانێک پێکەوە دەنووسیت.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>DB Browser for SQLite یان ئامرازێکی ئۆنلاینی SQL دابەزێنە یان بکەرەوە. ئەم دوو فەرمانە بنووسە و جێبەجێیان بکە: <code>SELECT 'Hello SQL' AS message;</code> و <code>SELECT 10 * 5 AS result;</code>. ئینجا ناوی ستوونەکە بگۆڕە و دووبارە تاقی بکەرەوە.</p></div>
+    <details class="quiz-box"><summary>🧪 SQL بۆ چی بەکار دێت؟</summary><ul><li>بۆ قسەکردن لەگەڵ داتابەیس و خوێندنەوە و گۆڕینی زانیارییەکان ✅</li><li>بۆ دیزاینکردنی ڕووکاری لاپەڕەی وێب</li><li>بۆ دروستکردنی ئەنیمەیشن</li><li>بۆ ڕاگرتنی ڕەنگی دەقەکان</li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-2"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 2</span><span class="meta">⏱ ٢٥ خولەک</span><span class="meta">⭐ ئاستی سەرەتایی</span></div>
+    <h2>٢. دروستکردنی خشتە و جۆرەکانی داتا</h2>
+    <h3>فەرمانی CREATE TABLE</h3><p>پێش ئەوەی داتا هەڵبگریت، دەبێت خشتە دروست بکەیت. بە <code>CREATE TABLE</code> ناوی خشتە و ستوونەکان و جۆری داتای هەر ستوونێک دیاری دەکەیت. با دوو خشتەی قوتابخانەکەمان دروست بکەین:</p><div class="code-box"><div class="code-head"><span>sql</span></div><pre>CREATE TABLE students (
+  id INTEGER PRIMARY KEY,
+  name TEXT NOT NULL,
+  age INTEGER,
+  city TEXT
+);
+
+CREATE TABLE courses (
+  id INTEGER PRIMARY KEY,
+  title TEXT NOT NULL,
+  credits INTEGER
+);</pre></div><p>هەر ستوونێک ناوێک و جۆرێکی هەیە، و ستوونەکان بە کۆما جیا دەکرێنەوە. دوا ستوون کۆمای نییە.</p><h3>جۆرە سەرەکییەکانی داتا</h3><ul><li><code>INTEGER</code> بۆ ژمارەی تەواو، وەک تەمەن و کۆد.</li><li><code>TEXT</code> بۆ نووسین. لە MySQL و PostgreSQL زۆرجار <code>VARCHAR(100)</code> یش بەکار دێت، واتە نووسین تا ١٠٠ پیت.</li><li><code>REAL</code> یان <code>DECIMAL</code> بۆ ژمارەی پۆینتدار، وەک نرخ و نمرە.</li><li><code>DATE</code> بۆ بەروار، بە شێوەی <code>2025-03-15</code>.</li><li><code>BOOLEAN</code> بۆ بەڵێ یان نەخێر. SQLite ئەمە وەک ٠ و ١ هەڵدەگرێت.</li></ul><p>SQLite لە جۆرەکان زۆر سەخت نییە و ڕێگە دەدات هەندێک جار جۆرێکی تر بنێریت. MySQL و PostgreSQL زۆر ڕێکتر ن و هەڵە دەدەن.</p><h3>ڕێگریکردنەکان (Constraints)</h3><p>کەمێک یاسا دەتوانیت بخەیتە سەر ستوونەکان:</p><ul><li><code>PRIMARY KEY</code> ستوونێک دیاری دەکات کە هەر ڕیزێک بە شێوەیەکی تاک ناسێنێت. هیچ دوو ڕیزێک <code>id</code> یان وەک یەک نابێت.</li><li><code>NOT NULL</code> ڕێگە نادات ستوونەکە بەتاڵ بێت.</li></ul><p>لە وانەی هەشتەمدا زیاتر لەسەر کلیلەکان دەدوێین.</p><h3>گۆڕین و سڕینەوەی خشتە</h3><p>ئەگەر خشتەیەکت بە هەڵە دروست کرد، بە <code>DROP TABLE students;</code> دەیسڕیتەوە، لەگەڵ هەموو داتاکەی. ئەمە گەڕانەوەی نییە، بۆیە زۆر وریا بە. بۆ زیادکردنی ستوونێک دەتوانیت <code>ALTER TABLE</code> بەکار بهێنیت:</p><div class="code-box"><div class="code-head"><span>sql</span></div><pre>ALTER TABLE students ADD COLUMN email TEXT;</pre></div><div class="tip">💡 ناوی خشتە و ستوونەکان بە ئینگلیزی و بچووک بنووسە و بەبێ بۆشایی. بۆ نموونە <code>first_name</code> نەک <code>first name</code>.</div><div class="tip">💡 ناوی خشتەکان باشترە ڕاستەوخۆ پێناسەی ناوەڕۆکیان بکەن، وەک <code>students</code> نەک <code>data1</code>.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>خشتەی <code>students</code> و <code>courses</code> دروست بکە وەک نموونەکە. ئینجا خشتەیەکی سێیەم بە ناوی <code>teachers</code> دروست بکە کە <code>id</code> ی <code>INTEGER PRIMARY KEY</code>، <code>name</code> ی <code>TEXT NOT NULL</code> و <code>subject</code> ی <code>TEXT</code> ی هەبێت.</p></div>
+    <details class="quiz-box"><summary>🧪 کام فەرمان بۆ دروستکردنی خشتەی نوێ بەکار دێت؟</summary><ul><li>CREATE TABLE ✅</li><li>MAKE TABLE</li><li>INSERT TABLE</li><li>NEW TABLE</li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-3"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 3</span><span class="meta">⏱ ٢٥ خولەک</span><span class="meta">⭐ ئاستی سەرەتایی</span></div>
+    <h2>٣. INSERT و SELECT: زیادکردن و خوێندنەوەی داتا</h2>
+    <h3>زیادکردنی داتا بە INSERT</h3><p>خشتەکان ئێستا بەتاڵن. بە <code>INSERT INTO</code> ڕیزی نوێ زیاد دەکەین. یەکەم ناوی خشتە و ستوونەکان دەنووسین، ئینجا بەهاکان لەناو <code>VALUES</code>. دەقەکان دەبێت لەناو تاکە کۆتەیشن <code>'...'</code> بن.</p><div class="code-box"><div class="code-head"><span>sql</span></div><pre>INSERT INTO students (id, name, age, city)
+VALUES (1, 'Ara', 17, 'Hewler');</pre></div><p>دەتوانیت چەند ڕیزێک بە یەک فەرمان زیاد بکەیت، بە جیاکردنەوەیان بە کۆما:</p><div class="code-box"><div class="code-head"><span>sql</span></div><pre>INSERT INTO students (id, name, age, city) VALUES
+  (2, 'Shilan', 16, 'Slemani'),
+  (3, 'Karwan', 18, 'Hewler'),
+  (4, 'Dilan', 17, 'Duhok'),
+  (5, 'Zhino', 16, 'Slemani');
+
+INSERT INTO courses (id, title, credits) VALUES
+  (1, 'Math', 4),
+  (2, 'Physics', 3),
+  (3, 'English', 2),
+  (4, 'Programming', 5);</pre></div><p>ڕیزی بەهاکان دەبێت لە ڕیزبەندی و ژمارەدا لەگەڵ ستوونەکان یەکسان بێت.</p><h3>خوێندنەوە بە SELECT</h3><p><code>SELECT</code> گرنگترین فەرمانی SQL ە. لەگەڵ <code>FROM</code> دەڵێیت لە کام خشتە چی بخوێنیتەوە. ئەستێرە <code>*</code> واتە هەموو ستوونەکان:</p><div class="code-box"><div class="code-head"><span>sql</span></div><pre>SELECT * FROM students;</pre></div><p>بۆ تەنها چەند ستوونێک، ناوەکانیان دەنووسیت:</p><div class="code-box"><div class="code-head"><span>sql</span></div><pre>SELECT name, city FROM students;</pre></div><p>بە <code>AS</code> دەتوانیت لە ئەنجامەکەدا ناوێکی ئاسانتر بدەیت بە ستوون. ئەمە داتای خشتەکە ناگۆڕێت، تەنها شێوەی پیشاندانەکە دەگۆڕێت:</p><div class="code-box"><div class="code-head"><span>sql</span></div><pre>SELECT name AS student_name, age FROM students;</pre></div><div class="tip">💡 لە پڕۆژەی ڕاستیدا باشترە <code>SELECT *</code> کەم بەکار بهێنیت و ستوونە پێویستەکان بنووسیت، چونکە خێراترە و ئەنجامەکە ڕوونترە.</div><div class="tip">💡 ئەگەر دووبارە <code>id</code> ێکی بەکارهاتوو بنووسیت، هەڵە دەدات، چونکە <code>PRIMARY KEY</code> دەبێت تاک بێت.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>چوار کۆرسی نوێ بە <code>INSERT</code> زیاد بکە، ئینجا بە <code>SELECT * FROM courses;</code> هەموویان ببینە. دواتر تەنها ستوونی <code>title</code> پیشان بدە و ناوی ستوونەکە بگۆڕە بۆ <code>course_name</code> بە <code>AS</code>.</p></div>
+    <details class="quiz-box"><summary>🧪 <code>SELECT *</code> چی دەکات؟</summary><ul><li>هەموو ستوونەکانی خشتەکە دەگەڕێنێتەوە ✅</li><li>تەنها یەکەم ڕیز دەگەڕێنێتەوە</li><li>هەموو ڕیزەکان دەسڕێتەوە</li><li>خشتەیەکی نوێ دروست دەکات</li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-4"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 4</span><span class="meta">⏱ ٢٥ خولەک</span><span class="meta">⭐ ئاستی سەرەتایی</span></div>
+    <h2>٤. فلتەرکردن بە WHERE و ئۆپەراتەرەکان</h2>
+    <h3>WHERE چییە؟</h3><p>بەبێ فلتەر، <code>SELECT</code> هەموو ڕیزەکان دەگەڕێنێتەوە. بە <code>WHERE</code> تەنها ئەو ڕیزانە وەردەگریت کە مەرجەکەت تێدا ڕاستە:</p><div class="code-box"><div class="code-head"><span>sql</span></div><pre>SELECT * FROM students WHERE city = 'Hewler';</pre></div><p>لە SQL دا بۆ بەراورد یەک <code>=</code> بەکار دێت، نەک دووان. دەقەکان لەناو <code>'...'</code> ن، بەڵام ژمارەکان بەبێ کۆتەیشن.</p><h3>ئۆپەراتەرەکانی بەراورد</h3><ul><li><code>=</code> یەکسان بێت</li><li><code>&lt;&gt;</code> یان <code>!=</code> یەکسان نەبێت</li><li><code>&gt;</code> و <code>&lt;</code> گەورەتر و بچووکتر</li><li><code>&gt;=</code> و <code>&lt;=</code> گەورەتر یان یەکسان، بچووکتر یان یەکسان</li></ul><div class="code-box"><div class="code-head"><span>sql</span></div><pre>SELECT name, age FROM students WHERE age &gt;= 17;</pre></div><h3>AND، OR و NOT</h3><p>دەتوانیت چەند مەرجێک پێکەوە ببەستیت. <code>AND</code> واتە هەردووکیان ڕاست بن. <code>OR</code> واتە یەکێکیان ڕاست بێت. <code>NOT</code> مەرجەکە پێچەوانە دەکات.</p><div class="code-box"><div class="code-head"><span>sql</span></div><pre>SELECT * FROM students WHERE city = 'Hewler' AND age &gt; 17;
+SELECT * FROM students WHERE city = 'Duhok' OR city = 'Slemani';</pre></div><h3>IN، BETWEEN، LIKE و NULL</h3><p>ئەم ئۆپەراتەرانە نووسینی مەرجەکان کورت دەکەنەوە:</p><div class="code-box"><div class="code-head"><span>sql</span></div><pre>SELECT * FROM students WHERE city IN ('Hewler', 'Duhok');
+SELECT * FROM students WHERE age BETWEEN 16 AND 17;
+SELECT * FROM students WHERE name LIKE 'D%';
+SELECT * FROM students WHERE city IS NULL;</pre></div><p>لە <code>LIKE</code> دا <code>%</code> واتە هەر چەند پیتێک، و <code>_</code> واتە تەنها یەک پیت. لێرەدا <code>'D%'</code> واتە ئەو ناوانەی بە <code>D</code> دەست پێدەکەن. <code>BETWEEN</code> هەردوو سنوورەکە لەخۆ دەگرێت.</p><p><code>NULL</code> واتە &quot;هیچ نییە&quot; و لەگەڵ <code>=</code> بەراورد ناکرێت. دەبێت <code>IS NULL</code> یان <code>IS NOT NULL</code> بنووسیت. لە نموونەکەدا هیچ شارێکمان بەتاڵ نییە، بۆیە ئەنجامەکە بەتاڵە.</p><div class="tip">💡 ئەگەر <code>AND</code> و <code>OR</code> پێکەوە بەکار دێنیت، کەوانە <code>( )</code> بەکار بهێنە بۆ ئەوەی ڕیزبەندییەکە ڕوون بێت.</div><div class="tip">💡 <code>LIKE</code> لە SQLite دا هەستیار نییە بە گەورە و بچووکی پیت، بەڵام لە PostgreSQL دا هەستیارە. بۆ ئەوە <code>ILIKE</code> هەیە.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>بە <code>WHERE</code> ئەم پرسیارانە وەڵام بدەرەوە: قوتابیانی دەرەوەی <code>Hewler</code>، قوتابیانی تەمەنیان لە نێوان ١٦ و ١٧ دایە، و قوتابیانێک کە ناویان بە <code>D</code> دەست پێدەکات.</p></div>
+    <details class="quiz-box"><summary>🧪 کام ئۆپەراتەر بۆ بەراوردی &quot;یەکسان نییە&quot; بەکار دێت؟</summary><ul><li><code>&lt;&gt;</code> یان <code>!=</code> ✅</li><li><code>==</code></li><li><code>=!</code></li><li><code>&gt;&lt;&gt;</code></li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-5"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 5</span><span class="meta">⏱ ٢٠ خولەک</span><span class="meta">⭐ ئاستی سەرەتایی</span></div>
+    <h2>٥. ORDER BY، LIMIT و DISTINCT</h2>
+    <h3>ڕیزکردن بە ORDER BY</h3><p>ئەنجامی <code>SELECT</code> بە شێوەیەکی دیاریکراو ڕیز نییە. بۆ ڕیزکردن <code>ORDER BY</code> بەکار دێنین. بە ئاسایی ڕیزبەندییەکە لە کەمەوە بۆ زۆر (<code>ASC</code>) ە. بۆ پێچەوانەکەی <code>DESC</code> دەنووسین:</p><div class="code-box"><div class="code-head"><span>sql</span></div><pre>SELECT name, age FROM students ORDER BY age DESC;
+SELECT name, age FROM students ORDER BY name ASC;</pre></div><p>دەتوانیت بەپێی چەند ستوونێک ڕیز بکەیت. ئەگەر لە ستوونی یەکەمدا دوو بەها وەک یەک بوون، ستوونی دووەم بڕیار دەدات:</p><div class="code-box"><div class="code-head"><span>sql</span></div><pre>SELECT name, city, age FROM students ORDER BY city ASC, age DESC;</pre></div><p><code>ORDER BY</code> هەمیشە دوای <code>WHERE</code> دێت.</p><h3>سنووردارکردن بە LIMIT</h3><p>ئەگەر خشتەکەت هەزاران ڕیزی هەبێت، زۆرجار تەنها چەند ڕیزێک دەوێت. <code>LIMIT</code> ژمارەی ڕیزەکان سنووردار دەکات. بۆ نموونە دوو گەورەترین قوتابی:</p><div class="code-box"><div class="code-head"><span>sql</span></div><pre>SELECT name, age FROM students ORDER BY age DESC LIMIT 2;</pre></div><p>بە <code>OFFSET</code> دەتوانیت چەند ڕیزێکی یەکەم بپەڕێنیت. ئەمە بۆ دابەشکردنی ئەنجامەکان بە لاپەڕە (pagination) باشە:</p><div class="code-box"><div class="code-head"><span>sql</span></div><pre>SELECT name FROM students ORDER BY name LIMIT 2 OFFSET 2;</pre></div><p>ئاگاداربە: SQL Server بە جیاوازی <code>TOP</code> بەکار دەهێنێت، بەڵام SQLite و MySQL و PostgreSQL هەموویان <code>LIMIT</code> دەناسن.</p><h3>لابردنی دووبارەکان بە DISTINCT</h3><p>خشتەی قوتابیان دوو کەس لە <code>Hewler</code> و دوو کەس لە <code>Slemani</code> ی تێدایە. ئەگەر ویستت تەنها لیستی شارەکان ببینیت بەبێ دووبارە، <code>DISTINCT</code> بەکار بهێنە:</p><div class="code-box"><div class="code-head"><span>sql</span></div><pre>SELECT DISTINCT city FROM students;</pre></div><p>ئەنجامەکە تەنها سێ شار پیشان دەدات، هەر یەک جارێک.</p><div class="tip">💡 <code>ORDER BY</code> پاش <code>WHERE</code> دێت و <code>LIMIT</code> لە کۆتایی هەموو شتێک. ڕیزبەندی ڕێک: <code>SELECT</code>، <code>FROM</code>، <code>WHERE</code>، <code>ORDER BY</code>، <code>LIMIT</code>.</div><div class="tip">💡 بەبێ <code>ORDER BY</code> هیچ گەرەنتییەک نییە کە ڕیزەکان بە ڕیزبەندییەکی دیاریکراو بگەڕێنەوە، بۆیە بۆ ئەنجامی ڕێک هەمیشە بینووسە.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>قوتابیان ڕیز بکە بەپێی ناو بە ئەلفوبێی، ئینجا گەورەترین دوو قوتابی بەپێی تەمەن پیشان بدە. لە کۆتاییدا لیستی شارە جیاوازەکان بە <code>DISTINCT</code> بهێنە.</p></div>
+    <details class="quiz-box"><summary>🧪 کام فەرمان تەنها سێ ڕیزی یەکەم دەگەڕێنێتەوە؟</summary><ul><li>LIMIT 3 ✅</li><li>TOP 3 لە کۆتایی پرسیارەکە</li><li>FIRST 3</li><li>ONLY 3</li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-6"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 6</span><span class="meta">⏱ ٢٥ خولەک</span><span class="meta">⭐ ئاستی سەرەتایی</span></div>
+    <h2>٦. UPDATE و DELETE: گۆڕین و سڕینەوە</h2>
+    <h3>گۆڕین بە UPDATE</h3><p>داتا هەمیشە ڕاست نامێنێتەوە. قوتابییەک شار دەگۆڕێت، کۆرسێک کرێدیتەکەی دەگۆڕێت. بۆ ئەمە <code>UPDATE</code> بەکار دێت. بە <code>SET</code> دیاری دەکەیت کام ستوون بۆ چی بگۆڕێت، و بە <code>WHERE</code> دیاری دەکەیت کام ڕیز.</p><p>لێرەدا قوتابییەکی تاقیکاری زیاد دەکەین و گۆڕانکارییەکانی لەسەر دەکەین:</p><div class="code-box"><div class="code-head"><span>sql</span></div><pre>INSERT INTO students (id, name, age, city)
+VALUES (6, 'Test', 15, 'Kirkuk');
+
+UPDATE students SET city = 'Hewler' WHERE id = 6;
+
+UPDATE students SET age = age + 1, city = 'Duhok' WHERE id = 6;
+
+SELECT * FROM students WHERE id = 6;</pre></div><p>دەتوانیت چەند ستوونێک پێکەوە بگۆڕیت بە جیاکردنەوەیان بە کۆما. هەروەها بەها نوێیەکە دەتوانێت لەسەر بەهای کۆنەکە بنەمادار بێت، وەک <code>age = age + 1</code>.</p><h3>سڕینەوە بە DELETE</h3><p>بۆ سڕینەوەی ڕیز <code>DELETE FROM</code> بەکار دێت، لەگەڵ <code>WHERE</code>:</p><div class="code-box"><div class="code-head"><span>sql</span></div><pre>DELETE FROM students WHERE id = 6;</pre></div><h3>ئاگاداری گرنگ: WHERE لەبیر مەکە!</h3><p>ئەگەر <code>WHERE</code> نەنووسیت، فەرمانەکە لەسەر <strong>هەموو ڕیزەکانی</strong> خشتەکە جێبەجێ دەبێت:</p><div class="code-box"><div class="code-head"><span>sql</span></div><pre>-- مەترسیدار! هەموو قوتابیان دەسڕێنەوە:
+-- DELETE FROM students;
+
+-- مەترسیدار! شاری هەموو قوتابیان دەبێتە Hewler:
+-- UPDATE students SET city = 'Hewler';</pre></div><p>ئەم دوو فەرمانە لێرە بە کۆمێنت نووسراون بۆ ئەوەی بە هەڵە جێبەجێ نەبن. زۆر کەس لە کاری ڕاستیدا ئەم هەڵەیەیان کردووە و داتای هەموو کۆمپانیایەکیان سڕیوەتەوە. SQL پرسیارت لێ ناکات &quot;دڵنیایت؟&quot; و گەڕانەوەی ئاسان نییە.</p><h3>ڕێگای ئاسوودەیی</h3><ol><li>هەمیشە پێش <code>UPDATE</code> یان <code>DELETE</code>، هەمان <code>WHERE</code> لەگەڵ <code>SELECT</code> تاقی بکەرەوە.</li><li>ئەگەر ڕیزی دروست گەڕایەوە، ئینجا <code>SELECT *</code> بگۆڕە بۆ <code>DELETE</code>.</li><li>لە داتابەیسی گرنگ، پێش گۆڕانکاری گەورە backup بگرە.</li></ol><div class="tip">💡 یاسا: پێش ئەوەی <code>DELETE</code> یان <code>UPDATE</code> بنووسیت، یەکەم <code>WHERE</code> ەکە بنووسە.</div><div class="tip">💡 بۆ ئەوەی ڕیزێکی دیاریکراو بگۆڕیت، هەمیشە بە <code>id</code> بیدۆزەرەوە، چونکە ناو دووبارە دەبێتەوە بەڵام <code>id</code> تاکە.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>قوتابییەکی تاقیکاری زیاد بکە بە <code>id</code> ی ٦. پێش هەر گۆڕانکارییەک، یەکەم بە <code>SELECT</code> و هەمان <code>WHERE</code> ڕیزەکە ببینە. ئینجا شارەکەی بگۆڕە بە <code>UPDATE</code>، و لە کۆتاییدا بە <code>DELETE</code> بیسڕەوە.</p></div>
+    <details class="quiz-box"><summary>🧪 ئەگەر <code>DELETE FROM students;</code> بنووسیت بەبێ WHERE چی ڕوو دەدات؟</summary><ul><li>هەموو ڕیزەکانی خشتەکە دەسڕێنەوە ✅</li><li>هیچ ڕوو نادات</li><li>تەنها ڕیزی یەکەم دەسڕێتەوە</li><li>خشتەکە خۆی دەسڕێتەوە لەگەڵ ستوونەکان</li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-7"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 7</span><span class="meta">⏱ ٢٥ خولەک</span><span class="meta">⭐ ئاستی ناوەندی</span></div>
+    <h2>٧. فەرمانە کۆکەرەوەکان، GROUP BY و HAVING</h2>
+    <h3>فەرمانە کۆکەرەوەکان</h3><p>هەندێک جار نایەوێت ڕیزەکان ببینیت، بەڵکو ئامارێک دەوێت: چەند قوتابیمان هەیە؟ تەمەنی تێکڕایان چەندە؟ بۆ ئەمە فەرمانە کۆکەرەوەکان (<strong>aggregate functions</strong>) هەن:</p><ul><li><code>COUNT()</code> ژمارەی ڕیزەکان</li><li><code>SUM()</code> کۆی ژمارەکان</li><li><code>AVG()</code> تێکڕا</li><li><code>MIN()</code> و <code>MAX()</code> کەمترین و زۆرترین بەها</li></ul><div class="code-box"><div class="code-head"><span>sql</span></div><pre>SELECT COUNT(*) AS total_students FROM students;
+SELECT AVG(age) AS average_age, MIN(age) AS youngest, MAX(age) AS oldest
+FROM students;
+SELECT SUM(credits) AS total_credits FROM courses;</pre></div><p>هەر فەرمانێک تەنها یەک ڕیز دەگەڕێنێتەوە. <code>COUNT(*)</code> هەموو ڕیزەکان دەژمێرێت، بەڵام <code>COUNT(city)</code> تەنها ئەوانە دەژمێرێت کە <code>city</code> یان <code>NULL</code> نییە.</p><h3>گروپکردن بە GROUP BY</h3><p>ئەگەر ویستت ئامارەکە بۆ هەر گروپێک جیا بێت، <code>GROUP BY</code> بەکار دێنین. بۆ نموونە ژمارەی قوتابیان لە هەر شارێک:</p><div class="code-box"><div class="code-head"><span>sql</span></div><pre>SELECT city, COUNT(*) AS student_count
+FROM students
+GROUP BY city;</pre></div><p>SQL ڕیزەکان لە گروپی هەر شارێک کۆ دەکاتەوە و فەرمانی کۆکەرەوە بۆ هەر گروپێک جیا هەژمار دەکات.</p><h3>فلتەرکردنی گروپ بە HAVING</h3><p><code>WHERE</code> ڕیزەکان فلتەر دەکات <strong>پێش</strong> گروپکردن، بۆیە ناتوانیت فەرمانی کۆکەرەوە لەناوی بەکار بهێنیت. بۆ فلتەرکردنی گروپەکان <strong>دوای</strong> هەژمارکردن <code>HAVING</code> بەکار دێت:</p><div class="code-box"><div class="code-head"><span>sql</span></div><pre>SELECT city, COUNT(*) AS student_count
+FROM students
+WHERE age &gt;= 16
+GROUP BY city
+HAVING COUNT(*) &gt; 1
+ORDER BY student_count DESC;</pre></div><p>ڕیزبەندی بنەڕەتی ئەمەیە: <code>SELECT</code>، <code>FROM</code>، <code>WHERE</code>، <code>GROUP BY</code>، <code>HAVING</code>، <code>ORDER BY</code>، <code>LIMIT</code>.</p><div class="tip">💡 ئەگەر لە <code>SELECT</code> دا ستوونێکی ئاسایی (وەک <code>city</code>) و فەرمانێکی کۆکەرەوە پێکەوە بنووسیت، ئەو ستوونە دەبێت لە <code>GROUP BY</code> یشدا بێت.</div><div class="tip">💡 ئەگەر مەرجەکە لەسەر ڕیزێکی ئاسایی بێت، <code>WHERE</code> بەکار بهێنە. تەنها ئەگەر مەرجەکە لەسەر ئەنجامی <code>COUNT</code> یان <code>AVG</code> ە، <code>HAVING</code> بەکار بێنە.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>ئەم پرسیارانە بنووسە: ژمارەی هەموو کۆرسەکان، کۆی کرێدیتی هەموو کۆرسەکان، و تەمەنی تێکڕای قوتابیان. ئینجا بە <code>GROUP BY</code> بزانە لە هەر شارێک چەند قوتابی هەیە، و بە <code>HAVING</code> تەنها ئەو شارانە پیشان بدە کە زیاتر لە یەک قوتابییان هەیە.</p></div>
+    <details class="quiz-box"><summary>🧪 جیاوازی <code>WHERE</code> و <code>HAVING</code> چییە؟</summary><ul><li><code>WHERE</code> ڕیزەکان پێش کۆکردنەوە فلتەر دەکات و <code>HAVING</code> گروپەکان دوای کۆکردنەوە ✅</li><li>هیچ جیاوازییەکیان نییە</li><li><code>HAVING</code> تەنها بۆ دەق بەکار دێت</li><li><code>WHERE</code> تەنها دوای <code>GROUP BY</code> دێت</li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-8"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 8</span><span class="meta">⏱ ٣٠ خولەک</span><span class="meta">⭐ ئاستی ناوەندی</span></div>
+    <h2>٨. کلیلە سەرەکی و دەرەکییەکان و پەیوەندییەکان</h2>
+    <h3>کلیلی سەرەکی (Primary Key)</h3><p>لە وانەی دووەمدا <code>id</code> ی هەر خشتەیەکمان کرد بە <code>PRIMARY KEY</code>. ئەو ستوونە هەر ڕیزێک بە تاکی دیاری دەکات. ناو دووبارە دەبێتەوە (دوو <code>Ara</code> هەن)، بەڵام <code>id</code> هەرگیز. ستوونی <code>PRIMARY KEY</code> نابێت <code>NULL</code> بێت و نابێت دووبارە ببێتەوە.</p><h3>کلیلی دەرەکی (Foreign Key)</h3><p>لە داتابەیسی ڕاستیدا خشتەکان پەیوەستن بە یەکتر. قوتابییەک چەند کۆرسێک وەردەگرێت، و کۆرسێک چەند قوتابییەکی هەیە. بۆ ئەمە خشتەیەکی سێیەم دروست دەکەین بە ناوی <code>enrollments</code> (تۆمارکردن). ئەم خشتەیە تەنها <code>id</code> ی قوتابی و کۆرس هەڵدەگرێت، نەک ناو و زانیاری دووبارە:</p><div class="code-box"><div class="code-head"><span>sql</span></div><pre>PRAGMA foreign_keys = ON;
+
+CREATE TABLE enrollments (
+  id INTEGER PRIMARY KEY,
+  student_id INTEGER NOT NULL,
+  course_id INTEGER NOT NULL,
+  grade INTEGER,
+  FOREIGN KEY (student_id) REFERENCES students(id),
+  FOREIGN KEY (course_id) REFERENCES courses(id)
+);
+
+INSERT INTO enrollments (id, student_id, course_id, grade) VALUES
+  (1, 1, 1, 90),
+  (2, 1, 4, 85),
+  (3, 2, 1, 78),
+  (4, 2, 3, 92),
+  (5, 3, 2, 66),
+  (6, 4, 4, 88),
+  (7, 5, 1, 95);</pre></div><p><code>FOREIGN KEY</code> ئەوە دەسەلمێنێت کە <code>student_id</code> دەبێت لە <code>students</code> دا هەبێت. ئەگەر بنووسیت <code>student_id = 99</code> و ئەو قوتابییە نەبێت، داتابەیس ڕەتی دەکاتەوە. بەم شێوەیە هیچ تۆمارێکی بێ خاوەن دروست نابێت. <code>PRAGMA</code> تەنها بۆ SQLite ە، چونکە لەوێ پشکنینی کلیلی دەرەکی بە ئاسایی کوژاوەتەوە. لە MySQL و PostgreSQL پێویست نییە.</p><h3>جۆرەکانی پەیوەندی</h3><ul><li><strong>یەک بۆ زۆر</strong> (one-to-many): یەک قوتابی چەند تۆمارکردنی هەیە. ئەمە باوترینە.</li><li><strong>زۆر بۆ زۆر</strong> (many-to-many): قوتابی چەند کۆرسێک وەردەگرێت و کۆرس چەند قوتابییەکی هەیە. ئەمە بە خشتەی ناوەندی وەک <code>enrollments</code> چارەسەر دەکرێت.</li><li><strong>یەک بۆ یەک</strong> (one-to-one): کەمترین جار بەکار دێت، وەک قوتابی و کارتی ناسنامەکەی.</li></ul><p>بۆچی داتا لە یەک خشتەدا نانووسین؟ چونکە ناوی کۆرس دەبوو سەد جار دووبارە بکرێتەوە، و گۆڕینی ناوەکەی دەیان ڕیزی دەویست. بە کلیلی دەرەکی، ناوەکە یەک جار هەیە و هەموو شوێنێک بە <code>id</code> ەوە ئاماژەی پێ دەکات.</p><div class="tip">💡 هەر خشتەیەک <code>PRIMARY KEY</code> ی هەبێت. باشترین ڕێگا <code>id INTEGER PRIMARY KEY</code> ە.</div><div class="tip">💡 ناوی کلیلی دەرەکی بە شێوەی <code>student_id</code> بنووسە (ناوی خشتە و <code>_id</code>)، بۆ ئەوەی ڕوون بێت بۆ کام خشتە دەگەڕێتەوە.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>لە خشتەی <code>enrollments</code> دا ڕیزێک بنووسە کە <code>student_id</code> ی ٩٩ بێت و ببینە چی ڕوو دەدات (لە SQLite پێویستە <code>PRAGMA foreign_keys = ON;</code> پێشتر بنووسیت). ئینجا هۆکارەکەی ڕوون بکەرەوە.</p></div>
+    <details class="quiz-box"><summary>🧪 <code>FOREIGN KEY</code> بۆ چی بەکار دێت؟</summary><ul><li>بۆ بەستنەوەی خشتەیەک بە <code>PRIMARY KEY</code> ی خشتەیەکی تر ✅</li><li>بۆ ڕیزکردنی ڕیزەکان</li><li>بۆ سڕینەوەی خشتە</li><li>بۆ گۆڕینی جۆری داتا</li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-9"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 9</span><span class="meta">⏱ ٣٠ خولەک</span><span class="meta">⭐ ئاستی ناوەندی</span></div>
+    <h2>٩. JOIN: پێکەوەبەستنی خشتەکان</h2>
+    <h3>بۆچی JOIN؟</h3><p>لە وانەی پێشوودا زانیاری قوتابی و کۆرس و نمرە لە سێ خشتەی جیاوازدا دابەش کرا. ئێستا ئەگەر بتەوێت ببینیت &quot;Ara لە کام کۆرسدا چ نمرەیەکی هەیە؟&quot; دەبێت خشتەکان پێکەوە ببەستیتەوە. <code>JOIN</code> ئەمە دەکات: ڕیزەکان لە دوو خشتە بەپێی ستوونێکی هاوبەش (زۆرجار کلیلی دەرەکی) پێکەوە دەنووسێنێت.</p><h3>INNER JOIN</h3><p><code>INNER JOIN</code> (یان تەنها <code>JOIN</code>) تەنها ڕیزەکانی دەگەڕێنێتەوە کە لە هەردوو لا هاوتا دەبن. بە <code>ON</code> دیاری دەکەین کام ستوونەکان یەکسان بن. بۆ کورتکردنەوە ناوی کورت (alias) بۆ خشتەکان دادەنێین:</p><div class="code-box"><div class="code-head"><span>sql</span></div><pre>SELECT s.name AS student, c.title AS course, e.grade
+FROM enrollments e
+JOIN students s ON e.student_id = s.id
+JOIN courses c ON e.course_id = c.id
+ORDER BY s.name;</pre></div><p>لێرەدا سێ خشتە بە دوو <code>JOIN</code> بەستراون. پێش ناوی ستوون، ناوی کورتی خشتە دەنووسین (<code>s.name</code>) بۆ ئەوەی ڕوون بێت لە کام خشتەیە، بەتایبەت کاتێک دوو خشتە ستوونی هاوناویان هەیە، وەک <code>id</code>.</p><h3>LEFT JOIN</h3><p>هەندێک جار دەتەوێت ڕیزی خشتەی چەپ هەمووی بێنیت، تەنانەت ئەگەر لای ڕاست هاوتا نەبێت. ئەوکات <code>LEFT JOIN</code> بەکار دێت و بەهای ڕاست <code>NULL</code> دەبێت. با قوتابییەک زیاد بکەین کە هیچ کۆرسێکی نییە و بیدۆزینەوە:</p><div class="code-box"><div class="code-head"><span>sql</span></div><pre>INSERT INTO students (id, name, age, city) VALUES (6, 'Rebin', 15, 'Hewler');
+
+SELECT s.name, c.title
+FROM students s
+LEFT JOIN enrollments e ON e.student_id = s.id
+LEFT JOIN courses c ON e.course_id = c.id
+WHERE e.id IS NULL;</pre></div><p>ئەنجامەکە تەنها <code>Rebin</code> ە، چونکە هیچ تۆمارکردنێکی نییە.</p><h3>JOIN لەگەڵ GROUP BY</h3><p>JOIN و فەرمانە کۆکەرەوەکان پێکەوە زۆر بەهێزن. بۆ نموونە تێکڕای نمرە و ژمارەی قوتابیان بۆ هەر کۆرسێک:</p><div class="code-box"><div class="code-head"><span>sql</span></div><pre>SELECT c.title, COUNT(*) AS students, AVG(e.grade) AS avg_grade
+FROM courses c
+JOIN enrollments e ON e.course_id = c.id
+GROUP BY c.id, c.title
+ORDER BY avg_grade DESC;</pre></div><p>دوو جۆری تریش هەن، <code>RIGHT JOIN</code> و <code>FULL JOIN</code>، بەڵام SQLite تەنها لە وەشانە نوێیەکانیدا (٣.٣٩ بەرەو سەر) پشتگیریان دەکات. <code>LEFT JOIN</code> بۆ هەموو پێویستییەکی سەرەتایی بەسە.</p><div class="tip">💡 بیرت بێت <code>ON</code> بنووسیت. ئەگەر لەبیرت بچێت، ڕیزەکان لەگەڵ یەکتر تێکەڵ دەبن و ئەنجامێکی زۆر گەورە و بێمانا دەگەڕێتەوە.</div><div class="tip">💡 ناوی کورتی <code>s</code> و <code>c</code> و <code>e</code> ڕێکخستنی کۆدەکەت ئاسان دەکات. بەڵام ناوی مانادار وەک <code>st</code> یان <code>crs</code> یش دەتوانن بن.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>پرسیارێک بنووسە کە ناوی قوتابی و ناوی کۆرس و نمرەکەی پیشان بدات. ئینجا بە <code>LEFT JOIN</code> ئەو قوتابییانە بدۆزەرەوە کە هیچ کۆرسێکیان وەرنەگرتووە. لە کۆتاییدا تێکڕای نمرە بۆ هەر کۆرسێک بدۆزەرەوە.</p></div>
+    <details class="quiz-box"><summary>🧪 <code>LEFT JOIN</code> چی دەگەڕێنێتەوە؟</summary><ul><li>هەموو ڕیزەکانی خشتەی چەپ، لەگەڵ NULL کاتێک لای ڕاست هاوتا نییە ✅</li><li>تەنها ڕیزە هاوتاکان</li><li>تەنها ڕیزە هاوتانەبووەکانی لای ڕاست</li><li>هیچ ڕیزێک نا</li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-10"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 10</span><span class="meta">⏱ ٤٠ خولەک</span><span class="meta">⭐ ئاستی ناوەندی</span></div>
+    <h2>١٠. پڕۆژەی کۆتایی: داتابەیسی کتێبخانە</h2>
+    <h3>پلاندانان</h3><p>ئێستا هەموو شتێکمان فێربوو. با داتابەیسێکی بچووکی کتێبخانە دروست بکەین. سەرەتا بیر دەکەینەوە: چ شتێک دەمانەوێت هەڵیبگرین؟</p><ul><li><strong>authors</strong> نووسەرەکان.</li><li><strong>books</strong> کتێبەکان. هەر کتێبێک یەک نووسەری هەیە (یەک بۆ زۆر).</li><li><strong>members</strong> ئەندامانی کتێبخانە.</li><li><strong>loans</strong> قەرزکردنەکان. ئەمە خشتەی ناوەندییە و ئەندام و کتێب پێکەوە دەبەستێتەوە (زۆر بۆ زۆر).</li></ul><h3>دروستکردنی خشتەکان و داتا</h3><div class="code-box"><div class="code-head"><span>sql</span></div><pre>PRAGMA foreign_keys = ON;
+
+CREATE TABLE authors (
+  id INTEGER PRIMARY KEY,
+  name TEXT NOT NULL,
+  country TEXT
+);
+
+CREATE TABLE books (
+  id INTEGER PRIMARY KEY,
+  title TEXT NOT NULL,
+  author_id INTEGER NOT NULL,
+  year INTEGER,
+  FOREIGN KEY (author_id) REFERENCES authors(id)
+);
+
+CREATE TABLE members (
+  id INTEGER PRIMARY KEY,
+  name TEXT NOT NULL,
+  joined DATE
+);
+
+CREATE TABLE loans (
+  id INTEGER PRIMARY KEY,
+  book_id INTEGER NOT NULL,
+  member_id INTEGER NOT NULL,
+  loan_date DATE NOT NULL,
+  return_date DATE,
+  FOREIGN KEY (book_id) REFERENCES books(id),
+  FOREIGN KEY (member_id) REFERENCES members(id)
+);
+
+INSERT INTO authors (id, name, country) VALUES
+  (1, 'Sherko Bekas', 'Kurdistan'),
+  (2, 'Orhan Pamuk', 'Turkey'),
+  (3, 'George Orwell', 'UK');
+
+INSERT INTO books (id, title, author_id, year) VALUES
+  (1, 'The Stone', 1, 1990),
+  (2, 'Snow', 2, 2002),
+  (3, 'My Name Is Red', 2, 1998),
+  (4, '1984', 3, 1949);
+
+INSERT INTO members (id, name, joined) VALUES
+  (1, 'Ara', '2025-01-10'),
+  (2, 'Shilan', '2025-02-03'),
+  (3, 'Karwan', '2025-03-15');
+
+INSERT INTO loans (id, book_id, member_id, loan_date, return_date) VALUES
+  (1, 2, 1, '2025-04-01', '2025-04-15'),
+  (2, 4, 1, '2025-04-20', NULL),
+  (3, 4, 2, '2025-03-01', '2025-03-10'),
+  (4, 1, 3, '2025-04-22', NULL);</pre></div><p>لە <code>loans</code> دا <code>return_date</code> ڕێگە دەدات <code>NULL</code> بێت. <code>NULL</code> واتە کتێبەکە هێشتا نەگەڕاوەتەوە.</p><h3>پرسیارەکان</h3><p>کتێبەکان لەگەڵ ناوی نووسەرەکانیان:</p><div class="code-box"><div class="code-head"><span>sql</span></div><pre>SELECT b.title, a.name AS author, b.year
+FROM books b
+JOIN authors a ON b.author_id = a.id
+ORDER BY b.year;</pre></div><p>ئەو کتێبانەی ئێستا قەرز کراون و نەگەڕاونەتەوە:</p><div class="code-box"><div class="code-head"><span>sql</span></div><pre>SELECT b.title, m.name AS borrower, l.loan_date
+FROM loans l
+JOIN books b ON l.book_id = b.id
+JOIN members m ON l.member_id = m.id
+WHERE l.return_date IS NULL;</pre></div><p>ژمارەی کتێبەکانی هەر نووسەرێک، تەنانەت ئەوانەی کتێبیان نییە:</p><div class="code-box"><div class="code-head"><span>sql</span></div><pre>SELECT a.name, COUNT(b.id) AS book_count
+FROM authors a
+LEFT JOIN books b ON b.author_id = a.id
+GROUP BY a.id, a.name
+ORDER BY book_count DESC;</pre></div><p>ئەو کتێبانەی بەلایەنی کەمەوە دوو جار قەرز کراون:</p><div class="code-box"><div class="code-head"><span>sql</span></div><pre>SELECT b.title, COUNT(*) AS times_borrowed
+FROM loans l
+JOIN books b ON l.book_id = b.id
+GROUP BY b.id, b.title
+HAVING COUNT(*) &gt;= 2;</pre></div><p>گەڕانەوەی کتێبێک تۆمار بکە:</p><div class="code-box"><div class="code-head"><span>sql</span></div><pre>UPDATE loans SET return_date = '2025-05-01' WHERE id = 4;</pre></div><p>بیرت بێت: ڕێک وەک وانەی شەشەم، <code>WHERE</code> ی <code>UPDATE</code> لەبیر مەکە.</p><h3>دوا قسە</h3><p>پیرۆزە! ئێستا دەتوانیت داتابەیس دیزاین بکەیت، داتا زیاد و بگۆڕیت و بسڕیتەوە، و بە <code>JOIN</code> و <code>GROUP BY</code> پرسیاری ئاڵۆز بکەیت. هەنگاوی داهاتوو ئەوەیە لەگەڵ زمانێکی وەک Python یان JavaScript SQL بەکار بێنیت بۆ ئەوەی ئەپێکی ڕاستەقینە دروست بکەیت.</p><div class="tip">💡 پێش نووسینی کۆد، هەمیشە لەسەر کاغەز بیر بکەرەوە: چ خشتەیەک دەوێت و چ پەیوەندییەک لە نێوانیاندا هەیە.</div><div class="tip">💡 بۆ ئەوەی باش فێر بیت، دیزاینی داتابەیسی خۆت دروست بکە، وەک فرۆشگا یان یانەی وەرزشی، و ٥ پرسیاری جیاواز بنووسە.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>ئەم کۆدە بە تەواوی لە SQLite جێبەجێ بکە. ئینجا خۆت دوو کتێبی نوێ و ئەندامێکی نوێ زیاد بکە، قەرزێکی نوێ تۆمار بکە، و پرسیارێک بنووسە کە ناوی ئەو کتێبانە پیشان بدات کە هێشتا گەڕێنراونەتەوە نین.</p></div>
+    <details class="quiz-box"><summary>🧪 لە پڕۆژەی کتێبخانەکەدا بۆچی خشتەی <code>loans</code> پێویستە؟</summary><ul><li>چونکە ئەندام چەند کتێبێک قەرز دەکات و کتێب چەند جارێک قەرز دەکرێت، واتە پەیوەندی زۆر بۆ زۆرە ✅</li><li>بۆ ئەوەی ناوی ئەندام دووبارە بکرێتەوە</li><li>بۆ ڕیزکردنی کتێبەکان</li><li>چونکە هەموو داتابەیسێک دەبێت خشتەی ناوەندی هەبێت</li></ul></details>
+  </div></article>
+  <div class="cta-row"><a class="action-btn" href="../course.html?c=sql">پێشکەوتنی خۆت پاشەکەوت بکە ←</a><a class="action-btn secondary" href="../index.html">گەڕانەوە بۆ ماڵەوە</a></div>
+</main>
+<footer>زانستی تەکنەلۆژیا · فێربوون بێ سنوورە ❤️</footer>
+</body>
+</html>
