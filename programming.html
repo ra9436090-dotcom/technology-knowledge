@@ -1,10 +1,11 @@
 
 <!DOCTYPE html>
-<html lang="ku" dir="rtl">
+<html lang="ckb" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#100407">
+<meta name="description" content="فێربوونی پرۆگرامسازی لە سفرەوە: HTML، CSS، JavaScript و زیاتر، بە وانەی هەنگاو بە هەنگاو و ئەرکی کرداری.">
 <title>ئەکادیمیای پرۆگرامسازی | زانستی تەکنەلۆژیا</title>
 
 <style>
@@ -278,6 +279,16 @@ footer{
   color:var(--muted);font-size:12px;
 }
 
+pre,code{direction:ltr;text-align:left;unicode-bidi:plaintext}
+#toast{
+  position:fixed;bottom:24px;left:50%;
+  transform:translate(-50%,30px);opacity:0;pointer-events:none;
+  background:#230b12;border:1px solid var(--red);color:var(--text);
+  padding:12px 20px;border-radius:14px;font-size:14px;
+  box-shadow:var(--glow);transition:.3s;z-index:200;max-width:90%;text-align:center;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
 @media(max-width:1050px){
   .courses{grid-template-columns:repeat(3,1fr)}
   .dashboard{grid-template-columns:220px minmax(0,1fr)}
@@ -334,7 +345,7 @@ footer{
     <a href="index.html">ماڵەوە</a>
     <a href="computer.html">کۆمپیوتەر</a>
     <a href="programming.html" class="active">پرۆگرامسازی</a>
-    <a href="index.html#exams">تاقیکردنەوەکان</a>
+    <a href="quizzes.html">تاقیکردنەوەکان</a>
   </nav>
 </header>
 
@@ -1092,7 +1103,7 @@ body:`
 <div class="tip">ئەمە کۆتایی HTML نییە؛ ئەمە بنەمایەکی بەهێزە بۆ چوونە قۆناغی CSS و دروستکردنی وێبسایتی پیشەیی.</div>
 `,
 practice:`پڕۆژەی ماڵپەڕی ناساندنی خۆت دروست بکە. پێویستە header و nav و main و section و footer و وێنە و لینک و فۆڕمی تێدا بێت. هەموو شتێک لە وێبگەڕدا تاقی بکەرەوە.`
-}
+},
 
 {
   title: "٢١. پێکهاتەی پێشکەوتووی HTML5",
@@ -1425,7 +1436,7 @@ content="width=device-width, initial-scale=1.0"&gt;</code></pre>
 <head>
   <meta charset="UTF-8">
   <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <script src="script.js" defer><\/script>
   <title>پەڕەی من</title>
 </head>
 <body>
@@ -1541,9 +1552,23 @@ function toggleMenu(){
   document.getElementById('nav').classList.toggle('show');
 }
 
+function showToast(text){
+  let t = document.getElementById('toast');
+  if(!t){
+    t = document.createElement('div');
+    t.id = 'toast';
+    t.setAttribute('role','status');
+    document.body.appendChild(t);
+  }
+  t.textContent = text;
+  t.classList.add('show');
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(()=>t.classList.remove('show'), 3000);
+}
+
 function selectCourse(name){
   if(name !== 'HTML'){
-    alert('بەشی ' + name + ' لە قۆناغی داهاتوودا دەکرێتەوە. ئێستا لە HTML دەست پێ دەکەین ❤️');
+    showToast('بەشی ' + name + ' بەم زووانە دەکرێتەوە. ئێستا لە HTML دەست پێ دەکەین ❤️');
     return;
   }
   document.getElementById('lessonContent').scrollIntoView({behavior:'smooth'});
@@ -1571,7 +1596,7 @@ function renderLessons(){
   updateProgress();
 }
 
-function openLesson(index){
+function openLesson(index, scroll = true){
   if(index < 0 || index >= lessons.length) return;
 
   currentLesson = index;
@@ -1581,18 +1606,18 @@ function openLesson(index){
     <article class="lesson-body">
       <div class="lesson-meta">
         <span class="meta">📘 وانەی ${index+1}</span>
-        <span class="meta">⏱ ${lesson.time}</span>
-        <span class="meta">⭐ ئاستی سەرەتایی</span>
+        <span class="meta">⏱ ${lesson.time || lesson.duration || ""}</span>
+        <span class="meta">⭐ ئاستی ${lesson.level || "سەرەتایی"}</span>
       </div>
 
       <h2>${lesson.title}</h2>
 
       ${lesson.body}
 
-      <div class="practice">
+      ${lesson.practice ? `<div class="practice">
         <h3>🛠️ ئەرکی کرداری</h3>
         <p>${lesson.practice}</p>
-      </div>
+      </div>` : ''}
 
       <div class="lesson-actions">
         <button class="action-btn secondary"
@@ -1616,10 +1641,12 @@ function openLesson(index){
   `;
 
   renderLessons();
-  document.getElementById('lessonContent').scrollIntoView({
-    behavior:'smooth',
-    block:'start'
-  });
+  if(scroll){
+    document.getElementById('lessonContent').scrollIntoView({
+      behavior:'smooth',
+      block:'start'
+    });
+  }
 
   try {
     localStorage.setItem('programmingHTMLLastLesson',index);
@@ -1636,7 +1663,7 @@ function markComplete(index){
     );
   } catch(e){}
 
-  openLesson(index);
+  openLesson(index, false);
 }
 
 function updateProgress(){
@@ -1683,9 +1710,10 @@ function fallbackCopy(code,button){
 renderLessons();
 
 try{
-  const last = Number(localStorage.getItem('programmingHTMLLastLesson'));
-  if(Number.isInteger(last) && last >= 0 && last < lessons.length){
-    openLesson(last);
+  const saved = localStorage.getItem('programmingHTMLLastLesson');
+  const last = Number(saved);
+  if(saved !== null && Number.isInteger(last) && last >= 0 && last < lessons.length){
+    openLesson(last, false);
   }
 }catch(e){}
 
