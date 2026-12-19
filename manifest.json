@@ -1,11 +1,25 @@
+
 {
   "name": "زانستی تەکنەلۆژیا",
   "short_name": "زانستی تەکنەلۆژیا",
   "description": "فێربوونی تەکنەلۆژیا لە سفرەوە تا لوتکە",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#100006",
   "theme_color": "#100006",
   "lang": "ku",
-  "dir": "rtl"
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }
