@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100407">
+<meta name="description" content="وانەی هەنگاو بە هەنگاو بە زمانی کوردی لە زانستی تەکنەلۆژیا.">
+<title>وانەکان | زانستی تەکنەلۆژیا</title>
+<link rel="stylesheet" href="course.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <div class="brand-icon">⌘</div>
+    <div>
+      <h2>زانستی تەکنەلۆژیا</h2>
+      <p>فێربوون · دروستکردن · داهێنان</p>
+    </div>
+  </a>
+
+  <button class="menu-btn" onclick="toggleMenu()" aria-label="مینیو">☰</button>
+
+  <nav class="nav" id="nav">
+    <a href="index.html">ماڵەوە</a>
+    <a href="programming.html">پرۆگرامسازی</a>
+    <a href="computer.html">کۆمپیوتەر</a>
+    <a href="course.html?c=ai">زیرەکی دەستکرد</a>
+    <a href="course.html?c=network">تۆڕ</a>
+    <a href="quizzes.html">تاقیکردنەوەکان</a>
+  </nav>
+</header>
+
+<main class="container">
+
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <h1 id="courseTitle">بارکردن...</h1>
+    <p id="courseDesc"></p>
+    <div class="hero-stats" id="heroStats"></div>
+  </div>
+  <div class="hero-art" id="courseIcon">〈/〉</div>
+</section>
+
+<div class="section-title">
+  <h2 id="academyTitle">وانەکان</h2>
+  <span>📚</span>
+</div>
+
+<section class="dashboard">
+
+  <aside class="panel left-panel">
+    <div class="panel-head">🏆 پێشکەوتنی تۆ</div>
+    <div class="progress-panel">
+      <div class="progress-circle" id="progressCircle">
+        <strong id="progressPercent">0%</strong>
+      </div>
+      <p id="progressText"></p>
+      <button class="action-btn secondary" id="resetBtn" style="margin-top:10px;font-size:11px;padding:7px 12px">سفرکردنەوەی پێشکەوتن</button>
+    </div>
+  </aside>
+
+  <section class="panel lesson-content" id="lessonContent">
+    <div class="loading">وانەکان بار دەکرێن...</div>
+  </section>
+
+  <aside class="panel right-panel">
+    <div class="panel-head">📖 لیستی وانەکان</div>
+    <div class="lesson-list" id="lessonList"></div>
+  </aside>
+
+</section>
+
+<div class="section-title">
+  <h2>کۆرسەکانی تر</h2>
+  <span>⭐</span>
+</div>
+<section class="more-courses" id="moreCourses"></section>
+
+</main>
+
+<footer>
+  زانستی تەکنەلۆژیا · فێربوون بێ سنوورە ❤️
+</footer>
+
+<div id="toast" role="status"></div>
+
+<script src="course.js"></script>
+</body>
+</html>

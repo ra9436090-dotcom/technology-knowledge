@@ -1,0 +1,255 @@
+/* Shared course engine.  Lessons live in courses/<id>.md  (see courses/FORMAT.md) */
+
+const COURSES = {
+  css:        { file:'courses/css.md',        icon:'🎨', title:'CSS',               desc:'دیزاین و جوانکاری وێبسایت: ڕەنگ، فۆنت، Flexbox، Grid و ڕیسپۆنسیڤ.', group:'programming' },
+  javascript: { file:'courses/javascript.md', icon:'⚡', title:'JavaScript',        desc:'پرۆگرامسازیی وێب: گۆڕاو، فەنکشن، DOM و دروستکردنی پەڕەی کارلێککار.', group:'programming' },
+  python:     { file:'courses/python.md',     icon:'🐍', title:'Python',            desc:'زمانی ئاسان و بەهێز بۆ ئۆتۆمەیشن، داتا و زیرەکی دەستکرد.', group:'programming' },
+  sql:        { file:'courses/sql.md',        icon:'🗄️', title:'SQL',               desc:'بەڕێوەبردنی داتابەیس: خوێندنەوە، زیادکردن، نوێکردنەوە و پەیوەستکردنی خشتەکان.', group:'programming' },
+  php:        { file:'courses/php.md',        icon:'🐘', title:'PHP',               desc:'دروستکردنی سیستەمی وێب لە لای سێرڤەر: فۆڕم، داتابەیس و ئاسایش.', group:'programming' },
+  ai:         { file:'courses/ai.md',         icon:'🧠', title:'زیرەکی دەستکرد',    desc:'لە بنەماوە تا مۆدێلە زمانییەکان: فێربوونی ئامێر، داتا، ئەخلاق و بەکارهێنانی AI.', group:'other' },
+  network:    { file:'courses/network.md',    icon:'🌐', title:'تۆڕ و ئینتەرنێت',   desc:'تۆڕی کۆمپیوتەر لە سفرەوە: IP، DNS، Wi-Fi، پرۆتۆکۆڵەکان و ئاسایشی تۆڕ.', group:'other' }
+};
+
+const params = new URLSearchParams(location.search);
+const courseId = COURSES[params.get('c')] ? params.get('c') : 'css';
+const course = COURSES[courseId];
+const KEY = 'course:' + courseId;
+
+let lessons = [];
+let completed = new Set();
+let currentLesson = -1;
+
+/* ---------- helpers ---------- */
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function inline(s){
+  s = esc(s);
+  s = s.replace(/`([^`]+)`/g,'<code>$1</code>');
+  s = s.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+  return s;
+}
+function toggleMenu(){ document.getElementById('nav').classList.toggle('show'); }
+function showToast(text){
+  const t = document.getElementById('toast');
+  t.textContent = text; t.classList.add('show');
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(()=>t.classList.remove('show'), 2600);
+}
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY) || '{}'); }catch(e){ return {}; } }
+function save(extra){
+  try{
+    const old = load();
+    localStorage.setItem(KEY, JSON.stringify(Object.assign(old, { done:[...completed] }, extra||{})));
+  }catch(e){}
+}
+
+/* ---------- markdown-ish parser ---------- */
+function parseCourse(text){
+  const out = [];
+  let cur = null, para = [], list = null, code = null;
+
+  const flushPara = ()=>{ if(para.length){ cur.html += '<p>'+inline(para.join(' '))+'</p>'; para = []; } };
+  const flushList = ()=>{ if(list){ const t = list.type; cur.html += '<'+t+'>'+list.items.map(i=>'<li>'+inline(i)+'</li>').join('')+'</'+t+'>'; list = null; } };
+  const flush = ()=>{ flushPara(); flushList(); };
+
+  for(const raw of text.replace(/\r/g,'').split('\n')){
+    if(code){
+      if(raw.trim().startsWith('```')){
+        cur.html += '<div class="code-box"><div class="code-head"><span>'+esc(code.lang||'code')+'</span>'
+                 + '<button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div><pre>'
+                 + esc(code.lines.join('\n'))+'</pre></div>';
+        code = null;
+      } else code.lines.push(raw);
+      continue;
+    }
+    const line = raw.trim();
+    let m;
+    if((m = line.match(/^# (.+)/))){
+      flush();
+      cur = { title:m[1], time:'', level:'سەرەتایی', practice:'', quiz:null, html:'' };
+      out.push(cur);
+      continue;
+    }
+    if(!cur) continue;                       // ignore anything before the first lesson
+    if(line.startsWith('```')){ flush(); code = { lang:line.slice(3).trim(), lines:[] }; continue; }
+    if((m = line.match(/^@(time|level|practice|quiz):\s*(.*)$/))){
+      flush();
+      if(m[1]==='quiz'){
+        const parts = m[2].split('|').map(x=>x.trim()).filter(Boolean);
+        if(parts.length >= 3){
+          const opts = parts.slice(1).map(p=>({ text:p.replace(/^\*/,''), right:p.startsWith('*') }));
+          cur.quiz = { q:parts[0], opts };
+        }
+      } else cur[m[1]] = m[2];
+      continue;
+    }
+    if(line === ''){ flush(); continue; }
+    if((m = line.match(/^###\s+(.+)/))){ flush(); cur.html += '<h3>'+inline(m[1])+'</h3>'; continue; }
+    if((m = line.match(/^>\s?(.*)/))){ flush(); cur.html += '<div class="tip">💡 '+inline(m[1])+'</div>'; continue; }
+    if((m = line.match(/^[-*]\s+(.+)/))){
+      flushPara();
+      if(!list || list.type!=='ul'){ flushList(); list = { type:'ul', items:[] }; }
+      list.items.push(m[1]); continue;
+    }
+    if((m = line.match(/^\d+[.)]\s+(.+)/))){
+      flushPara();
+      if(!list || list.type!=='ol'){ flushList(); list = { type:'ol', items:[] }; }
+      list.items.push(m[1]); continue;
+    }
+    flushList(); para.push(line);
+  }
+  flush();
+  return out;
+}
+
+/* ---------- rendering ---------- */
+function renderLessons(){
+  const list = document.getElementById('lessonList');
+  list.innerHTML = '';
+  lessons.forEach((l,i)=>{
+    const b = document.createElement('button');
+    b.className = 'lesson-item' + (i===currentLesson?' active':'') + (completed.has(i)?' done':'');
+    b.innerHTML = '<span class="lesson-number">'+(completed.has(i)?'✓':i+1)+'</span><span>'+inline(l.title)+'</span>';
+    b.onclick = ()=>openLesson(i);
+    list.appendChild(b);
+  });
+  updateProgress();
+}
+
+function updateProgress(){
+  const total = lessons.length || 1;
+  const pct = Math.round(completed.size/total*100);
+  document.getElementById('progressPercent').textContent = pct+'%';
+  document.getElementById('progressText').textContent = completed.size+' لە '+lessons.length+' وانە تەواو کراوە';
+  document.getElementById('progressCircle').style.background =
+    'conic-gradient(var(--red) '+(pct*3.6)+'deg,#45202b '+(pct*3.6)+'deg)';
+}
+
+function quizHTML(q){
+  return '<div class="quiz-box"><h3>🧪 پرسیاری خێرا</h3><p>'+inline(q.q)+'</p>'
+    + q.opts.map((o,i)=>'<button class="quiz-opt" data-i="'+i+'">'+inline(o.text)+'</button>').join('')
+    + '<div class="quiz-msg" id="quizMsg"></div></div>';
+}
+
+function openLesson(i, scroll=true){
+  if(i<0 || i>=lessons.length) return;
+  currentLesson = i;
+  const l = lessons[i];
+  const last = i===lessons.length-1;
+
+  document.getElementById('lessonContent').innerHTML =
+    '<article class="lesson-body">'
+    + '<div class="lesson-meta"><span class="meta">📘 وانەی '+(i+1)+'</span>'
+    + (l.time?'<span class="meta">⏱ '+inline(l.time)+'</span>':'')
+    + '<span class="meta">⭐ ئاستی '+inline(l.level)+'</span></div>'
+    + '<h2>'+inline(l.title)+'</h2>'
+    + l.html
+    + (l.practice?'<div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>'+inline(l.practice)+'</p></div>':'')
+    + (l.quiz?quizHTML(l.quiz):'')
+    + '<div class="lesson-actions">'
+    + '<button class="action-btn secondary" id="prevBtn" '+(i===0?'disabled':'')+'>← وانەی پێشوو</button>'
+    + '<button class="action-btn" id="doneBtn">'+(completed.has(i)?'✓ وانەکە تەواوە':'تەواوکردنی وانە ✓')+'</button>'
+    + '<button class="action-btn secondary" id="nextBtn" '+(last?'disabled':'')+'>وانەی دواتر ←</button>'
+    + '</div></article>';
+
+  document.getElementById('prevBtn').onclick = ()=>openLesson(i-1);
+  document.getElementById('nextBtn').onclick = ()=>openLesson(i+1);
+  document.getElementById('doneBtn').onclick = ()=>{
+    const wasDone = completed.has(i);
+    if(wasDone) completed.delete(i); else completed.add(i);
+    save({ last:i });
+    openLesson(i,false);
+    if(!wasDone){
+      if(completed.size===lessons.length) showToast('🎉 پیرۆزە! هەموو وانەکانت تەواو کرد');
+      else showToast('✓ وانەکە تەواو کرا');
+    }
+  };
+  document.querySelectorAll('.quiz-opt').forEach(btn=>{
+    btn.onclick = ()=>{
+      const opt = l.quiz.opts[+btn.dataset.i];
+      document.querySelectorAll('.quiz-opt').forEach((b,k)=>{
+        b.disabled = true;
+        if(l.quiz.opts[k].right) b.classList.add('right');
+      });
+      if(!opt.right) btn.classList.add('wrong');
+      const msg = document.getElementById('quizMsg');
+      msg.textContent = opt.right ? '✅ ڕاستە! زۆر باشە.' : '❌ نەخێر، وەڵامی ڕاست بە سەوز دیاری کراوە.';
+    };
+  });
+
+  renderLessons();
+  save({ last:i });
+  if(scroll) document.getElementById('lessonContent').scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+function welcomeHTML(){
+  return '<div class="lesson-welcome"><h2>بەخێربێیت بۆ کۆرسی '+inline(course.title)+' ❤️</h2>'
+    + '<p>ئەگەر پێشتر هیچت نەزانیبێت، کێشە نییە. وانەکان بە ڕیزبەندی بخوێنە، کۆدەکان خۆت تاقی بکەرەوە، و لە کۆتایی هەر وانەیەک پرسیارە خێراکە وەڵام بدەوە.</p>'
+    + '<div class="tip">💡 پێشکەوتنەکەت لەسەر ئەم ئامێرە پاشەکەوت دەکرێت.</div>'
+    + '<button class="action-btn" id="startBtn">دەست پێکردن ←</button></div>';
+}
+
+function copyCode(button){
+  const code = button.closest('.code-box').querySelector('pre').textContent;
+  const ok = ()=>{ button.textContent='کۆپی کرا ✓'; setTimeout(()=>button.textContent='کۆپی',1500); };
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(code).then(ok).catch(()=>fallbackCopy(code,ok));
+  } else fallbackCopy(code,ok);
+}
+function fallbackCopy(code,ok){
+  const a = document.createElement('textarea');
+  a.value = code; document.body.appendChild(a); a.select();
+  try{ document.execCommand('copy'); ok(); }catch(e){}
+  a.remove();
+}
+
+function renderMore(){
+  const box = document.getElementById('moreCourses');
+  const links = [
+    ['programming.html','🌐','HTML','بنەمای دروستکردنی وێبسایت'],
+    ...Object.entries(COURSES).filter(([id])=>id!==courseId).map(([id,c])=>['course.html?c='+id,c.icon,c.title,c.desc.split(':')[0]]),
+    ['computer.html','🖥️','کۆمپیوتەر','پارچە و پێکهاتەکان']
+  ];
+  box.innerHTML = links.map(l=>'<a class="course" href="'+l[0]+'"><div class="course-icon">'+l[1]+'</div><h3>'+l[2]+'</h3><p>'+l[3]+'</p><small>بیکەرەوە ←</small></a>').join('');
+}
+
+/* ---------- start ---------- */
+(async function init(){
+  document.title = course.title + ' | زانستی تەکنەلۆژیا';
+  document.getElementById('courseTitle').innerHTML = 'فێربوونی <span>'+inline(course.title)+'</span>';
+  document.getElementById('courseDesc').textContent = course.desc;
+  document.getElementById('courseIcon').textContent = course.icon;
+  document.getElementById('academyTitle').textContent = 'ئەکادیمیای '+course.title;
+  renderMore();
+
+  try{
+    const res = await fetch(course.file, { cache:'no-cache' });
+    if(!res.ok) throw new Error(res.status);
+    lessons = parseCourse(await res.text());
+    if(!lessons.length) throw new Error('empty');
+  }catch(e){
+    document.getElementById('lessonContent').innerHTML = '<div class="error-box">⚠️ نەتوانرا وانەکان بار بکرێن. ئینتەرنێتەکەت بپشکنە و دووبارە هەوڵ بدەوە.</div>';
+    return;
+  }
+
+  const saved = load();
+  completed = new Set((saved.done||[]).filter(i=>i>=0 && i<lessons.length));
+
+  const mins = lessons.reduce((n,l)=>n+(parseInt(String(l.time).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)),10)||0),0);
+  document.getElementById('heroStats').innerHTML =
+    '<div class="hero-stat"><b>'+lessons.length+'</b>وانە</div>'
+    + (mins?'<div class="hero-stat"><b>'+Math.round(mins/60*10)/10+'</b>کاتژمێر</div>':'')
+    + '<div class="hero-stat"><b>'+lessons.filter(l=>l.quiz).length+'</b>پرسیار</div>';
+
+  document.getElementById('lessonContent').innerHTML = welcomeHTML();
+  document.getElementById('startBtn').onclick = ()=>openLesson(Math.min(saved.last>=0 && saved.last<lessons.length ? saved.last : 0, lessons.length-1));
+  document.getElementById('resetBtn').onclick = ()=>{
+    if(confirm('دڵنیایت دەتەوێت پێشکەوتنەکەت سفر بکەیتەوە؟')){
+      completed = new Set(); save({ last:-1 }); currentLesson = -1;
+      document.getElementById('lessonContent').innerHTML = welcomeHTML();
+      document.getElementById('startBtn').onclick = ()=>openLesson(0);
+      renderLessons();
+    }
+  };
+  renderLessons();
+  if(saved.last>=0 && saved.last<lessons.length) openLesson(saved.last,false);
+})();
