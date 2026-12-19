@@ -1,4 +1,5 @@
-const CACHE_NAME = "technology-knowledge-v2";
+
+const CACHE_NAME = "technology-knowledge-v3";
 
 const FILES_TO_CACHE = [
   "./",
@@ -9,35 +10,54 @@ const FILES_TO_CACHE = [
   "./style.css",
   "./script.js",
   "./manifest.json",
-  "./hero-tech.jpg"
+  "./hero-tech.jpg",
+  "./icon-192.png",
+  "./icon-512.png",
+  "./apple-touch-icon.png"
 ];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(FILES_TO_CACHE))
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(FILES_TO_CACHE))
+      .then(() => self.skipWaiting())
   );
-  self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    )
+      Promise.all(
+        keys
+          .filter((key) => key !== CACHE_NAME)
+          .map((key) => caches.delete(key))
+      )
+    ).then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
-// Network first, so updates show up; fall back to cache when offline.
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
-  event.respondWith(
-    fetch(event.request)
-      .then((response) => {
-        const copy = response.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
+
+  const updateCache = fetch(event.request).then((response) => {
+    if (response && response.ok) {
+      const copy = response.clone();
+      return caches.open(CACHE_NAME).then((cache) => {
+        cache.put(event.request, copy);
         return response;
-      })
-      .catch(() => caches.match(event.request))
+      });
+    }
+    return response;
+  });
+
+  event.waitUntil(updateCache.catch(() => {}));
+
+  event.respondWith(
+    caches.match(event.request).then((cached) => {
+      return cached || updateCache;
+    })
   );
 });
