@@ -10,4 +10,28 @@
   <url>
     <loc>https://zanisti-tech.github.io/computer.html</loc>
   </url>
+  <url>
+    <loc>https://zanisti-tech.github.io/course.html?c=css</loc>
+  </url>
+  <url>
+    <loc>https://zanisti-tech.github.io/course.html?c=javascript</loc>
+  </url>
+  <url>
+    <loc>https://zanisti-tech.github.io/course.html?c=python</loc>
+  </url>
+  <url>
+    <loc>https://zanisti-tech.github.io/course.html?c=sql</loc>
+  </url>
+  <url>
+    <loc>https://zanisti-tech.github.io/course.html?c=php</loc>
+  </url>
+  <url>
+    <loc>https://zanisti-tech.github.io/course.html?c=ai</loc>
+  </url>
+  <url>
+    <loc>https://zanisti-tech.github.io/course.html?c=network</loc>
+  </url>
+  <url>
+    <loc>https://zanisti-tech.github.io/quizzes.html</loc>
+  </url>
 </urlset>

@@ -340,3 +340,5 @@ pre,code{direction:ltr;text-align:left;unicode-bidi:plaintext}
 .nav a{white-space:nowrap}
 @media(max-width:1050px){.more-courses{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){.more-courses{grid-template-columns:repeat(2,1fr);gap:9px}.hero-stat{padding:7px 12px}}
+
+button.course{color:var(--text);font-family:inherit}

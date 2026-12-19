@@ -23,8 +23,11 @@ let currentLesson = -1;
 function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 function inline(s){
   s = esc(s);
-  s = s.replace(/`([^`]+)`/g,'<code>$1</code>');
+  const codes = [];
+  // protect `code` spans first, so characters like * or ** inside them are never treated as bold
+  s = s.replace(/`([^`]+)`/g,(m,c)=>{ codes.push(c); return '\u0000'+(codes.length-1)+'\u0000'; });
   s = s.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+  s = s.replace(/\u0000(\d+)\u0000/g,(m,i)=>'<code>'+codes[+i]+'</code>');
   return s;
 }
 function toggleMenu(){ document.getElementById('nav').classList.toggle('show'); }
