@@ -40,7 +40,7 @@ a {
 /* HEADER */
 
 .header {
-  width: 97%;
+  width: min(1680px, 96%);
   margin: 14px auto;
   padding: 13px 25px;
   min-height: 68px;
@@ -139,21 +139,6 @@ a {
 
 /* HERO ART */
 
-.hero-art {
-  
-.hero-art {
-  width: 100%;
-  min-height: 380px;
-  background-image: url("hero-tech.png");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  border-radius: 24px;
-  overflow: hidden;
-}
-
-}
-
 .tech-glow {
   width: 290px;
   height: 210px;
@@ -210,8 +195,7 @@ a {
 }
 
 .container {
-  width: 95%;
-  max-width: 1400px;
+  width: min(1680px, 94%);
   margin: auto;
 }
 
@@ -565,8 +549,8 @@ footer {
   gap: 35px;
   padding: 55px 35px;
   margin: 35px auto;
-  max-width: 1200px;
-  min-height: 430px;
+  width: min(1680px, 94%);
+  min-height: 480px;
   overflow: hidden;
   border: 1px solid rgba(255, 35, 90, 0.3);
   border-radius: 28px;
@@ -623,7 +607,7 @@ footer {
   width: 100%;
   border-radius: 22px;
   overflow: hidden;
-  background-image: url("hero-tech.png");
+  background-image: url("hero-tech.jpg");
   background-size: cover;
   background-position: center;
   box-shadow: 0 0 35px rgba(255, 0, 70, .2);
@@ -737,4 +721,24 @@ footer {
     padding: 20px 14px;
     min-height: 175px;
   }
+}
+
+
+/* ===== FIT ALL SCREEN SIZES ===== */
+
+html { -webkit-text-size-adjust: 100%; }
+img { max-width: 100%; height: auto; }
+
+@media (min-width: 751px) and (max-width: 1000px) {
+  .courses,
+  .shortcuts { grid-template-columns: repeat(2, 1fr); }
+  .progress-card { grid-template-columns: 1fr auto; }
+  .progress-content { grid-column: 1 / -1; grid-row: 2; }
+}
+
+@media (min-width: 1400px) {
+  body { font-size: 18px; }
+  .hero { min-height: 560px; padding: 70px 55px; }
+  .hero-art { min-height: 420px; }
+  .course-card { min-height: 220px; }
 }

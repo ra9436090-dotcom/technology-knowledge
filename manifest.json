@@ -4,8 +4,8 @@
   "description": "فێربوونی تەکنەلۆژیا لە سفرەوە تا لوتکە",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#800020",
+  "background_color": "#100006",
+  "theme_color": "#100006",
   "lang": "ku",
   "dir": "rtl"
 }
