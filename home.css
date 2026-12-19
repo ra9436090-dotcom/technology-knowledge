@@ -231,6 +231,9 @@ ul,ol{list-style:none}
 .footer{margin-top:56px;border-top:1px solid var(--line);padding:30px 0;text-align:center;color:var(--muted);font-size:13px}
 .footer-in{display:grid;gap:4px;justify-items:center}
 .footer .brand-name{color:var(--text)}
+.footer-links{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;margin:10px 0 6px;max-width:760px}
+.footer-links a{color:var(--muted);font-size:13px}
+.footer-links a:hover{color:#ff8aa6}
 
 .tabbar{
   position:fixed;z-index:60;right:50%;transform:translateX(50%);

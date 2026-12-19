@@ -1,37 +1,47 @@
-
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://zanisti-tech.github.io/</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://zanisti-tech.github.io/programming.html</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://zanisti-tech.github.io/computer.html</loc>
-  </url>
-  <url>
-    <loc>https://zanisti-tech.github.io/course.html?c=css</loc>
-  </url>
-  <url>
-    <loc>https://zanisti-tech.github.io/course.html?c=javascript</loc>
-  </url>
-  <url>
-    <loc>https://zanisti-tech.github.io/course.html?c=python</loc>
-  </url>
-  <url>
-    <loc>https://zanisti-tech.github.io/course.html?c=sql</loc>
-  </url>
-  <url>
-    <loc>https://zanisti-tech.github.io/course.html?c=php</loc>
-  </url>
-  <url>
-    <loc>https://zanisti-tech.github.io/course.html?c=ai</loc>
-  </url>
-  <url>
-    <loc>https://zanisti-tech.github.io/course.html?c=network</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://zanisti-tech.github.io/quizzes.html</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://zanisti-tech.github.io/learn/css.html</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://zanisti-tech.github.io/learn/javascript.html</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://zanisti-tech.github.io/learn/python.html</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://zanisti-tech.github.io/learn/sql.html</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://zanisti-tech.github.io/learn/php.html</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://zanisti-tech.github.io/learn/ai.html</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://zanisti-tech.github.io/learn/network.html</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
 </urlset>

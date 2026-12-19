@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100407">
+<title>فێربوونی CSS بە کوردی | 12 وانە - زانستی تەکنەلۆژیا</title>
+<meta name="description" content="فێربوونی CSS بە کوردی: ڕەنگ، فۆنت، Box Model، Flexbox، Grid و ڕیسپۆنسیڤ لە سفرەوە، بە نموونەی کۆد و ئەرکی کرداری.">
+<meta name="keywords" content="CSS, فێربوونی CSS، دیزاینی وێب، Flexbox, Grid">
+<link rel="canonical" href="https://zanisti-tech.github.io/learn/css.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="فێربوونی CSS بە کوردی | 12 وانە - زانستی تەکنەلۆژیا">
+<meta property="og:description" content="فێربوونی CSS بە کوردی: ڕەنگ، فۆنت، Box Model، Flexbox، Grid و ڕیسپۆنسیڤ لە سفرەوە، بە نموونەی کۆد و ئەرکی کرداری.">
+<meta property="og:url" content="https://zanisti-tech.github.io/learn/css.html">
+<meta property="og:image" content="https://zanisti-tech.github.io/hero-tech.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../icon-192.png">
+<link rel="stylesheet" href="../course.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"فێربوونی CSS بە کوردی","description":"فێربوونی CSS بە کوردی: ڕەنگ، فۆنت، Box Model، Flexbox، Grid و ڕیسپۆنسیڤ لە سفرەوە، بە نموونەی کۆد و ئەرکی کرداری.","inLanguage":"ckb","url":"https://zanisti-tech.github.io/learn/css.html","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"زانستی تەکنەلۆژیا","sameAs":"https://zanisti-tech.github.io/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","courseWorkload":"PT5H"}}</script>
+<style>.panel{margin:0 0 18px}.toc{padding:20px 26px;line-height:2.2}.toc ol{list-style:none;padding:0;color:#d8c5ca}.toc a{color:#ff9bad}.toc a:hover{color:#fff}.cta-row{margin:22px 0;display:flex;gap:10px;flex-wrap:wrap}.cta-row a{display:inline-block}details.quiz-box summary{cursor:pointer;font-weight:700;color:#ffc2cd}details.quiz-box ul{padding-right:22px;margin-top:10px;color:#e8d4da}.hero{grid-template-columns:1fr}</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><div class="brand-icon">⌘</div><div><h2>زانستی تەکنەلۆژیا</h2><p>فێربوون · دروستکردن · داهێنان</p></div></a>
+  <button class="menu-btn" onclick="document.getElementById('nav').classList.toggle('show')" aria-label="مینیو">☰</button>
+  <nav class="nav" id="nav">
+    <a href="../index.html">ماڵەوە</a>
+    <a href="../programming.html">پرۆگرامسازی</a>
+    <a href="../computer.html">کۆمپیوتەر</a>
+    <a href="../learn/ai.html">زیرەکی دەستکرد</a>
+    <a href="../learn/network.html">تۆڕ</a>
+    <a href="../quizzes.html">تاقیکردنەوەکان</a>
+  </nav>
+</header>
+<main class="container">
+  <section class="hero">
+    <div class="hero-content">
+      <h1>فێربوونی <span>CSS</span> بە کوردی 🎨</h1>
+      <p>فێربوونی CSS بە کوردی: ڕەنگ، فۆنت، Box Model، Flexbox، Grid و ڕیسپۆنسیڤ لە سفرەوە، بە نموونەی کۆد و ئەرکی کرداری.</p>
+      <div class="hero-stats"><div class="hero-stat"><b>12</b>وانە</div><div class="hero-stat"><b>12</b>پرسیار</div><div class="hero-stat"><b>بەخۆڕایی</b>بۆ هەمووان</div></div>
+      <div class="cta-row"><a class="action-btn" href="../course.html?c=css">🚀 دەستپێکردن بە شێوەی کارلێککار (پێشکەوتن و پرسیار)</a></div>
+    </div>
+  </section>
+  <nav class="panel toc" aria-label="ناوەڕۆک"><h2 style="font-size:20px;margin-bottom:6px">ناوەڕۆکی کۆرس</h2>
+    <ol>
+      <li><a href="#lesson-1">١. CSS چییە؟</a></li>
+      <li><a href="#lesson-2">٢. Selector ەکان</a></li>
+      <li><a href="#lesson-3">٣. ڕەنگ و یەکە و فۆنت</a></li>
+      <li><a href="#lesson-4">٤. Box Model</a></li>
+      <li><a href="#lesson-5">٥. Display و Position</a></li>
+      <li><a href="#lesson-6">٦. Flexbox</a></li>
+      <li><a href="#lesson-7">٧. CSS Grid</a></li>
+      <li><a href="#lesson-8">٨. Responsive Design و Media Query</a></li>
+      <li><a href="#lesson-9">٩. Transition و Animation</a></li>
+      <li><a href="#lesson-10">١٠. CSS Variables</a></li>
+      <li><a href="#lesson-11">١١. Pseudo-class و Pseudo-element</a></li>
+      <li><a href="#lesson-12">١٢. پڕۆژەی کۆتایی: Landing Page</a></li>
+    </ol>
+  </nav>
+
+  <article class="panel" id="lesson-1"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 1</span><span class="meta">⏱ ٢٠ خولەک</span><span class="meta">⭐ ئاستی سەرەتایی</span></div>
+    <h2>١. CSS چییە؟</h2>
+    <h3>CSS چییە؟</h3><p>CSS کورتکراوەی <strong>Cascading Style Sheets</strong> ە. ئەگەر HTML ئێسک و پێکهاتەی لاپەڕەی وێب بێت، CSS جل و بەرگ و ڕازاندنەوەکەیەتی. بە CSS ڕەنگ، قەبارەی نووسین، بۆشایی، شوێنی ئێلێمێنتەکان و زۆر شتی تر دیاری دەکەیت. بەبێ CSS هەموو لاپەڕەکان سادە و سپی و ڕووت دەبن.</p><h3>ڕستەسازی بنەڕەتی</h3><p>هەر یاسایەکی CSS سێ بەشی هەیە: <strong>selector</strong> کە دیاری دەکات کام ئێلێمێنت، <strong>property</strong> کە دیاری دەکات چی بگۆڕێت، و <strong>value</strong> کە دیاری دەکات بۆ چی بگۆڕێت. هەموو declaration یەک بە <code>;</code> کۆتایی دێت.</p><div class="code-box"><div class="code-head"><span>css</span></div><pre>h1 {
+  color: blue;
+  font-size: 32px;
+}</pre></div><p>لێرەدا <code>h1</code> ی selector ە، <code>color</code> و <code>font-size</code> ی property ن، و <code>blue</code> و <code>32px</code> ی value ن.</p><h3>سێ شێوازی زیادکردنی CSS</h3><p>شێوازی یەکەم <strong>inline</strong> ە، واتە ڕاستەوخۆ لەناو تاگی HTML بە attribute ی <code>style</code>. ئەمە خێرایە بەڵام ئاڵۆز و ڕێکنەخراو دەبێت، بۆیە بۆ تاقیکردنەوەی کورت باشە نەک بۆ پڕۆژەی جددی.</p><p>شێوازی دووەم <strong>internal</strong> ە، واتە نووسینی CSS لەناو تاگی <code>style</code> لەناو <code>head</code>. ئەمە بۆ لاپەڕەیەکی تاک گونجاوە.</p><p>شێوازی سێیەم <strong>external</strong> ە و باشترینە. CSS لە فایلێکی جیاوازدا دەنووسیت و بە <code>link</code> دەیبەستیتەوە. بەم شێوەیە یەک فایل بۆ چەندین لاپەڕە بەکار دێت و کۆدەکەت ڕێکخراو دەمێنێتەوە.</p><div class="code-box"><div class="code-head"><span>html</span></div><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;سڵاو&lt;/h1&gt;
+  &lt;p style=&quot;color: green;&quot;&gt;ئەمە inline ە&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></div><h3>وشەی Cascading</h3><p>وشەی Cascading واتە &quot;شەپۆلی&quot; یاساکان. ئەگەر چەند یاسایەک هەمان ئێلێمێنت بگرنەوە، وێبگەڕ بڕیار دەدات کامیان براوەیە. بەگشتی یاسای دواتر لە فایلەکەدا یاسای پێشوو دەبەزێنێت، بەڵام تایبەتمەندی selector یش گرنگە، کە لە وانەی داهاتوو باسی دەکەین.</p><div class="tip">💡 هەمیشە فایلی external بەکار بهێنە، چونکە گۆڕینی دیزاینی هەموو سایتەکە تەنها لە یەک شوێن دەبێت.</div><div class="tip">💡 لە کۆتایی هەر declaration دا <code>;</code> بنووسە. ئەگەر لەبیرت بچێت، هەڵەی کتوپڕ دروست دەبێت.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>فایلێکی <code>index.html</code> و فایلێکی <code>style.css</code> دروست بکە. لە HTML دا <code>h1</code> و دوو <code>p</code> بنووسە، فایلی CSS بەستەرەوە بە <code>link</code>، ئینجا ڕەنگی <code>h1</code> بگۆڕە و ڕەنگی نووسینی <code>p</code> یش دیاری بکە.</p></div>
+    <details class="quiz-box"><summary>🧪 کامیان باشترین شێوازە بۆ زۆربەی پڕۆژەکان بۆ زیادکردنی CSS؟</summary><ul><li>فایلێکی جیاوازی <code>.css</code> و بەستنەوەی بە <code>link</code> ✅</li><li>نووسینی هەموو شتێک لەناو <code>style</code> ی هەر ئێلێمێنتێک</li><li>نووسینی CSS لەناو فایلی JavaScript بە ناچاری</li><li>ناتوانرێت CSS زیاد بکرێت</li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-2"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 2</span><span class="meta">⏱ ٢٥ خولەک</span><span class="meta">⭐ ئاستی سەرەتایی</span></div>
+    <h2>٢. Selector ەکان</h2>
+    <h3>Selector چییە؟</h3><p>Selector ڕێگایە بۆ ئەوەی بە CSS بڵێیت &quot;ئەم ستایلە بۆ کام ئێلێمێنتە&quot;. کاتێک selector ی باش هەڵدەبژێریت، دەتوانیت هەموو لاپەڕەکە یان تەنها یەک ئێلێمێنت ڕێک بخەیت.</p><h3>Selector ی تاگ و class و id</h3><p><strong>Selector ی تاگ</strong> ناوی تاگەکە بەکار دێنێت و هەموو ئێلێمێنتی ئەو جۆرە دەگرێتەوە، وەک <code>p</code>.</p><p><strong>Selector ی class</strong> بە خاڵ دەست پێ دەکات، وەک <code>.card</code>. هەر چەند ئێلێمێنت دەتوانن یەک class یان هەبێت، و یەک ئێلێمێنتیش دەتوانێت چەند class ی هەبێت.</p><p><strong>Selector ی id</strong> بە هێمای <code>#</code> دەست پێ دەکات، وەک <code>#header</code>. id دەبێت لە هەر لاپەڕەیەکدا بێ هاوتا بێت، واتە تەنها یەک ئێلێمێنت ئەو id یەی هەبێت.</p><div class="code-box"><div class="code-head"><span>css</span></div><pre>p {
+  color: gray;
+}
+
+.note {
+  color: orange;
+}
+
+#main-text {
+  color: red;
+}</pre></div><div class="code-box"><div class="code-head"><span>html</span></div><pre>&lt;p&gt;ئاسایی&lt;/p&gt;
+&lt;p class=&quot;note&quot;&gt;تێبینی&lt;/p&gt;
+&lt;p id=&quot;main-text&quot;&gt;دەقی سەرەکی&lt;/p&gt;</pre></div><h3>Selector ە تایبەتەکان</h3><p>بۆ ئەوەی هەموو ئێلێمێنتەکان بگریتەوە <code>*</code> بەکار دێت. بۆ گرتنی چەند selector بە یەکەوە، بە کۆما جیایان بکەرەوە: <code>h1, h2, h3</code>.</p><h3>Selector ی تێکەڵ و پەیوەندی</h3><p>دەتوانیت selector ەکان تێکەڵ بکەیت. <code>p.note</code> واتە تەنها <code>p</code> ەکان کە class ی <code>note</code> یان هەیە. بۆ ئێلێمێنتی ناوەوە، بۆشایی دەنووسین: <code>div p</code> هەموو <code>p</code> ەکانی ناو <code>div</code> دەگرێتەوە، تەنانەت ئەگەر قوڵیش بن. بۆ منداڵی ڕاستەوخۆ <code>&gt;</code> بەکار دێت: <code>div &gt; p</code>.</p><div class="code-box"><div class="code-head"><span>css</span></div><pre>div p {
+  color: blue;
+}
+
+div &gt; p {
+  font-weight: bold;
+}
+
+h1, h2 {
+  color: purple;
+}</pre></div><h3>تایبەتمەندی (Specificity)</h3><p>ئەگەر دوو یاسا ناکۆک بن، یاسای تایبەتتر براوەیە. بەگشتی id بەهێزترە لە class، و class بەهێزترە لە selector ی تاگ. ئەمە بەکورتی بیرت بێت.</p><div class="tip">💡 لە زۆربەی کاتەکاندا class بەکار بهێنە نەک id، چونکە دووبارە بەکارهێنانی ئاسانترە.</div><div class="tip">💡 ناوی class بە ئینگلیزی و بە ڕوونی بنووسە، وەک <code>.main-button</code>، نەک <code>.a1</code>.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>لاپەڕەیەکی HTML دروست بکە کە سێ <code>p</code> و یەک <code>div</code> ی تێدا بێت. یەکێک لە <code>p</code> ەکان class ی <code>note</code> ی هەبێت و یەکێکیان id ی <code>main-text</code>. بە سێ شێوازی جیاواز (تاگ، class و id) ڕەنگی جیاواز بدە بە هەرسێکیان.</p></div>
+    <details class="quiz-box"><summary>🧪 کام selector ئێلێمێنتی هەیە کە class ی <code>box</code> ی هەیە؟</summary><ul><li><code>.box</code> ✅</li><li><code>#box</code></li><li><code>box</code></li><li><code>*box</code></li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-3"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 3</span><span class="meta">⏱ ٢٥ خولەک</span><span class="meta">⭐ ئاستی سەرەتایی</span></div>
+    <h2>٣. ڕەنگ و یەکە و فۆنت</h2>
+    <h3>ڕێگاکانی نووسینی ڕەنگ</h3><p>لە CSS دا ڕەنگ بە چەند شێوە دەنووسرێت. یەکەم <strong>ناوی ڕەنگ</strong>، وەک <code>red</code> و <code>tomato</code> و <code>navy</code>. دووەم <strong>hex</strong>، وەک <code>#ff0000</code> کە بە <code>#</code> دەست پێ دەکات. سێیەم <code>rgb()</code> کە سێ ژمارە دەخاتە ناو کە ڕەنگی سوور و سەوز و شین نیشان دەدەن، هەریەکە لە ٠ تا ٢٥٥. چوارەم <code>rgba()</code> کە بەشی چوارەمی هەیە بۆ ڕوونی (alpha) لە ٠ تا ١.</p><div class="code-box"><div class="code-head"><span>css</span></div><pre>h1 {
+  color: #3366cc;
+}
+
+p {
+  color: rgb(60, 60, 60);
+  background-color: rgba(255, 220, 0, 0.3);
+}</pre></div><h3>یەکەکانی قەبارە</h3><p><strong>px</strong> یەکەی چەسپاوە و پیکسەڵ ە. <strong>%</strong> ڕێژەیە بەپێی ئێلێمێنتی دایک. <strong>em</strong> بەپێی قەبارەی فۆنتی ئێلێمێنتی دایکە. <strong>rem</strong> بەپێی قەبارەی فۆنتی ڕیشەیە (<code>html</code>) و پێشبینیکراوترە. <strong>vw</strong> و <strong>vh</strong> بەپێی پانی و بەرزی شاشەکەن، کە <code>1vw</code> یەک لەسەد ی پانی شاشەکەیە.</p><div class="code-box"><div class="code-head"><span>css</span></div><pre>html {
+  font-size: 16px;
+}
+
+p {
+  font-size: 1.25rem;
+  width: 50%;
+}
+
+.hero {
+  height: 100vh;
+}</pre></div><p>لێرەدا <code>1.25rem</code> دەکاتە <code>20px</code> چونکە قەبارەی ڕیشە <code>16px</code> ە.</p><h3>فۆنت و نووسین</h3><p><code>font-family</code> فۆنت دیاری دەکات. باشە چەند فۆنتێک بنووسیت، چونکە ئەگەر یەکەم نەبوو، وێبگەڕ دووەم هەڵدەبژێرێت. کۆتاییەکەی بە جۆرێکی گشتی وەک <code>sans-serif</code> تەواو بکە. جگە لەوە <code>font-weight</code> ئەستووری، <code>font-style</code> لار بوون، <code>text-align</code> ڕیزکردن، و <code>line-height</code> بۆشایی نێوان دێڕەکان دیاری دەکات.</p><div class="code-box"><div class="code-head"><span>css</span></div><pre>body {
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  text-align: center;
+}</pre></div><div class="tip">💡 <code>rem</code> بۆ قەبارەی نووسین باشترە، چونکە ئەگەر بەکارهێنەر قەبارەی فۆنتی وێبگەڕەکەی بگۆڕێت، سایتەکەش بەگوێرەی ئەوە دەگۆڕێت.</div><div class="tip">💡 <code>line-height</code> ی نزیکەی <code>1.5</code> خوێندنەوە زۆر ئاسانتر دەکات.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>لاپەڕەیەک دروست بکە کە <code>h1</code> و <code>p</code> ی تێدا بێت. ڕەنگی پشتەوەی <code>body</code> بە <code>hex</code> دیاری بکە، ڕەنگی نووسین بە <code>rgb</code>، قەبارەی <code>p</code> بە <code>rem</code>، و <code>font-family</code> یەک دیاری بکە کە <code>sans-serif</code> ی وەک بدیل تێدابێت.</p></div>
+    <details class="quiz-box"><summary>🧪 کام یەکە بەپێی قەبارەی فۆنتی ئێلێمێنتی دایک دەگۆڕێت؟</summary><ul><li><code>em</code> ✅</li><li><code>px</code></li><li><code>cm</code></li><li><code>pt</code> ی چەسپاو</li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-4"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 4</span><span class="meta">⏱ ٢٥ خولەک</span><span class="meta">⭐ ئاستی سەرەتایی</span></div>
+    <h2>٤. Box Model</h2>
+    <h3>هەموو ئێلێمێنتێک سندوقێکە</h3><p>لە CSS دا هەر ئێلێمێنتێک وەک سندوقێک مامەڵەی لەگەڵ دەکرێت. ئەم سندوقە چوار چینی هەیە کە لە ناوەوە بۆ دەرەوە ئەمانەن: <strong>content</strong> واتە ناوەڕۆک، <strong>padding</strong> بۆشایی ناوەوە، <strong>border</strong> لێوار، و <strong>margin</strong> بۆشایی دەرەوە.</p><h3>Padding و border و margin</h3><p><code>padding</code> بۆشایی نێوان ناوەڕۆک و لێوارە و ڕەنگی پشتەوە دەیگرێتەوە. <code>border</code> هێڵی دەورەی ئێلێمێنتە و سێ بەشی هەیە: ئەستووری، جۆر و ڕەنگ. <code>margin</code> بۆشایی نێوان ئەم ئێلێمێنتە و ئێلێمێنتەکانی تر، و شەفاف ە.</p><p>بۆ دیاریکردنی چوار لا بە یەک جار، چەند value بەکار دێت. یەک value بۆ هەموو لایەک، دوو value بۆ ژوورەوە-خوارەوە و چەپ-ڕاست، و چوار value بەپێی ئاراستەی کاتژمێر: سەرەوە، ڕاست، خوارەوە، چەپ.</p><div class="code-box"><div class="code-head"><span>css</span></div><pre>.card {
+  width: 200px;
+  padding: 20px;
+  border: 5px solid black;
+  margin: 10px 20px;
+}
+
+.box {
+  padding: 10px 20px 30px 40px;
+}</pre></div><h3>کێشەی پانی و box-sizing</h3><p>بە شێوەی پێشوەخت (<code>content-box</code>) ئەو <code>width</code> ەی دەینووسیت تەنها بۆ content ە. بۆیە لە نموونەی سەرەوە پانی ڕاستەقینە دەبێتە ٢٠٠ + ٤٠ (padding) + ١٠ (border) = ٢٥٠ پیکسەڵ. ئەمە زۆر جار سەرلێشێواوی دروست دەکات.</p><p>چارەسەر <code>box-sizing: border-box</code> ە، کە <code>width</code> دەکات بە کۆی content و padding و border. بەم شێوەیە ئێلێمێنتەکە دەمێنێتەوە لە ٢٠٠ پیکسەڵ. زۆربەی گەشەپێدەران ئەمە بۆ هەموو لاپەڕەکە دەکەن:</p><div class="code-box"><div class="code-head"><span>css</span></div><pre>* {
+  box-sizing: border-box;
+}</pre></div><h3>ناوەڕاستکردن بە margin</h3><p>بۆ ناوەڕاستکردنی بلۆکێک بە ئاسۆیی، <code>width</code> ێکی دیاریکراو و <code>margin: 0 auto</code> بەکار دێنین:</p><div class="code-box"><div class="code-head"><span>css</span></div><pre>.container {
+  width: 600px;
+  margin: 0 auto;
+}</pre></div><div class="tip">💡 لە Developer Tools ی وێبگەڕ (کلیکی ڕاست و Inspect) دەتوانیت box model ی هەر ئێلێمێنتێک بە ڕەنگ ببینیت.</div><div class="tip">💡 <code>margin</code> ی سەرەوە و خوارەوە ڕەنگە تێکەڵ ببن (margin collapse)، بۆیە ئەگەر بۆشاییەکە لەوە زیاتر یان کەمتر بوو کە چاوەڕێت دەکرد، ئەمە لەبیر بێت.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p><code>div</code> ێک دروست بکە بە <code>width: 200px</code>، <code>padding: 20px</code>، <code>border: 5px solid black</code> و <code>margin: 30px</code>. دوو جار بیکە: یەکجار بە <code>box-sizing: content-box</code> و جارێکی تر بە <code>border-box</code>، و بەراورد بکە کە پانی کۆتایی چۆن دەگۆڕێت.</p></div>
+    <details class="quiz-box"><summary>🧪 لە <code>box-sizing: border-box</code> دا، <code>width</code> ی ئێلێمێنت چی لەخۆ دەگرێت؟</summary><ul><li>content و padding و border ✅</li><li>تەنها content</li><li>تەنها margin</li><li>هەموو شتێک لەگەڵ margin</li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-5"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 5</span><span class="meta">⏱ ٢٥ خولەک</span><span class="meta">⭐ ئاستی ناوەندی</span></div>
+    <h2>٥. Display و Position</h2>
+    <h3>Display</h3><p><code>display</code> دیاری دەکات ئێلێمێنت چۆن لە لاپەڕەکەدا دەرکەوێت. سێ بەهای سەرەکی هەیە:</p><ul><li><code>block</code>: هەموو پانی بەردەست دەگرێت و لە دێڕێکی نوێ دەست پێ دەکات، وەک <code>div</code> و <code>p</code> و <code>h1</code>.</li><li><code>inline</code>: تەنها بەقەد ناوەڕۆکەکەی جێ دەگرێت و لەگەڵ ئێلێمێنتی تر لە هەمان دێڕ دەمێنێتەوە، وەک <code>span</code> و <code>a</code>. <code>width</code> و <code>height</code> کاریان تێ ناکات.</li><li><code>inline-block</code>: وەک inline لە هەمان دێڕ دەمێنێتەوە، بەڵام <code>width</code> و <code>height</code> قبوڵ دەکات.</li></ul><p>بەهای <code>none</code> ئێلێمێنتەکە بە تەواوی لە لاپەڕەکە لادەبات.</p><div class="code-box"><div class="code-head"><span>css</span></div><pre>span.tag {
+  display: inline-block;
+  width: 80px;
+  height: 30px;
+}
+
+.hidden {
+  display: none;
+}</pre></div><h3>Position</h3><p><code>position</code> شێوازی دانانی ئێلێمێنت دیاری دەکات، و بە <code>top</code>، <code>right</code>، <code>bottom</code> و <code>left</code> پێکەوە کار دەکات.</p><ul><li><code>static</code>: بەهای پێشوەختە، و <code>top</code> و <code>left</code> کاریان تێ ناکات.</li><li><code>relative</code>: بەرامبەر شوێنی ئاسایی خۆی دەجووڵێت، و شوێنە بەتاڵەکەی دەمێنێتەوە.</li><li><code>absolute</code>: لە ڕەوتی ئاسایی دەردەچێت و بەرامبەر نزیکترین باوکی ئەو ئێلێمێنتە دادەنرێت کە <code>position</code> ی <code>static</code> نەبێت.</li><li><code>fixed</code>: بەرامبەر شاشە دادەنرێت و لەگەڵ scroll دا نابزوێت.</li><li><code>sticky</code>: تا ڕادەیەک وەک relative و پاشان وەک fixed ڕەفتار دەکات.</li></ul><p>نموونەیەکی باو badge ێکە لەسەر کارتێک:</p><div class="code-box"><div class="code-head"><span>css</span></div><pre>.card {
+  position: relative;
+  width: 200px;
+  height: 120px;
+  background: #eee;
+}
+
+.badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: crimson;
+  color: white;
+  padding: 2px 8px;
+}
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+}</pre></div><h3>z-index</h3><p>کاتێک ئێلێمێنتەکان لەسەر یەک دەکەون، <code>z-index</code> دیاری دەکات کامیان لە سەرەوە بێت. ژمارەی گەورەتر لە سەرەوەیە. ئەمە تەنها لەسەر ئێلێمێنتی positioned کار دەکات.</p><div class="tip">💡 <code>position: absolute</code> ی بێ <code>position: relative</code> ی باوک، ئێلێمێنتەکە بەرامبەر هەموو لاپەڕەکە دادەنێت، کە زۆر جار ئەوە نییە کە دەتەوێت.</div><div class="tip">💡 <code>display: none</code> ئێلێمێنت لادەبات، بەڵام <code>visibility: hidden</code> شاردنەوەی دەکات و شوێنەکەی دەمێنێتەوە.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>سێ <code>div</code> ی بچووک دروست بکە. جارێک بە <code>display: block</code>، جارێک <code>inline-block</code>، و جارێک <code>none</code> بیانگۆڕە. ئینجا کارتێک دروست بکە کە <code>position: relative</code> ە و تێیدا badge ێک بە <code>position: absolute</code> لە گۆشەی سەرەوەی ڕاستی بنێ.</p></div>
+    <details class="quiz-box"><summary>🧪 کام <code>position</code> ئێلێمێنت لە شوێنی خۆی لە لاپەڕەکەدا دەهێڵێتەوە و لەگەڵ scroll دا نابزوێت، بەڵام بە <code>top</code> و <code>left</code> دەتوانرێت بەرامبەر شوێنی خۆی بجووڵێنرێت؟</summary><ul><li><code>relative</code> ✅</li><li><code>static</code></li><li><code>absolute</code> ی بێ دایکی relative</li><li><code>fixed</code></li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-6"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 6</span><span class="meta">⏱ ٣٠ خولەک</span><span class="meta">⭐ ئاستی ناوەندی</span></div>
+    <h2>٦. Flexbox</h2>
+    <h3>Flexbox چییە؟</h3><p>Flexbox سیستەمێکی دیزاینە بۆ ڕیزکردنی ئێلێمێنتەکان لە یەک ئاراستەدا، یان ڕیز یان ستوون. بۆ ناڤباڕ و کارت و ناوەڕاستکردن زۆر گونجاوە. بۆ بەکارهێنانی، <code>display: flex</code> دەدەیت بە <strong>ئێلێمێنتی دایک</strong> (container) و منداڵەکانی دەبنە <strong>flex item</strong>.</p><div class="code-box"><div class="code-head"><span>css</span></div><pre>.container {
+  display: flex;
+  gap: 16px;
+}</pre></div><h3>ئاراستە و تەوەرەکان</h3><p><code>flex-direction</code> ئاراستەی تەوەری سەرەکی دیاری دەکات: <code>row</code> (پێشوەختە، ئاسۆیی) یان <code>column</code> (ستوونی). تەوەری دووەم هەمیشە بە پێچەوانەی یەکەمە و پێی دەگوترێت <strong>cross axis</strong>.</p><h3>ڕێکخستنی ئێلێمێنتەکان</h3><p><code>justify-content</code> ئێلێمێنتەکان لەسەر تەوەری سەرەکی ڕێک دەخات. بەهاکانی بریتین لە <code>flex-start</code>، <code>center</code>، <code>flex-end</code>، <code>space-between</code> و <code>space-around</code>.</p><p><code>align-items</code> لەسەر cross axis ڕێکیان دەخات: <code>stretch</code> (پێشوەختە)، <code>center</code>، <code>flex-start</code>، <code>flex-end</code>.</p><p>بۆ ناوەڕاستکردنی تەواوی شتێک، ئەم دووانە پێکەوە بەکار دێن:</p><div class="code-box"><div class="code-head"><span>css</span></div><pre>.center-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 300px;
+}</pre></div><h3>flex-wrap و بەهای flex</h3><p>بەپێی بنەڕەت هەموو item ەکان لە یەک دێڕدا دەمێننەوە. <code>flex-wrap: wrap</code> ڕێگە دەدات بچنە دێڕی نوێ کاتێک شوێن نەما.</p><p>لەسەر خودی item ەکان، <code>flex: 1</code> وا دەکات item ەکە شوێنی بەتاڵی ماوە پڕ بکاتەوە. ئەگەر دوو item هەردووکیان <code>flex: 1</code> یان هەبێت، پانییان یەکسان دەبێت.</p><div class="code-box"><div class="code-head"><span>css</span></div><pre>.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.row .item {
+  flex: 1;
+  min-width: 150px;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}</pre></div><div class="tip">💡 <code>gap</code> زۆر باشترە لە margin بۆ بۆشایی نێوان flex item ەکان، چونکە تەنها لە نێوانیان دەبێت نەک لەسەر لێوارەکان.</div><div class="tip">💡 <code>justify-content</code> و <code>align-items</code> لەسەر دایک دەنووسرێن، نەک لەسەر منداڵەکان. ئەمە هەڵەیەکی زۆر باوە.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>ناڤباڕێک دروست بکە کە <code>ul</code> یەکی هەیە بە پێنج <code>li</code>. بە <code>display: flex</code> ی بکە بە ڕیزێکی ئاسۆیی، بە <code>gap</code> بۆشایی بخەرە نێوانیان، و بە <code>justify-content: space-between</code> پەرش یان بکەرەوە. ئینجا <code>align-items: center</code> تاقی بکەرەوە.</p></div>
+    <details class="quiz-box"><summary>🧪 لە flex container ێک دا کە <code>flex-direction: row</code> ە، <code>justify-content</code> کام تەوەر ڕێک دەخات؟</summary><ul><li>تەوەری سەرەکی، واتە ئاسۆیی ✅</li><li>تەوەری ستوونی</li><li>تەنها ڕەنگی پشتەوە</li><li>قەبارەی فۆنت</li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-7"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 7</span><span class="meta">⏱ ٣٠ خولەک</span><span class="meta">⭐ ئاستی ناوەندی</span></div>
+    <h2>٧. CSS Grid</h2>
+    <h3>Grid چییە؟</h3><p>Flexbox بۆ یەک ئاراستە باشە، بەڵام <strong>Grid</strong> بۆ هەردوو ئاراستە لە یەک کاتدا، واتە ڕیز و ستوون پێکەوە. بۆ دیزاینی لاپەڕەی تەواو و گەلەری وێنە و کارتەکان زۆر باشە. وەک Flexbox، <code>display: grid</code> دەدرێتە دایک.</p><h3>ستوون و ڕیز</h3><p>بە <code>grid-template-columns</code> ستوونەکان دیاری دەکەیت و بە <code>grid-template-rows</code> ڕیزەکان. یەکەی تایبەتی <strong>fr</strong> بەشێکە لە شوێنی بەتاڵ. واتە <code>1fr 2fr</code> شوێنەکە دەکات بە سێ بەش، یەک بۆ یەکەم و دوو بۆ دووەم.</p><p><code>repeat()</code> ئەرکی دووبارەکردنەوە ئاسان دەکات. <code>repeat(3, 1fr)</code> واتە سێ ستوونی یەکسان.</p><div class="code-box"><div class="code-head"><span>css</span></div><pre>.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}</pre></div><div class="code-box"><div class="code-head"><span>html</span></div><pre>&lt;div class=&quot;grid&quot;&gt;
+  &lt;div&gt;1&lt;/div&gt;
+  &lt;div&gt;2&lt;/div&gt;
+  &lt;div&gt;3&lt;/div&gt;
+  &lt;div&gt;4&lt;/div&gt;
+  &lt;div&gt;5&lt;/div&gt;
+  &lt;div&gt;6&lt;/div&gt;
+&lt;/div&gt;</pre></div><p>ئەم کۆدە شەش خانە لە دوو ڕیزدا دروست دەکات، هەر ڕیزەی سێ خانە.</p><h3>درێژکردنەوەی خانەکان</h3><p>بۆ ئەوەی خانەیەک چەند ستوونێک بگرێت، <code>grid-column: span 2</code> بەکار دێت. بە هەمان شێوە <code>grid-row: span 2</code> بۆ ڕیز.</p><div class="code-box"><div class="code-head"><span>css</span></div><pre>.wide {
+  grid-column: span 2;
+}</pre></div><h3>Grid ی خۆکار</h3><p>بۆ ئەوەی ژمارەی ستوونەکان خۆکارانە بەپێی پانی شاشە بگۆڕێت، بێ media query، ئەم شێوازە بەکار دێت:</p><div class="code-box"><div class="code-head"><span>css</span></div><pre>.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}</pre></div><p>هەر ستوونێک لانیکەم <code>200px</code> ە، و ئەگەر شوێن هەبێت دەگاتە <code>1fr</code>. کاتێک شاشەکە بچووک دەبێتەوە ستوونەکان کەم دەبنەوە.</p><h3>Grid یان Flexbox؟</h3><p>یاسایەکی سادە: ئەگەر تەنها لە یەک ئاراستەدا (دێڕێک یان ستوونێک) ڕیز دەکەیت، Flexbox بەکار بهێنە. ئەگەر دیزاینێکی دوو ئاراستەیی دەتەوێت، Grid. لە ڕاستیدا زۆر جار هەردووکیان پێکەوە بەکار دێن.</p><div class="tip">💡 <code>gap</code> لە Grid یشدا دەکارێت و بۆشایی نێوان ڕیز و ستوونەکان بە ئاسانی دیاری دەکات.</div><div class="tip">💡 <code>repeat(auto-fit, minmax(...))</code> یەکێکە لە باشترین ئامرازەکان بۆ دروستکردنی گریدی ڕێسپۆنسیڤ.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>گریدێک دروست بکە بە سێ ستوون و شەش کارتی ڕەنگاوڕەنگ بە <code>grid-template-columns: repeat(3, 1fr)</code> و <code>gap</code>. ئینجا یەک کارت بکە بە دوو ستوون پان بە <code>grid-column: span 2</code>.</p></div>
+    <details class="quiz-box"><summary>🧪 <code>grid-template-columns: 1fr 2fr</code> چی دەکات؟</summary><ul><li>دوو ستوون دروست دەکات کە دووەمیان دوو هێندەی یەکەمیانە ✅</li><li>دوو ڕیز دروست دەکات</li><li>یەک ستوونی <code>2px</code> دروست دەکات</li><li>ئێلێمێنتەکان لەسەر یەک دادەنێت</li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-8"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 8</span><span class="meta">⏱ ٢٥ خولەک</span><span class="meta">⭐ ئاستی ناوەندی</span></div>
+    <h2>٨. Responsive Design و Media Query</h2>
+    <h3>Responsive Design چییە؟</h3><p>زۆربەی بەکارهێنەران لە مۆبایلەوە سایتەکان دەبینن. <strong>Responsive Design</strong> واتە ئەوەی لاپەڕەکەت لەسەر هەموو قەبارەیەکی شاشە جوان دەربکەوێت، لە مۆبایل و تابلێت و کۆمپیوتەر. پێویست ناکات سێ سایتی جیا دروست بکەیت، بەڵکو یەک سایت کە خۆی دەگونجێنێت.</p><h3>تاگی viewport</h3><p>یەکەم هەنگاو ئەم تاگەیە لە <code>head</code> دا. بەبێ ئەمە، مۆبایلەکان لاپەڕەکە وەک شاشەیەکی گەورە پیشان دەدەن و بچووکی دەکەنەوە.</p><div class="code-box"><div class="code-head"><span>html</span></div><pre>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;</pre></div><h3>Media Query</h3><p><code>@media</code> یاسایەک بەکار دەهێنێت تەنها کاتێک مەرجێک ڕاست بێت، بۆ نموونە پانی شاشە. دوو ڕێگای سەرەکی هەیە: <code>max-width</code> (کاتێک شاشە بچووکتر یان یەکسانە بەو پانییە) و <code>min-width</code> (کاتێک گەورەتر یان یەکسانە).</p><div class="code-box"><div class="code-head"><span>css</span></div><pre>.cards {
+  display: flex;
+  gap: 16px;
+}
+
+@media (max-width: 600px) {
+  .cards {
+    flex-direction: column;
+  }
+}</pre></div><p>لێرەدا لەسەر شاشەی گەورە کارتەکان لە ڕیزێکدان، و لە شاشەی ٦٠٠ پیکسەڵ یان کەمتر دەبنە ستوونێک.</p><h3>Mobile-first</h3><p>ڕێگایەکی باش ئەوەیە سەرەتا بۆ مۆبایل بنووسیت، ئینجا بە <code>min-width</code> بۆ شاشە گەورەکان شتەکان زیاد بکەیت. چونکە مۆبایل سادەترە و کۆدەکەت کورتتر دەبێت.</p><div class="code-box"><div class="code-head"><span>css</span></div><pre>.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .cards {
+    flex-direction: row;
+  }
+}</pre></div><h3>شتی تر بۆ ڕێسپۆنسیڤ</h3><p>وێنەکان بە <code>max-width: 100%</code> و <code>height: auto</code> لە شوێنی خۆیان دەمێننەوە و لە دایکەکەیان تێناپەڕن. یەکەی ڕێژەیی (<code>%</code>، <code>rem</code>، <code>vw</code>) باشترە لە <code>px</code> ی چەسپاو. Flexbox و Grid یش خۆیان زۆر یارمەتیدەرن.</p><div class="code-box"><div class="code-head"><span>css</span></div><pre>img {
+  max-width: 100%;
+  height: auto;
+}</pre></div><div class="tip">💡 هەمیشە سایتەکەت لەسەر مۆبایلی ڕاستەقینە تاقی بکەرەوە، یان لە Developer Tools دا دوگمەی device toolbar بەکار بهێنە.</div><div class="tip">💡 breakpoint ی باو <code>600px</code> و <code>768px</code> و <code>1024px</code> ن، بەڵام ئەگەر دیزاینەکەت پێویستی کرد ژمارەی تر بەکار بهێنە.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>لاپەڕەیەک دروست بکە کە سێ کارتی تێدا بێت لە flex container ێکدا. لە شاشەی گەورە بە ڕیز بن، و بە <code>@media (max-width: 600px)</code> لە شاشەی بچووک ببنە ستوونێک (<code>flex-direction: column</code>). ئینجا پانی وێبگەڕەکە بچووک بکەرەوە و تاقی بکەرەوە.</p></div>
+    <details class="quiz-box"><summary>🧪 بۆ ئەوەی لاپەڕە لە مۆبایل دروست پیشان بدرێت، چ تاگێک لە <code>head</code> دەنووسرێت؟</summary><ul><li><code>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;</code> ✅</li><li><code>&lt;meta charset=&quot;UTF-8&quot;&gt;</code></li><li><code>&lt;title&gt;Mobile&lt;/title&gt;</code></li><li><code>&lt;link rel=&quot;mobile&quot;&gt;</code></li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-9"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 9</span><span class="meta">⏱ ٢٥ خولەک</span><span class="meta">⭐ ئاستی ناوەندی</span></div>
+    <h2>٩. Transition و Animation</h2>
+    <h3>Transition</h3><p>بەپێی بنەڕەت کاتێک بەهای property ێک دەگۆڕێت، گۆڕانکارییەکە یەکسەر ڕوو دەدات. <code>transition</code> وا دەکات بە نەرمی لە ماوەیەکدا ڕووبدات. سێ بەشی سەرەکی هەیە: ناوی property، ماوە، و جۆری خێرایی (وەک <code>ease</code>).</p><div class="code-box"><div class="code-head"><span>css</span></div><pre>.btn {
+  background: royalblue;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  transition: background 0.3s ease;
+}
+
+.btn:hover {
+  background: navy;
+}</pre></div><p>دەتوانیت چەند property بە کۆما جیا بکەیتەوە، یان <code>all</code> بنووسیت بۆ هەموویان، بەڵام باشترە ناوەکان بە ڕوونی بنووسیت.</p><h3>Transform</h3><p><code>transform</code> ئێلێمێنت دەگۆڕێت بێ ئەوەی کاریگەری لەسەر شوێنی ئێلێمێنتەکانی تر هەبێت. فەنکشنە باوەکانی <code>translate()</code> بۆ جووڵاندن، <code>scale()</code> بۆ گەورەکردن، <code>rotate()</code> بۆ سووڕاندن. لەگەڵ <code>transition</code> زۆر جوانن.</p><div class="code-box"><div class="code-head"><span>css</span></div><pre>.card {
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.05);
+}</pre></div><h3>Animation و keyframes</h3><p>کاتێک بێ هیچ هەڵدانێک (وەک hover) جووڵە دەتەوێت، یان جووڵەیەکی فرە هەنگاوی، <code>@keyframes</code> بەکار دێنیت. یەکەم ناوی animation ێک دیاری دەکەیت و هەنگاوەکانی بە <code>from</code> و <code>to</code> یان ڕێژەی سەدی. ئینجا بە <code>animation</code> بەکاری دەهێنیت.</p><div class="code-box"><div class="code-head"><span>css</span></div><pre>@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loader {
+  width: 40px;
+  height: 40px;
+  border: 5px solid lightgray;
+  border-top-color: royalblue;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}</pre></div><p>لێرەدا <code>spin</code> ناوی animation ە، <code>1s</code> ماوەیە، <code>linear</code> خێرایی یەکسانە، و <code>infinite</code> واتە بۆ هەمیشە دووبارە دەبێتەوە.</p><div class="tip">💡 <code>transform</code> و <code>opacity</code> لە ڕووی خێرایی یەوە باشترین property ن بۆ animation، چونکە وێبگەڕ بە ئاسانی بەڕێوەیان دەبات.</div><div class="tip">💡 animation ی زۆر و خێرا ڕەنگە بەکارهێنەر بێزار بکات، بۆیە بە ئاگاداری و بە کەمی بەکاری بهێنە.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>دوگمەیەک دروست بکە کە کاتێک ماوس دەیباتە سەری (<code>:hover</code>) ڕەنگی پشتەوەی بە نەرمی بگۆڕێت بە <code>transition</code>. ئینجا بە <code>@keyframes</code> بازنەیەک دروست بکە کە بۆ هەمیشە بە <code>animation</code> دەسوڕێتەوە.</p></div>
+    <details class="quiz-box"><summary>🧪 کام property بۆ ئەوە بەکار دێت کە گۆڕانکارییەکی CSS بە نەرمی لە ماوەیەکدا ڕووبدات؟</summary><ul><li><code>transition</code> ✅</li><li><code>display</code></li><li><code>position</code></li><li><code>float</code></li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-10"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 10</span><span class="meta">⏱ ٢٠ خولەک</span><span class="meta">⭐ ئاستی ناوەندی</span></div>
+    <h2>١٠. CSS Variables</h2>
+    <h3>Variable چییە؟</h3><p>ئەگەر لە پڕۆژەیەکدا یەک ڕەنگ دە جار بنووسیت و دواتر بتەوێت بیگۆڕیت، دەبێت هەموو دە شوێنەکە بگۆڕیت. <strong>CSS Variables</strong> (کە پێیان دەگوترێت Custom Properties یش) ئەم کێشەیە چارەسەر دەکەن: بەهایەک یەک جار دەنووسیت و لە هەموو شوێنێک بەکاری دێنیت.</p><h3>دروستکردن و بەکارهێنان</h3><p>ناوی variable دەبێت بە دوو هێڵی <code>--</code> دەست پێ بکات. باوترین شوێن بۆ دیاریکردنیان <code>:root</code> ە، کە ئێلێمێنتی <code>html</code> ی تێدایە و واتە variable ەکان لە هەموو لاپەڕەکەدا بەردەستن. بۆ بەکارهێنانیان فەنکشنی <code>var()</code> بەکار دێت.</p><div class="code-box"><div class="code-head"><span>css</span></div><pre>:root {
+  --main-color: #e63946;
+  --bg-color: #f1faee;
+  --radius: 8px;
+}
+
+body {
+  background: var(--bg-color);
+}
+
+.btn {
+  background: var(--main-color);
+  border-radius: var(--radius);
+  color: white;
+}
+
+.card {
+  border: 2px solid var(--main-color);
+  border-radius: var(--radius);
+}</pre></div><p>ئێستا ئەگەر <code>--main-color</code> بگۆڕیت، دوگمە و کارت هەردووکیان پێکەوە دەگۆڕێن.</p><h3>بەهای یەدەگ</h3><p><code>var()</code> دەتوانێت دووەم بەهایەک وەربگرێت کە ئەگەر variable ەکە نەبوو بەکار دێت: <code>var(--size, 16px)</code>.</p><h3>Variable لە ناو ئێلێمێنت</h3><p>variable ەکان دەتوانرێت لە ناو هەر selector ێکیش دیاری بکرێن و تەنها بۆ ئەو ئێلێمێنتە و منداڵەکانی کار دەکەن. ئەمە بۆ دروستکردنی &quot;تێم&quot; ی جیاواز باشە:</p><div class="code-box"><div class="code-head"><span>css</span></div><pre>.dark {
+  --bg-color: #1d1d1d;
+  --text-color: #ffffff;
+}
+
+.dark p {
+  color: var(--text-color);
+  background: var(--bg-color);
+}</pre></div><h3>بەراورد لەگەڵ Sass</h3><p>variable ەکانی Sass دوای کۆمپایل نامێنن، بەڵام variable ی CSS لە وێبگەڕدا زیندوون و دەتوانرێت بە JavaScript یش بگۆڕدرێن. ئەمە بەهێزترە بۆ تێمی تاریک و ڕووناک.</p><div class="tip">💡 ناوی variable بە ڕوونی بنووسە، وەک <code>--primary-color</code>، نەک <code>--c1</code>، بۆ ئەوەی دواتر بزانیت چین.</div><div class="tip">💡 variable ەکان case-sensitive ن، واتە <code>--Main</code> و <code>--main</code> دوو شتی جیاوازن.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>لە <code>:root</code> دا سێ variable دروست بکە بۆ <code>--main-color</code>، <code>--bg-color</code> و <code>--radius</code>. ئینجا لە سێ شوێنی جیاوازدا بەکاریان بهێنە بە <code>var()</code>. دواتر تەنها بەهای <code>--main-color</code> بگۆڕە و سەیر بکە چۆن هەموو لاپەڕەکە دەگۆڕێت.</p></div>
+    <details class="quiz-box"><summary>🧪 چۆن بەهای variable ێکی CSS بەکار دەهێنرێت؟</summary><ul><li>بە <code>var(--name)</code> ✅</li><li>بە <code>$name</code></li><li>بە <code>@name</code></li><li>بە <code>{name}</code></li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-11"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 11</span><span class="meta">⏱ ٢٥ خولەک</span><span class="meta">⭐ ئاستی پێشکەوتوو</span></div>
+    <h2>١١. Pseudo-class و Pseudo-element</h2>
+    <h3>Pseudo-class</h3><p>Pseudo-class بە یەک دوو خاڵ (<code>:</code>) دەست پێ دەکات و <strong>حاڵەت</strong>ێکی تایبەتی ئێلێمێنت دەگرێتەوە، بێ ئەوەی class ێکی زیاد بکەیت. باوەکانیان:</p><ul><li><code>:hover</code>: کاتێک ماوس لەسەر ئێلێمێنتەکەیە.</li><li><code>:focus</code>: کاتێک ئێلێمێنت فۆکەسی هەیە، وەک <code>input</code> ی کلیککراو.</li><li><code>:active</code>: کاتێک کلیک دەکرێت.</li><li><code>:first-child</code> و <code>:last-child</code>: یەکەم و کۆتا منداڵ.</li><li><code>:nth-child(n)</code>: منداڵی ژمارە n، یان <code>even</code> و <code>odd</code> بۆ جووت و تاک.</li></ul><div class="code-box"><div class="code-head"><span>css</span></div><pre>a:hover {
+  color: crimson;
+}
+
+input:focus {
+  outline: 2px solid royalblue;
+}
+
+li:nth-child(even) {
+  background: #f0f0f0;
+}
+
+li:first-child {
+  font-weight: bold;
+}</pre></div><h3>Pseudo-element</h3><p>Pseudo-element بە <strong>دوو</strong> دوو خاڵ (<code>::</code>) دەست پێ دەکات و بەشێکی ئێلێمێنت دەگرێتەوە یان بەشێکی نوێ دروست دەکات. گرنگترینەکانیان:</p><ul><li><code>::before</code> و <code>::after</code>: ناوەڕۆک لە پێش یان دوای ئێلێمێنت زیاد دەکەن.</li><li><code>::first-letter</code>: یەکەم پیت.</li><li><code>::first-line</code>: یەکەم دێڕ.</li><li><code>::selection</code>: ئەو بەشەی بەکارهێنەر دیاری دەکات.</li></ul><p><code>::before</code> و <code>::after</code> دەبێت <code>content</code> یان هەبێت، تەنانەت ئەگەر بەتاڵیش بێت (<code>content: &quot;&quot;</code>)، ئەگینا نیشان نادرێن.</p><div class="code-box"><div class="code-head"><span>css</span></div><pre>.link::after {
+  content: &quot; →&quot;;
+  color: gray;
+}
+
+.title::before {
+  content: &quot;&quot;;
+  display: block;
+  width: 40px;
+  height: 4px;
+  background: orange;
+  margin-bottom: 8px;
+}
+
+p::first-letter {
+  font-size: 2em;
+  font-weight: bold;
+}
+
+::selection {
+  background: gold;
+}</pre></div><p>نموونەی دووەم هێڵێکی ڕازاوە دروست دەکات لەسەر <code>.title</code> بێ ئەوەی هیچ تاگێکی زیادەی HTML بنووسیت.</p><div class="tip">💡 یادگاری: pseudo-class یەک <code>:</code> ی هەیە (حاڵەت)، pseudo-element دوو <code>::</code> ی هەیە (بەش).</div><div class="tip">💡 <code>::before</code> و <code>::after</code> لە HTML دا ئێلێمێنتی ڕاستەقینە نین، بۆیە ناتوانرێت دەقەکەیان دیاری بکرێت یان بە سکرین ڕیدەر بخوێندرێتەوە، کەواتە ناوەڕۆکی گرنگ لەوێ مەنووسە.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>لیستێک دروست بکە و بە <code>li:nth-child(even)</code> ڕەنگی پشتەوەی ڕیزە جووتەکان بگۆڕە. ئینجا لە دوای هەر <code>a</code> ی ناو لیستەکە بە <code>::after</code> تیرێک (<code>→</code>) زیاد بکە، و بە <code>:hover</code> ڕەنگی بگۆڕە.</p></div>
+    <details class="quiz-box"><summary>🧪 چ جیاوازییەک هەیە لە نێوان <code>:hover</code> و <code>::before</code>؟</summary><ul><li><code>:hover</code> حاڵەتێکی ئێلێمێنتە (pseudo-class)، <code>::before</code> بەشێکی دەستکرد دروست دەکات (pseudo-element) ✅</li><li>هەردووکیان یەک شتن</li><li><code>::before</code> تەنها بۆ مۆبایلە</li><li><code>:hover</code> ئێلێمێنتی نوێ دروست دەکات</li></ul></details>
+  </div></article>
+
+  <article class="panel" id="lesson-12"><div class="lesson-body">
+    <div class="lesson-meta"><span class="meta">📘 وانەی 12</span><span class="meta">⏱ ٤٠ خولەک</span><span class="meta">⭐ ئاستی پێشکەوتوو</span></div>
+    <h2>١٢. پڕۆژەی کۆتایی: Landing Page</h2>
+    <h3>پلانەکە</h3><p>لەم وانە کۆتاییەدا هەموو شتێک کە فێربووی کۆ دەکەینەوە و landing page ێکی بچووک دروست دەکەین. پێکدێت لە: ناڤباڕ، بەشی سەرەکی (hero) بە دوگمەیەک، سێ کارتی تایبەتمەندی، و footer. لەم پڕۆژەیەدا ئەمانە بەکار دێن: variable ی CSS، Flexbox بۆ ناڤباڕ و hero، Grid بۆ کارتەکان، media query بۆ ڕێسپۆنسیڤ، و transition و <code>:hover</code> بۆ دوگمە و کارت.</p><h3>فایلی HTML</h3><p>لە فایلی <code>index.html</code> دا بنووسە:</p><div class="code-box"><div class="code-head"><span>html</span></div><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ckb&quot; dir=&quot;rtl&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Landing Page&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header class=&quot;navbar&quot;&gt;
+    &lt;div class=&quot;logo&quot;&gt;MyApp&lt;/div&gt;
+    &lt;nav&gt;
+      &lt;a href=&quot;#features&quot;&gt;تایبەتمەندییەکان&lt;/a&gt;
+      &lt;a href=&quot;#contact&quot;&gt;پەیوەندی&lt;/a&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+
+  &lt;section class=&quot;hero&quot;&gt;
+    &lt;h1&gt;بەرهەمەکەت لێرە دەست پێ دەکات&lt;/h1&gt;
+    &lt;p&gt;ئامرازێکی ساکار بۆ ڕێکخستنی کارەکانت.&lt;/p&gt;
+    &lt;a class=&quot;btn&quot; href=&quot;#features&quot;&gt;دەست پێ بکە&lt;/a&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;features&quot; id=&quot;features&quot;&gt;
+    &lt;div class=&quot;card&quot;&gt;
+      &lt;h3&gt;خێرا&lt;/h3&gt;
+      &lt;p&gt;بە خێرایی کار دەکات.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;card&quot;&gt;
+      &lt;h3&gt;ساکار&lt;/h3&gt;
+      &lt;p&gt;فێربوونی زۆر ئاسانە.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;card&quot;&gt;
+      &lt;h3&gt;خۆڕایی&lt;/h3&gt;
+      &lt;p&gt;بێ بەرامبەر بەکار دێت.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;footer class=&quot;footer&quot; id=&quot;contact&quot;&gt;
+    &lt;p&gt;هەموو مافەکان پارێزراون&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></div><h3>فایلی CSS</h3><p>لە فایلی <code>style.css</code> دا بنووسە:</p><div class="code-box"><div class="code-head"><span>css</span></div><pre>:root {
+  --main-color: #4361ee;
+  --dark-color: #1b1b2f;
+  --light-color: #f5f7ff;
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  color: var(--dark-color);
+  background: var(--light-color);
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background: white;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--main-color);
+}
+
+.navbar nav a {
+  margin-inline-start: 16px;
+  color: var(--dark-color);
+  text-decoration: none;
+}
+
+.navbar nav a:hover {
+  color: var(--main-color);
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  padding: 80px 20px;
+  background: var(--main-color);
+  color: white;
+}
+
+.hero h1 {
+  font-size: 2rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 28px;
+  background: white;
+  color: var(--main-color);
+  border-radius: var(--radius);
+  text-decoration: none;
+  font-weight: bold;
+  transition: transform 0.3s ease;
+}
+
+.btn:hover {
+  transform: scale(1.08);
+}
+
+.features {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  padding: 40px 24px;
+}
+
+.card {
+  background: white;
+  padding: 24px;
+  border-radius: var(--radius);
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+.card h3 {
+  color: var(--main-color);
+  margin-bottom: 8px;
+}
+
+.footer {
+  padding: 24px;
+  text-align: center;
+  background: var(--dark-color);
+  color: white;
+}
+
+@media (min-width: 768px) {
+  .hero h1 {
+    font-size: 3rem;
+  }
+
+  .features {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}</pre></div><h3>چۆن کار دەکات؟</h3><p>ناڤباڕ بە <code>display: flex</code> و <code>justify-content: space-between</code> لۆگۆ لە لایەک و لینکەکان لە لایەکی تر دادەنێت. بەشی hero بە flex و <code>flex-direction: column</code> هەموو شتێک لە ناوەڕاست دادەنێت. کارتەکان لە مۆبایلدا بە <code>grid-template-columns: 1fr</code> یەک ستوونن، و لە شاشەی ٧٦٨ پیکسەڵ و گەورەتر بە media query دەبنە سێ ستوون. هەموو ڕەنگ و گۆشەکان لە variable ەکانەوە دێن، بۆیە گۆڕینی دیزاینەکە زۆر ئاسانە. ئەمە شێوازی mobile-first ە.</p><div class="tip">💡 تەبریک! ئێستا دەتوانیت لاپەڕەیەکی تەواو بە CSS دروست بکەیت. بۆ پێشکەوتن، پڕۆژەی خۆت دروست بکە و بەردەوام بە لە فێربوون.</div><div class="tip">💡 <code>margin-inline-start</code> لە شوێنی <code>margin-left</code> بەکار هاتووە چونکە لاپەڕەکە <code>dir=&quot;rtl&quot;</code> ە، و بەم شێوەیە بۆشایی هەمیشە لە لای دروست دەکەوێت.</div>
+    <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>کۆدی تەواوی خوارەوە لە دوو فایلی <code>index.html</code> و <code>style.css</code> دا بنووسە و بیکەرەوە. ئینجا ناوی بەرهەم و ڕەنگی <code>--main-color</code> بگۆڕە، کارتێکی چوارەم زیاد بکە، و تاقی بکەرەوە لە شاشەی مۆبایلدا چۆن دەردەکەوێت.</p></div>
+    <details class="quiz-box"><summary>🧪 لە کۆدی ئەم پڕۆژەیەدا، چی وا دەکات کارتەکان لە مۆبایلدا ببنە ستوونێک؟</summary><ul><li><code>grid-template-columns</code> ی یەک ستوونی پێشوەختە و <code>@media</code> بۆ شاشەی گەورە ✅</li><li><code>position: fixed</code></li><li><code>display: none</code></li><li><code>z-index</code></li></ul></details>
+  </div></article>
+  <div class="cta-row"><a class="action-btn" href="../course.html?c=css">پێشکەوتنی خۆت پاشەکەوت بکە ←</a><a class="action-btn secondary" href="../index.html">گەڕانەوە بۆ ماڵەوە</a></div>
+</main>
+<footer>زانستی تەکنەلۆژیا · فێربوون بێ سنوورە ❤️</footer>
+</body>
+</html>
